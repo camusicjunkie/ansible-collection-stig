@@ -1,0 +1,9 @@
+# One entry per role that passed a lab run, at the STIG version it passed against. Kept by hand.
+# When the role's STIG version moves on, the README shows it as generated again until it passes
+# at the new version.
+#
+# server_2025_ms:
+#   stig_version: "1.1"
+#   date: 2026-12-01
+#   host: Windows Server 2025 Datacenter, domain member
+verified: {}

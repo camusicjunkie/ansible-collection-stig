@@ -1,0 +1,30 @@
+namespace: camusicjunkie
+name: stig
+# Bumped by hand in the release PR; the vX.Y.Z tag must match it.
+version: 0.1.0
+readme: README.md
+authors:
+  - John Steele
+description: DISA STIG hardening roles for Windows and RHEL, generated from PowerStig data by PowerStigConverter
+license:
+  - MIT
+tags:
+  - stig
+  - security
+  - compliance
+  - windows
+  - linux
+dependencies:
+  ansible.windows: ">=2.0.0"
+  community.windows: ">=2.0.0"
+repository: https://github.com/camusicjunkie/ansible-collection-stig
+issues: https://github.com/camusicjunkie/ansible-collection-stig/issues
+build_ignore:
+  - .github
+  - .work
+  - tools
+  - pins.yml
+  - stigs.yml
+  - verified.yml
+  - conversion.json
+  - "*.tar.gz"

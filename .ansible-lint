@@ -1,0 +1,9 @@
+---
+profile: production
+exclude_paths:
+  - .github/
+  - .work/
+skip_list:
+  # Variables keep the converter's ADR 0013 prefixes (stig_server_2022), not the role name, so a
+  # site's inventory reads the same whichever role or version it uses. See camusicjunkie/PowerStigConverter#242.
+  - var-naming[no-role-prefix]

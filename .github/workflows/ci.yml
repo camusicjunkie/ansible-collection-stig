@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to check, when it is not the one that triggered the caller
+        type: string
+        required: false
+
+jobs:
+  status:
+    name: Status table
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Check the README status table is current
+        shell: pwsh
+        run: |
+          Install-Module powershell-yaml -Force -Scope CurrentUser
+          ./tools/Update-StatusTable.ps1 -Check
+
+  ansible:
+    name: Lint, syntax check and build
+    runs-on: ubuntu-latest
+    env:
+      ANSIBLE_COLLECTIONS_PATH: ${{ github.workspace }}/../collections
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install ansible-core and ansible-lint
+        run: pip install ansible-core ansible-lint
+
+      - name: Build the collection
+        run: ansible-galaxy collection build --output-path "$RUNNER_TEMP/dist"
+
+      - name: Install it with its dependencies
+        run: ansible-galaxy collection install "$RUNNER_TEMP"/dist/*.tar.gz -p "$ANSIBLE_COLLECTIONS_PATH"
+
+      - name: Syntax check every role
+        run: |
+          roles=$(find roles -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | sort)
+          if [ -z "$roles" ]; then echo 'No roles to check.'; exit 0; fi
+          {
+            echo '- name: Syntax check every role'
+            echo '  hosts: all'
+            echo '  gather_facts: false'
+            echo '  roles:'
+            for role in $roles; do echo "    - camusicjunkie.stig.$role"; done
+          } > "$RUNNER_TEMP/syntax.yml"
+          ansible-playbook --syntax-check -i localhost, "$RUNNER_TEMP/syntax.yml"
+
+      - name: ansible-lint
+        run: ansible-lint

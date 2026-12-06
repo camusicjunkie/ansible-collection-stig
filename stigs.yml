@@ -1,0 +1,7 @@
+# Every STIG the collection converts, by PowerStig STIG name, and the role it becomes. Each is
+# converted at the highest revision the pinned PowerStig ships.
+#
+# A role's name is part of its FQCN, so renaming or removing one is a major release.
+# Left out because DISA has sunset them: WindowsClient-10, WindowsDnsServer-2012R2, Ubuntu-18.04
+# and RHEL-7.
+stigs: {}

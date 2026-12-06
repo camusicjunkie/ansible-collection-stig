@@ -1,0 +1,9 @@
+# The converter and PowerStig revisions the roles are generated from. A PR that changes this file
+# regenerates the roles (.github/workflows/regenerate.yml); never edit roles/ by hand.
+converter:
+  repository: https://github.com/camusicjunkie/PowerStigConverter.git
+  # No converter release is tagged yet, so this is a commit on its main branch.
+  ref: 777e72ee4b91200dd053eb584cf428f58b7bf30e
+powerstig:
+  repository: https://github.com/microsoft/PowerStig.git
+  ref: 4.30.0-PSGallery
