@@ -1,0 +1,8 @@
+- name: apply_ssl_settings
+  ansible.windows.win_dsc:
+    resource_name: SslSettings
+    Name: '{{ item }}'
+    Bindings: '{{ stig_iissite_10_0_sslflags | unique }}'
+    Ensure: Present
+  loop: '{{ stig_iissite_10_0_websites }}'
+

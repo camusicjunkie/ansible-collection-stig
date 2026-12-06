@@ -1,0 +1,318 @@
+- name: V-205653 | HIGH | Store passwords using reversible encryption
+  community.windows.win_security_policy:
+    section: System Access
+    key: ClearTextPassword
+    value: 0
+  when: stig_server_2019_205653_when | bool
+
+- name: V-205654 | HIGH | Set NoLMHash in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: NoLMHash
+    data: 1
+    type: dword
+  when: stig_server_2019_205654_when | bool
+
+- name: V-205663 | HIGH | Audit NTFS|ReFS -match FileSystem
+  block:
+  - name: Gather NTFS|ReFS -match FileSystem
+    ansible.windows.win_powershell:
+      script: |-
+        [CmdletBinding(SupportsShouldProcess)]
+        param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
+        $Ansible.Changed = $false
+        $cim = @{ Query = $Query; ErrorAction = "Stop" }
+        if ($Namespace) { $cim.Namespace = $Namespace }
+        foreach ($instance in @(Get-CimInstance @cim)) {
+            $actual = [string] $instance.$Property
+            $pass = switch -Exact ($Operator) {
+                "-eq" { $DesiredValue -eq $actual }
+                "-ne" { $DesiredValue -ne $actual }
+                "-match" { $DesiredValue -match $actual }
+                "-notmatch" { $DesiredValue -notmatch $actual }
+                "-like" { $DesiredValue -like $actual }
+                "-notlike" { $DesiredValue -notlike $actual }
+                "-lt" { $DesiredValue -lt $actual }
+                "-le" { $DesiredValue -le $actual }
+                "-gt" { $DesiredValue -gt $actual }
+                "-ge" { $DesiredValue -ge $actual }
+                default { throw "Unsupported operator '$Operator'" }
+            }
+            if (-not $pass) { $actual }
+        }
+      parameters:
+        Query: SELECT * FROM Win32_Volume WHERE DriveType = '3' AND SystemVolume != 'True'
+        Property: FileSystem
+        Operator: -match
+        DesiredValue: NTFS|ReFS
+    register: stig_server_2019_205663_noncompliant
+  - name: Assert NTFS|ReFS -match FileSystem
+    ansible.builtin.assert:
+      that: stig_server_2019_205663_noncompliant.output | length == 0
+      fail_msg: "NTFS|ReFS -match FileSystem is false for: {{ stig_server_2019_205663_noncompliant.output | join(', ') }}"
+  when: stig_server_2019_205663_when | bool
+
+- name: V-205711 | HIGH | Set AllowBasic in Client
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client
+    name: AllowBasic
+    data: 0
+    type: dword
+  when: stig_server_2019_205711_when | bool
+
+- name: V-205713 | HIGH | Set AllowBasic in Service
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service
+    name: AllowBasic
+    data: 0
+    type: dword
+  when: stig_server_2019_205713_when | bool
+
+- name: V-205724 | HIGH | Set RestrictAnonymous in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: RestrictAnonymous
+    data: 1
+    type: dword
+  when: stig_server_2019_205724_when | bool
+
+- name: V-205725 | HIGH | Set RestrictNullSessAccess in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters
+    name: RestrictNullSessAccess
+    data: 1
+    type: dword
+  when: stig_server_2019_205725_when | bool
+
+- name: V-205740 | HIGH | Set permissions on %windir%\sysvol
+  block:
+  - name: V-205740 | HIGH | Set ReadAndExecute permissions for Authenticated Users on %windir%\sysvol
+    ansible.windows.win_acl:
+      path: "{{ stig_server_2019_env['windir'] }}\\sysvol"
+      user: Authenticated Users
+      rights: ReadAndExecute
+      type: Allow
+      inherit: ContainerInherit, ObjectInherit
+      propagation: None
+  - name: V-205740 | HIGH | Set ReadAndExecute permissions for Server Operators on %windir%\sysvol
+    ansible.windows.win_acl:
+      path: "{{ stig_server_2019_env['windir'] }}\\sysvol"
+      user: Server Operators
+      rights: ReadAndExecute
+      type: Allow
+      inherit: ContainerInherit, ObjectInherit
+      propagation: None
+  - name: V-205740 | HIGH | Set AppendData,ChangePermissions,CreateDirectories,CreateFiles,Delete,DeleteSubdirectoriesAndFiles,ExecuteFile,ListDirectory,Modify,Read,ReadAndExecute,ReadAttributes,ReadData,ReadExtendedAttributes,ReadPermissions,Synchronize,TakeOwnership,Traverse,Write,WriteAttributes,WriteData,WriteExtendedAttributes permissions for Administrators on %windir%\sysvol
+    ansible.windows.win_acl:
+      path: "{{ stig_server_2019_env['windir'] }}\\sysvol"
+      user: Administrators
+      rights: AppendData,ChangePermissions,CreateDirectories,CreateFiles,Delete,DeleteSubdirectoriesAndFiles,ExecuteFile,ListDirectory,Modify,Read,ReadAndExecute,ReadAttributes,ReadData,ReadExtendedAttributes,ReadPermissions,Synchronize,TakeOwnership,Traverse,Write,WriteAttributes,WriteData,WriteExtendedAttributes
+      type: Allow
+      inherit: None
+      propagation: None
+  - name: V-205740 | HIGH | Set FullControl permissions for CREATOR OWNER on %windir%\sysvol
+    ansible.windows.win_acl:
+      path: "{{ stig_server_2019_env['windir'] }}\\sysvol"
+      user: CREATOR OWNER
+      rights: FullControl
+      type: Allow
+      inherit: ContainerInherit, ObjectInherit
+      propagation: InheritOnly
+  - name: V-205740 | HIGH | Set FullControl permissions for Administrators on %windir%\sysvol
+    ansible.windows.win_acl:
+      path: "{{ stig_server_2019_env['windir'] }}\\sysvol"
+      user: Administrators
+      rights: FullControl
+      type: Allow
+      inherit: ContainerInherit, ObjectInherit
+      propagation: InheritOnly
+  - name: V-205740 | HIGH | Set FullControl permissions for SYSTEM on %windir%\sysvol
+    ansible.windows.win_acl:
+      path: "{{ stig_server_2019_env['windir'] }}\\sysvol"
+      user: SYSTEM
+      rights: FullControl
+      type: Allow
+      inherit: ContainerInherit, ObjectInherit
+      propagation: None
+  when: stig_server_2019_205740_when | bool
+
+- name: V-205750 | HIGH | Ensure no one holds Act as part of the operating system
+  block:
+  - name: Gather the holders of Act as part of the operating system
+    ansible.windows.win_powershell:
+      script: |-
+        $cfg = [IO.Path]::GetTempFileName()
+        try {
+            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTcbPrivilege\s*=" }
+            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+    register: stig_server_2019_205750_holders
+    check_mode: false
+    changed_when: false
+  - name: Remove every holder of Act as part of the operating system
+    ansible.windows.win_user_right:
+      name: SeTcbPrivilege
+      action: remove
+      users: '{{ stig_server_2019_205750_holders.result }}'
+    when: stig_server_2019_205750_holders.result | length > 0
+  when: stig_server_2019_205750_when | bool
+
+- name: V-205753 | HIGH | Ensure no one holds Create a token object
+  block:
+  - name: Gather the holders of Create a token object
+    ansible.windows.win_powershell:
+      script: |-
+        $cfg = [IO.Path]::GetTempFileName()
+        try {
+            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreateTokenPrivilege\s*=" }
+            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+    register: stig_server_2019_205753_holders
+    check_mode: false
+    changed_when: false
+  - name: Remove every holder of Create a token object
+    ansible.windows.win_user_right:
+      name: SeCreateTokenPrivilege
+      action: remove
+      users: '{{ stig_server_2019_205753_holders.result }}'
+    when: stig_server_2019_205753_holders.result | length > 0
+  when: stig_server_2019_205753_when | bool
+
+- name: V-205757 | HIGH | Debug programs
+  ansible.windows.win_user_right:
+    name: SeDebugPrivilege
+    action: set
+    users:
+    - Administrators
+  when: stig_server_2019_205757_when | bool
+
+- name: V-205802 | HIGH | Set AlwaysInstallElevated in Installer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer
+    name: AlwaysInstallElevated
+    data: 0
+    type: dword
+  when: stig_server_2019_205802_when | bool
+
+- name: V-205804 | HIGH | Set NoAutoplayfornonVolume in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer
+    name: NoAutoplayfornonVolume
+    data: 1
+    type: dword
+  when: stig_server_2019_205804_when | bool
+
+- name: V-205805 | HIGH | Set NoAutorun in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer
+    name: NoAutorun
+    data: 1
+    type: dword
+  when: stig_server_2019_205805_when | bool
+
+- name: V-205806 | HIGH | Set NoDriveTypeAutoRun in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\policies\Explorer
+    name: NoDriveTypeAutoRun
+    data: 255
+    type: dword
+  when: stig_server_2019_205806_when | bool
+
+- name: V-205849 | HIGH | Audit 10.0.17763 -le Version
+  block:
+  - name: Gather 10.0.17763 -le Version
+    ansible.windows.win_powershell:
+      script: |-
+        [CmdletBinding(SupportsShouldProcess)]
+        param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
+        $Ansible.Changed = $false
+        $cim = @{ Query = $Query; ErrorAction = "Stop" }
+        if ($Namespace) { $cim.Namespace = $Namespace }
+        foreach ($instance in @(Get-CimInstance @cim)) {
+            $actual = [string] $instance.$Property
+            $pass = switch -Exact ($Operator) {
+                "-eq" { $DesiredValue -eq $actual }
+                "-ne" { $DesiredValue -ne $actual }
+                "-match" { $DesiredValue -match $actual }
+                "-notmatch" { $DesiredValue -notmatch $actual }
+                "-like" { $DesiredValue -like $actual }
+                "-notlike" { $DesiredValue -notlike $actual }
+                "-lt" { $DesiredValue -lt $actual }
+                "-le" { $DesiredValue -le $actual }
+                "-gt" { $DesiredValue -gt $actual }
+                "-ge" { $DesiredValue -ge $actual }
+                default { throw "Unsupported operator '$Operator'" }
+            }
+            if (-not $pass) { $actual }
+        }
+      parameters:
+        Query: SELECT * FROM Win32_OperatingSystem
+        Property: Version
+        Operator: -le
+        DesiredValue: 10.0.17763
+    register: stig_server_2019_205849_noncompliant
+  - name: Assert 10.0.17763 -le Version
+    ansible.builtin.assert:
+      that: stig_server_2019_205849_noncompliant.output | length == 0
+      fail_msg: "10.0.17763 -le Version is false for: {{ stig_server_2019_205849_noncompliant.output | join(', ') }}"
+  when: stig_server_2019_205849_when | bool
+
+- name: V-205850 | HIGH | Set {{ stig_server_2019_205850_servicename }} service to {{ stig_server_2019_205850_startuptype }} and started
+  block:
+  - name: Assert the organization values for V-205850 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_server_2019_205850_servicename | default("", true) | length > 0
+      - stig_server_2019_205850_startuptype | default("", true) | length > 0
+      fail_msg: V-205850 needs stig_server_2019_205850_servicename, stig_server_2019_205850_startuptype set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-205850 | HIGH | Set {{ stig_server_2019_205850_servicename }} service to {{ stig_server_2019_205850_startuptype }} and started
+    block:
+    - name: Gather info for {{ stig_server_2019_205850_servicename }}
+      ansible.windows.win_service_info:
+        name: '{{ stig_server_2019_205850_servicename }}'
+      register: stig_server_2019_205850_service_info
+    - name: Assert {{ stig_server_2019_205850_servicename }} is installed
+      ansible.builtin.assert:
+        that: stig_server_2019_205850_service_info.services | length == 1
+        fail_msg: '{{ stig_server_2019_205850_servicename }} is not installed, so it cannot be set to run'
+    - name: Set {{ stig_server_2019_205850_servicename }} to {{ stig_server_2019_205850_startuptype }} and started
+      ansible.windows.win_service:
+        name: '{{ stig_server_2019_205850_servicename }}'
+        start_mode: "{{ {'Automatic': 'auto', 'Disabled': 'disabled', 'Manual': 'manual'}.get(stig_server_2019_205850_startuptype, stig_server_2019_205850_startuptype) }}"
+        state: started
+    when: stig_server_2019_205850_when | bool
+  when: stig_server_2019_205850_when | bool
+
+- name: V-205908 | HIGH | Set LimitBlankPasswordUse in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: LimitBlankPasswordUse
+    data: 1
+    type: dword
+  when: stig_server_2019_205908_when | bool
+
+- name: 'V-205913 | HIGH | Network access: Allow anonymous SID/Name translation'
+  community.windows.win_security_policy:
+    section: System Access
+    key: LSAAnonymousNameLookup
+    value: 0
+  when: stig_server_2019_205913_when | bool
+
+- name: V-205914 | HIGH | Set RestrictAnonymousSAM in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: RestrictAnonymousSAM
+    data: 1
+    type: dword
+  when: stig_server_2019_205914_when | bool
+
+- name: V-205919 | HIGH | Set LmCompatibilityLevel in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: LmCompatibilityLevel
+    data: 5
+    type: dword
+  when: stig_server_2019_205919_when | bool
+

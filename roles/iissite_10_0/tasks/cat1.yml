@@ -1,0 +1,37 @@
+- name: Assert stig_iissite_10_0_218739_logpath names something
+  ansible.builtin.assert:
+    that:
+    - stig_iissite_10_0_218739_logpath | length > 0
+    fail_msg: stig_iissite_10_0_218739_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_218741_logpath names something
+  ansible.builtin.assert:
+    that:
+    - stig_iissite_10_0_218741_logpath | length > 0
+    fail_msg: stig_iissite_10_0_218741_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_218742_logpath names something
+  ansible.builtin.assert:
+    that:
+    - stig_iissite_10_0_218742_logpath | length > 0
+    fail_msg: stig_iissite_10_0_218742_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_webapppools names something
+  ansible.builtin.assert:
+    that:
+    - stig_iissite_10_0_webapppools | length > 0
+    fail_msg: stig_iissite_10_0_webapppools is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_websites names something
+  ansible.builtin.assert:
+    that:
+    - stig_iissite_10_0_websites | length > 0
+    fail_msg: stig_iissite_10_0_websites is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: V-218768 | HIGH | Ensure SSL settings include Ssl, SslNegotiateCert, SslRequireCert, Ssl128
+  ansible.builtin.set_fact:
+    stig_iissite_10_0_sslflags: "{{ (stig_iissite_10_0_sslflags | default([])) + ['Ssl', 'SslNegotiateCert', 'SslRequireCert', 'Ssl128'] }}"
+  changed_when: true
+  notify: apply_ssl_settings
+  when: stig_iissite_10_0_218768_when | bool
+

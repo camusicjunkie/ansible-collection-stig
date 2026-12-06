@@ -1,0 +1,8 @@
+- name: V-251546 | HIGH | Set SSLVersionMin in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: SSLVersionMin
+    data: tls1.2
+    type: string
+  when: stig_firefox_251546_when | bool
+

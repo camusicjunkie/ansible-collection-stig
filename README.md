@@ -102,6 +102,41 @@ A role drops back from lab-verified to generated when its STIG version changes.
 <!-- status:start -->
 | Role | STIG | Version | Rules converted | Status |
 | --- | --- | --- | --- | --- |
+| `server_2025_dc` | WindowsServer-2025-DC | V1R1 | 214 of 281 | generated |
+| `server_2025_ms` | WindowsServer-2025-MS | V1R1 | 204 of 250 | generated |
+| `server_2022_dc` | WindowsServer-2022-DC | V2R8 | 215 of 276 | generated |
+| `server_2022_ms` | WindowsServer-2022-MS | V2R8 | 206 of 246 | generated |
+| `server_2019_dc` | WindowsServer-2019-DC | V3R8 | 217 of 277 | generated |
+| `server_2019_ms` | WindowsServer-2019-MS | V3R8 | 208 of 247 | generated |
+| `server_2016_dc` | WindowsServer-2016-DC | V2R10 | 213 of 269 | generated |
+| `server_2016_ms` | WindowsServer-2016-MS | V2R10 | 206 of 240 | generated |
+| `client_11` | WindowsClient-11 | V2R7 | 238 of 282 | generated |
+| `defender` | WindowsDefender-All | V2R8 | 67 of 67 | generated |
+| `firewall` | WindowsFirewall-All | V2R2 | 38 of 39 | generated |
+| `dotnetframework_4` | DotNetFramework-4 | V2R8 | 6 of 18 | generated |
+| `iisserver_10_0` | IISServer-10.0 | V3R7 | 27 of 54 | generated |
+| `iissite_10_0` | IISSite-10.0 | V2R15 | 31 of 49 | generated |
+| `sqlserver_2016_instance` | SqlServer-2016-Instance | V3R6 | 49 of 106 | generated |
+| `sqlserver_2022_instance` | SqlServer-2022-Instance | V1R4 | 17 of 84 | generated |
+| `ms_edge` | MS-Edge | V2R5 | 56 of 61 | generated |
+| `google_chrome` | Google-Chrome | V2R11 | 45 of 46 | generated |
+| `firefox` | FireFox-All | V6R7 | 43 of 51 | generated |
+| `internetexplorer_11` | InternetExplorer-11 | V2R6 | 138 of 139 | generated |
+| `adobe_acrobatpro` | Adobe-AcrobatPro | V2R1 | 22 of 23 | generated |
+| `adobe_acrobatreader` | Adobe-AcrobatReader | V2R1 | 26 of 27 | generated |
+| `office_365proplus` | Office-365ProPlus | V3R5 | 129 of 142 | generated |
+| `office_system2016` | Office-System2016 | V2R5 | 22 of 23 | generated |
+| `office_access2016` | Office-Access2016 | V2R1 | 16 of 17 | generated |
+| `office_excel2016` | Office-Excel2016 | V2R2 | 41 of 42 | generated |
+| `office_onenote2016` | Office-OneNote2016 | V2R1 | 10 of 11 | generated |
+| `office_outlook2016` | Office-Outlook2016 | V2R4 | 63 of 64 | generated |
+| `office_powerpoint2016` | Office-PowerPoint2016 | V2R1 | 37 of 38 | generated |
+| `office_publisher2016` | Office-Publisher2016 | V2R1 | 15 of 16 | generated |
+| `office_skype2016` | Office-Skype2016 | V2R1 | 3 of 4 | generated |
+| `office_word2016` | Office-Word2016 | V2R1 | 34 of 35 | generated |
+| `rhel_9` | RHEL-9 | V2R8 | 113 of 481 | partial |
+| `oraclelinux_9` | OracleLinux-9 | V1R1 | 102 of 411 | partial |
+| `oraclelinux_8` | OracleLinux-8 | V2R4 | 151 of 420 | partial |
 <!-- status:end -->
 
 ## Versions

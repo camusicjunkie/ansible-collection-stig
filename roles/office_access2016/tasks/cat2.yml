@@ -1,0 +1,128 @@
+- name: V-238008 | MEDIUM | Set msaccess.exe in FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238008_when | bool
+
+- name: V-238009 | MEDIUM | Set msaccess.exe in FEATURE_SAFE_BINDTOOBJECT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SAFE_BINDTOOBJECT
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238009_when | bool
+
+- name: V-238010 | MEDIUM | Set msaccess.exe in FEATURE_UNC_SAVEDFILECHECK
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238010_when | bool
+
+- name: V-238011 | MEDIUM | Set msaccess.exe in FEATURE_VALIDATE_NAVIGATE_URL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238011_when | bool
+
+- name: V-238012 | MEDIUM | Set msaccess.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238012_when | bool
+
+- name: V-238013 | MEDIUM | Set msaccess.exe in FEATURE_ADDON_MANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238013_when | bool
+
+- name: V-238014 | MEDIUM | Set RequireAddinSig in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\security
+    name: RequireAddinSig
+    data: 1
+    type: dword
+  when: stig_office_access2016_238014_when | bool
+
+- name: V-238015 | MEDIUM | Set msaccess.exe in FEATURE_WEBOC_POPUPMANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WEBOC_POPUPMANAGEMENT
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238015_when | bool
+
+- name: V-238016 | MEDIUM | Set DoNotUnderlineHyperlinks in internet
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\internet
+    name: DoNotUnderlineHyperlinks
+    data: 0
+    type: dword
+  when: stig_office_access2016_238016_when | bool
+
+- name: V-238017 | MEDIUM | Set NoTBPromptUnsignedAddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\security
+    name: NoTBPromptUnsignedAddin
+    data: 1
+    type: dword
+  when: stig_office_access2016_238017_when | bool
+
+- name: V-238018 | MEDIUM | Set msaccess.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238018_when | bool
+
+- name: V-238019 | MEDIUM | Set ModalTrustDecisionOnly in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\security
+    name: ModalTrustDecisionOnly
+    data: 0
+    type: dword
+  when: stig_office_access2016_238019_when | bool
+
+- name: V-238020 | MEDIUM | Set Default in settings
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\settings
+    name: Default
+    data: '{{ stig_office_access2016_238020_default }}'
+    type: dword
+  when: stig_office_access2016_238020_when | bool
+
+- name: V-238021 | MEDIUM | Set msaccess.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238021_when | bool
+
+- name: V-238022 | MEDIUM | Set msaccess.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: msaccess.exe
+    data: 1
+    type: dword
+  when: stig_office_access2016_238022_when | bool
+
+- name: V-238023 | MEDIUM | Set vbawarnings in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\access\security
+    name: vbawarnings
+    data: '{{ stig_office_access2016_238023_vbawarnings }}'
+    type: dword
+  when: stig_office_access2016_238023_when | bool
+

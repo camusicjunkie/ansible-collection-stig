@@ -1,0 +1,88 @@
+- name: V-213117 | MEDIUM | Set bEnhancedSecurityStandalone in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bEnhancedSecurityStandalone
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213117_when | bool
+
+- name: V-213118 | MEDIUM | Set bEnhancedSecurityInBrowser in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bEnhancedSecurityInBrowser
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213118_when | bool
+
+- name: V-213119 | MEDIUM | Set iFileAttachmentPerms in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: iFileAttachmentPerms
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213119_when | bool
+
+- name: V-213122 | MEDIUM | Set bEnableFlash in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bEnableFlash
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatpro_213122_when | bool
+
+- name: V-213123 | MEDIUM | Set bAdobeSendPluginToggle in cCloud
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cCloud
+    name: bAdobeSendPluginToggle
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213123_when | bool
+
+- name: V-213124 | MEDIUM | Set bDisableTrustedFolders in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bDisableTrustedFolders
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213124_when | bool
+
+- name: V-213127 | MEDIUM | Set bProtectedMode in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bProtectedMode
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213127_when | bool
+
+- name: V-213128 | MEDIUM | Set iProtectedView in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: iProtectedView
+    data: 2
+    type: dword
+  when: stig_adobe_acrobatpro_213128_when | bool
+
+- name: V-213131 | MEDIUM | Set bDisableADCFileStore in cCloud
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cCloud
+    name: bDisableADCFileStore
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213131_when | bool
+
+- name: V-213132 | MEDIUM | Set bTogglePrefsSync in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cServices
+    name: bTogglePrefsSync
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213132_when | bool
+
+- name: V-245874 | MEDIUM | Set bFIPSMode in AVGeneral
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Adobe\Adobe Acrobat\DC\AVGeneral
+    name: bFIPSMode
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_245874_when | bool
+

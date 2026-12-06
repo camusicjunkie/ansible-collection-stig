@@ -1,0 +1,64 @@
+- name: V-224916 | LOW | Set DisableIPSourceRouting in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters
+    name: DisableIPSourceRouting
+    data: 2
+    type: dword
+  when: stig_server_2016_224916_when | bool
+
+- name: V-224917 | LOW | Set DisableIPSourceRouting in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+    name: DisableIPSourceRouting
+    data: 2
+    type: dword
+  when: stig_server_2016_224917_when | bool
+
+- name: V-224918 | LOW | Set EnableICMPRedirect in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+    name: EnableICMPRedirect
+    data: 0
+    type: dword
+  when: stig_server_2016_224918_when | bool
+
+- name: V-224919 | LOW | Set NoNameReleaseOnDemand in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netbt\Parameters
+    name: NoNameReleaseOnDemand
+    data: 1
+    type: dword
+  when: stig_server_2016_224919_when | bool
+
+- name: V-224931 | LOW | Set DisableInventory in AppCompat
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat
+    name: DisableInventory
+    data: 1
+    type: dword
+  when: stig_server_2016_224931_when | bool
+
+- name: V-224942 | LOW | Set NoHeapTerminationOnCorruption in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer
+    name: NoHeapTerminationOnCorruption
+    data: '{{ stig_server_2016_224942_noheapterminationoncorruption }}'
+    type: dword
+  when: stig_server_2016_224942_when | bool
+
+- name: V-225037 | LOW | Set LegalNoticeCaption in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: LegalNoticeCaption
+    data: '{{ stig_server_2016_225037_legalnoticecaption }}'
+    type: string
+  when: stig_server_2016_225037_when | bool
+
+- name: V-225060 | LOW | Set ProtectionMode in Session Manager
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager
+    name: ProtectionMode
+    data: 1
+    type: dword
+  when: stig_server_2016_225060_when | bool
+

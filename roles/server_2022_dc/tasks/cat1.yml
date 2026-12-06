@@ -1,0 +1,231 @@
+- name: V-254250 | HIGH | Audit NTFS|ReFS -match FileSystem
+  block:
+  - name: Gather NTFS|ReFS -match FileSystem
+    ansible.windows.win_powershell:
+      script: |-
+        [CmdletBinding(SupportsShouldProcess)]
+        param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
+        $Ansible.Changed = $false
+        $cim = @{ Query = $Query; ErrorAction = "Stop" }
+        if ($Namespace) { $cim.Namespace = $Namespace }
+        foreach ($instance in @(Get-CimInstance @cim)) {
+            $actual = [string] $instance.$Property
+            $pass = switch -Exact ($Operator) {
+                "-eq" { $DesiredValue -eq $actual }
+                "-ne" { $DesiredValue -ne $actual }
+                "-match" { $DesiredValue -match $actual }
+                "-notmatch" { $DesiredValue -notmatch $actual }
+                "-like" { $DesiredValue -like $actual }
+                "-notlike" { $DesiredValue -notlike $actual }
+                "-lt" { $DesiredValue -lt $actual }
+                "-le" { $DesiredValue -le $actual }
+                "-gt" { $DesiredValue -gt $actual }
+                "-ge" { $DesiredValue -ge $actual }
+                default { throw "Unsupported operator '$Operator'" }
+            }
+            if (-not $pass) { $actual }
+        }
+      parameters:
+        Query: SELECT * FROM Win32_Volume WHERE DriveType = '3' AND SystemVolume != 'True'
+        Property: FileSystem
+        Operator: -match
+        DesiredValue: NTFS|ReFS
+    register: stig_server_2022_254250_noncompliant
+  - name: Assert NTFS|ReFS -match FileSystem
+    ansible.builtin.assert:
+      that: stig_server_2022_254250_noncompliant.output | length == 0
+      fail_msg: "NTFS|ReFS -match FileSystem is false for: {{ stig_server_2022_254250_noncompliant.output | join(', ') }}"
+  when: stig_server_2022_254250_when | bool
+
+- name: V-254293 | HIGH | Store passwords using reversible encryption
+  community.windows.win_security_policy:
+    section: System Access
+    key: ClearTextPassword
+    value: 0
+  when: stig_server_2022_254293_when | bool
+
+- name: V-254352 | HIGH | Set NoAutoplayfornonVolume in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer
+    name: NoAutoplayfornonVolume
+    data: 1
+    type: dword
+  when: stig_server_2022_254352_when | bool
+
+- name: V-254353 | HIGH | Set NoAutorun in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer
+    name: NoAutorun
+    data: 1
+    type: dword
+  when: stig_server_2022_254353_when | bool
+
+- name: V-254354 | HIGH | Set NoDriveTypeAutoRun in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\policies\Explorer
+    name: NoDriveTypeAutoRun
+    data: 255
+    type: dword
+  when: stig_server_2022_254354_when | bool
+
+- name: V-254374 | HIGH | Set AlwaysInstallElevated in Installer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer
+    name: AlwaysInstallElevated
+    data: 0
+    type: dword
+  when: stig_server_2022_254374_when | bool
+
+- name: V-254378 | HIGH | Set AllowBasic in Client
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client
+    name: AllowBasic
+    data: 0
+    type: dword
+  when: stig_server_2022_254378_when | bool
+
+- name: V-254381 | HIGH | Set AllowBasic in Service
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service
+    name: AllowBasic
+    data: 0
+    type: dword
+  when: stig_server_2022_254381_when | bool
+
+- name: V-254391 | HIGH | Set permissions on %windir%\NTDS\*.*
+  block:
+  - name: Find the files matching %windir%\NTDS\*.*
+    ansible.windows.win_find:
+      paths: "{{ stig_server_2022_env['windir'] }}\\NTDS"
+      patterns:
+      - '*.*'
+      file_type: file
+    register: stig_server_2022_254391_files
+    check_mode: false
+  - name: V-254391 | HIGH | Set FullControl permissions for NT AUTHORITY\SYSTEM on %windir%\NTDS\*.*
+    ansible.windows.win_acl:
+      path: '{{ item.path }}'
+      user: NT AUTHORITY\SYSTEM
+      rights: FullControl
+      type: Allow
+      inherit: None
+      propagation: None
+    loop: '{{ stig_server_2022_254391_files.files }}'
+  - name: V-254391 | HIGH | Set FullControl permissions for BUILTIN\Administrators on %windir%\NTDS\*.*
+    ansible.windows.win_acl:
+      path: '{{ item.path }}'
+      user: BUILTIN\Administrators
+      rights: FullControl
+      type: Allow
+      inherit: None
+      propagation: None
+    loop: '{{ stig_server_2022_254391_files.files }}'
+  when: stig_server_2022_254391_when | bool
+
+- name: V-254446 | HIGH | Set LimitBlankPasswordUse in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: LimitBlankPasswordUse
+    data: 1
+    type: dword
+  when: stig_server_2022_254446_when | bool
+
+- name: 'V-254465 | HIGH | Network access: Allow anonymous SID/Name translation'
+  community.windows.win_security_policy:
+    section: System Access
+    key: LSAAnonymousNameLookup
+    value: 0
+  when: stig_server_2022_254465_when | bool
+
+- name: V-254466 | HIGH | Set RestrictAnonymousSAM in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: RestrictAnonymousSAM
+    data: 1
+    type: dword
+  when: stig_server_2022_254466_when | bool
+
+- name: V-254467 | HIGH | Set RestrictAnonymous in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: RestrictAnonymous
+    data: 1
+    type: dword
+  when: stig_server_2022_254467_when | bool
+
+- name: V-254469 | HIGH | Set RestrictNullSessAccess in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters
+    name: RestrictNullSessAccess
+    data: 1
+    type: dword
+  when: stig_server_2022_254469_when | bool
+
+- name: V-254474 | HIGH | Set NoLMHash in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: NoLMHash
+    data: 1
+    type: dword
+  when: stig_server_2022_254474_when | bool
+
+- name: V-254475 | HIGH | Set LmCompatibilityLevel in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: LmCompatibilityLevel
+    data: 5
+    type: dword
+  when: stig_server_2022_254475_when | bool
+
+- name: V-254492 | HIGH | Ensure no one holds Act as part of the operating system
+  block:
+  - name: Gather the holders of Act as part of the operating system
+    ansible.windows.win_powershell:
+      script: |-
+        $cfg = [IO.Path]::GetTempFileName()
+        try {
+            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTcbPrivilege\s*=" }
+            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+    register: stig_server_2022_254492_holders
+    check_mode: false
+    changed_when: false
+  - name: Remove every holder of Act as part of the operating system
+    ansible.windows.win_user_right:
+      name: SeTcbPrivilege
+      action: remove
+      users: '{{ stig_server_2022_254492_holders.result }}'
+    when: stig_server_2022_254492_holders.result | length > 0
+  when: stig_server_2022_254492_when | bool
+
+- name: V-254496 | HIGH | Ensure no one holds Create a token object
+  block:
+  - name: Gather the holders of Create a token object
+    ansible.windows.win_powershell:
+      script: |-
+        $cfg = [IO.Path]::GetTempFileName()
+        try {
+            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreateTokenPrivilege\s*=" }
+            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+    register: stig_server_2022_254496_holders
+    check_mode: false
+    changed_when: false
+  - name: Remove every holder of Create a token object
+    ansible.windows.win_user_right:
+      name: SeCreateTokenPrivilege
+      action: remove
+      users: '{{ stig_server_2022_254496_holders.result }}'
+    when: stig_server_2022_254496_holders.result | length > 0
+  when: stig_server_2022_254496_when | bool
+
+- name: V-254500 | HIGH | Debug programs
+  ansible.windows.win_user_right:
+    name: SeDebugPrivilege
+    action: set
+    users:
+    - Administrators
+  when: stig_server_2022_254500_when | bool
+

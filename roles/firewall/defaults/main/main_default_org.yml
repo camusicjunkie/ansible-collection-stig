@@ -1,0 +1,6 @@
+stig_firewall_241994_a_logfilesize: 16384
+stig_firewall_241994_b_logfilesize: 16384
+stig_firewall_241999_a_logfilesize: 16384
+stig_firewall_241999_b_logfilesize: 16384
+stig_firewall_242006_a_logfilesize: 16384
+stig_firewall_242006_b_logfilesize: 16384

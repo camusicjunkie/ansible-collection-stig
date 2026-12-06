@@ -1,0 +1,32 @@
+- name: V-257784 | HIGH | Ensure 55-CtrlAltDel-BurstAction contains "/etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction:CtrlAltDelBurstAction=none"
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction
+    line: /etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction:CtrlAltDelBurstAction=none
+    regexp: '#\s*/etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction:CtrlAltDelBurstAction\s*=\s*none'
+  become: true
+  when: stig_rhel_9_257784_when | bool
+
+- name: V-257989 | HIGH | Ensure opensshserver.config contains "Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"
+  ansible.builtin.lineinfile:
+    path: /etc/crypto-policies/back-ends/opensshserver.config
+    line: Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr
+    regexp: '#\s*Ciphers\s*aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr'
+  become: true
+  when: stig_rhel_9_257989_when | bool
+
+- name: V-257991 | HIGH | Ensure opensshserver.config contains "MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512"
+  ansible.builtin.lineinfile:
+    path: /etc/crypto-policies/back-ends/opensshserver.config
+    line: MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512
+    regexp: '#\s*MACs\s*hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512'
+  become: true
+  when: stig_rhel_9_257991_when | bool
+
+- name: V-258242 | HIGH | Ensure named.conf contains "include "/etc/crypto-policies/back-ends/bind.config";'"
+  ansible.builtin.lineinfile:
+    path: /etc/named.conf
+    line: include "/etc/crypto-policies/back-ends/bind.config";'
+    regexp: "#\\s*include\\s*\"/etc/crypto-policies/back-ends/bind.config\";'"
+  become: true
+  when: stig_rhel_9_258242_when | bool
+

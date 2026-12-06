@@ -1,0 +1,9 @@
+stig_iissite_10_0_218739_logpath: 
+stig_iissite_10_0_218741_logpath: 
+stig_iissite_10_0_218742_logpath: 
+stig_iissite_10_0_218762_idletimeout: 
+stig_iissite_10_0_218772_restartrequestslimit: 35000
+stig_iissite_10_0_218775_logeventonrecycle: Time,Requests,Schedule,Memory,IsapiUnhealthy,OnDemand,ConfigChange,PrivateMemory
+stig_iissite_10_0_218778_rapidfailprotectioninterval: '00:05:00'
+stig_iissite_10_0_webapppools: []
+stig_iissite_10_0_websites: []

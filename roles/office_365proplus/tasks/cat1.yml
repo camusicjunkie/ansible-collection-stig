@@ -1,0 +1,8 @@
+- name: V-223285 | HIGH | Set DRMEncryptProperty in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security
+    name: DRMEncryptProperty
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223285_when | bool
+

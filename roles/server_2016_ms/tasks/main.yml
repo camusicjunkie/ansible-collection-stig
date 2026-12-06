@@ -1,0 +1,39 @@
+---
+- name: Check OS version and family
+  ansible.builtin.assert:
+    that:
+    - ansible_facts['os_family'] == 'Windows'
+    - ansible_facts['distribution'] is search('Microsoft Windows Server 2016')
+    success_msg: "{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_major_version'] }} is the detected operating system."
+    fail_msg: |
+      This role can only be run against Windows Server 2016 editions.
+      {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_major_version'] }} is not supported.
+  tags: always
+
+- name: Set fact if Server Core
+  ansible.builtin.set_fact:
+    stig_server_2016_server_core: true
+  when: ansible_facts['os_installation_type'] == 'Server Core'
+  tags: always
+
+# A Permission path's %Var% resolves here; lowercased because Windows ignores the case STIGs vary.
+- name: Index the target's environment by lowercased name
+  ansible.builtin.set_fact:
+    stig_server_2016_env: "{{ dict(ansible_facts['env'].keys() | map('lower') | zip(ansible_facts['env'].values())) }}"
+  tags: always
+
+- name: Execute the CAT 1 tasks
+  ansible.builtin.import_tasks: cat1.yml
+  when: stig_server_2016_cat1 | bool
+  tags: cat1
+
+- name: Execute the CAT 2 tasks
+  ansible.builtin.import_tasks: cat2.yml
+  when: stig_server_2016_cat2 | bool
+  tags: cat2
+
+- name: Execute the CAT 3 tasks
+  ansible.builtin.import_tasks: cat3.yml
+  when: stig_server_2016_cat3 | bool
+  tags: cat3
+

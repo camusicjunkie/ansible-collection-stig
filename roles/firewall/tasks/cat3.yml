@@ -1,0 +1,144 @@
+- name: V-241994 | LOW | Logging
+  block:
+  - name: V-241994.a | LOW | Set LogFileSize in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging
+      name: LogFileSize
+      data: '{{ stig_firewall_241994_a_logfilesize }}'
+      type: dword
+  - name: V-241994.b | LOW | Set LogFileSize in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\DomainProfile\Logging
+      name: LogFileSize
+      data: '{{ stig_firewall_241994_b_logfilesize }}'
+      type: dword
+  when: stig_firewall_241994_when | bool
+
+- name: V-241995 | LOW | Logging
+  block:
+  - name: V-241995.a | LOW | Set LogDroppedPackets in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging
+      name: LogDroppedPackets
+      data: 1
+      type: dword
+  - name: V-241995.b | LOW | Set LogDroppedPackets in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\DomainProfile\Logging
+      name: LogDroppedPackets
+      data: 1
+      type: dword
+  when: stig_firewall_241995_when | bool
+
+- name: V-241996 | LOW | Logging
+  block:
+  - name: V-241996.a | LOW | Set LogSuccessfulConnections in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging
+      name: LogSuccessfulConnections
+      data: 1
+      type: dword
+  - name: V-241996.b | LOW | Set LogSuccessfulConnections in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\DomainProfile\Logging
+      name: LogSuccessfulConnections
+      data: 1
+      type: dword
+  when: stig_firewall_241996_when | bool
+
+- name: V-241999 | LOW | Logging
+  block:
+  - name: V-241999.a | LOW | Set LogFileSize in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging
+      name: LogFileSize
+      data: '{{ stig_firewall_241999_a_logfilesize }}'
+      type: dword
+  - name: V-241999.b | LOW | Set LogFileSize in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfile\Logging
+      name: LogFileSize
+      data: '{{ stig_firewall_241999_b_logfilesize }}'
+      type: dword
+  when: stig_firewall_241999_when | bool
+
+- name: V-242000 | LOW | Logging
+  block:
+  - name: V-242000.a | LOW | Set LogDroppedPackets in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging
+      name: LogDroppedPackets
+      data: 1
+      type: dword
+  - name: V-242000.b | LOW | Set LogDroppedPackets in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfile\Logging
+      name: LogDroppedPackets
+      data: 1
+      type: dword
+  when: stig_firewall_242000_when | bool
+
+- name: V-242001 | LOW | Logging
+  block:
+  - name: V-242001.a | LOW | Set LogSuccessfulConnections in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging
+      name: LogSuccessfulConnections
+      data: 1
+      type: dword
+  - name: V-242001.b | LOW | Set LogSuccessfulConnections in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfile\Logging
+      name: LogSuccessfulConnections
+      data: 1
+      type: dword
+  when: stig_firewall_242001_when | bool
+
+- name: V-242006 | LOW | Logging
+  block:
+  - name: V-242006.a | LOW | Set LogFileSize in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging
+      name: LogFileSize
+      data: '{{ stig_firewall_242006_a_logfilesize }}'
+      type: dword
+  - name: V-242006.b | LOW | Set LogFileSize in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile\Logging
+      name: LogFileSize
+      data: '{{ stig_firewall_242006_b_logfilesize }}'
+      type: dword
+  when: stig_firewall_242006_when | bool
+
+- name: V-242007 | LOW | Logging
+  block:
+  - name: V-242007.a | LOW | Set LogDroppedPackets in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging
+      name: LogDroppedPackets
+      data: 1
+      type: dword
+  - name: V-242007.b | LOW | Set LogDroppedPackets in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile\Logging
+      name: LogDroppedPackets
+      data: 1
+      type: dword
+  when: stig_firewall_242007_when | bool
+
+- name: V-242008 | LOW | Logging
+  block:
+  - name: V-242008.a | LOW | Set LogSuccessfulConnections in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging
+      name: LogSuccessfulConnections
+      data: 1
+      type: dword
+  - name: V-242008.b | LOW | Set LogSuccessfulConnections in Logging
+    ansible.windows.win_regedit:
+      path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile\Logging
+      name: LogSuccessfulConnections
+      data: 1
+      type: dword
+  when: stig_firewall_242008_when | bool
+

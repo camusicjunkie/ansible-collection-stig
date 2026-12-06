@@ -1,5 +1,692 @@
 {
   "converter": "777e72ee4b91200dd053eb584cf428f58b7bf30e",
   "powerstig": "4.30.0-PSGallery",
-  "roles": {}
+  "roles": {
+    "server_2025_dc": {
+      "stig": "WindowsServer-2025-DC",
+      "stig_version": "1.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2025",
+      "rules": 281,
+      "converted": 214,
+      "skipped": {
+        "AdapterSkipped": 1,
+        "Document": 10,
+        "Duplicate": 1,
+        "Manual": 52,
+        "Unparsed": 3
+      },
+      "unanswered": [
+        "stig_server_2025_278192_a_store_name",
+        "stig_server_2025_278192_a_store_location",
+        "stig_server_2025_278192_b_store_name",
+        "stig_server_2025_278192_b_store_location",
+        "stig_server_2025_278192_c_store_name",
+        "stig_server_2025_278192_c_store_location",
+        "stig_server_2025_278192_d_store_name",
+        "stig_server_2025_278192_d_store_location",
+        "stig_server_2025_278193_a_store_name",
+        "stig_server_2025_278193_a_store_location",
+        "stig_server_2025_278193_b_store_name",
+        "stig_server_2025_278193_b_store_location",
+        "stig_server_2025_278194_a_store_name",
+        "stig_server_2025_278194_a_store_location",
+        "stig_server_2025_278194_b_store_name",
+        "stig_server_2025_278194_b_store_location",
+        "stig_server_2025_278197_accounts_rename_administrator_account",
+        "stig_server_2025_278198_accounts_rename_guest_account"
+      ]
+    },
+    "server_2025_ms": {
+      "stig": "WindowsServer-2025-MS",
+      "stig_version": "1.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2025",
+      "rules": 250,
+      "converted": 204,
+      "skipped": {
+        "Document": 7,
+        "Manual": 37,
+        "Unparsed": 2
+      },
+      "unanswered": [
+        "stig_server_2025_278192_a_store_name",
+        "stig_server_2025_278192_a_store_location",
+        "stig_server_2025_278192_b_store_name",
+        "stig_server_2025_278192_b_store_location",
+        "stig_server_2025_278192_c_store_name",
+        "stig_server_2025_278192_c_store_location",
+        "stig_server_2025_278192_d_store_name",
+        "stig_server_2025_278192_d_store_location",
+        "stig_server_2025_278193_a_store_name",
+        "stig_server_2025_278193_a_store_location",
+        "stig_server_2025_278193_b_store_name",
+        "stig_server_2025_278193_b_store_location",
+        "stig_server_2025_278194_a_store_name",
+        "stig_server_2025_278194_a_store_location",
+        "stig_server_2025_278194_b_store_name",
+        "stig_server_2025_278194_b_store_location",
+        "stig_server_2025_278197_accounts_rename_administrator_account",
+        "stig_server_2025_278198_accounts_rename_guest_account"
+      ]
+    },
+    "server_2022_dc": {
+      "stig": "WindowsServer-2022-DC",
+      "stig_version": "2.8",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2022",
+      "rules": 276,
+      "converted": 215,
+      "skipped": {
+        "AdapterSkipped": 1,
+        "Document": 9,
+        "Manual": 51
+      },
+      "unanswered": [
+        "stig_server_2022_254442_a_store_name",
+        "stig_server_2022_254442_a_store_location",
+        "stig_server_2022_254442_b_store_name",
+        "stig_server_2022_254442_b_store_location",
+        "stig_server_2022_254442_c_store_name",
+        "stig_server_2022_254442_c_store_location",
+        "stig_server_2022_254442_d_store_name",
+        "stig_server_2022_254442_d_store_location",
+        "stig_server_2022_254443_store_name",
+        "stig_server_2022_254443_store_location",
+        "stig_server_2022_254447_accounts_rename_administrator_account",
+        "stig_server_2022_254448_accounts_rename_guest_account",
+        "stig_server_2022_254248_servicename",
+        "stig_server_2022_254248_startuptype",
+        "stig_server_2022_254265_servicename",
+        "stig_server_2022_254265_startuptype"
+      ]
+    },
+    "server_2022_ms": {
+      "stig": "WindowsServer-2022-MS",
+      "stig_version": "2.8",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2022",
+      "rules": 246,
+      "converted": 206,
+      "skipped": {
+        "Document": 5,
+        "Manual": 35
+      },
+      "unanswered": [
+        "stig_server_2022_254442_a_store_name",
+        "stig_server_2022_254442_a_store_location",
+        "stig_server_2022_254442_b_store_name",
+        "stig_server_2022_254442_b_store_location",
+        "stig_server_2022_254442_c_store_name",
+        "stig_server_2022_254442_c_store_location",
+        "stig_server_2022_254442_d_store_name",
+        "stig_server_2022_254442_d_store_location",
+        "stig_server_2022_254443_store_name",
+        "stig_server_2022_254443_store_location",
+        "stig_server_2022_254447_accounts_rename_administrator_account",
+        "stig_server_2022_254448_accounts_rename_guest_account",
+        "stig_server_2022_254248_servicename",
+        "stig_server_2022_254248_startuptype",
+        "stig_server_2022_254265_servicename",
+        "stig_server_2022_254265_startuptype"
+      ]
+    },
+    "server_2019_dc": {
+      "stig": "WindowsServer-2019-DC",
+      "stig_version": "3.8",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2019",
+      "rules": 277,
+      "converted": 217,
+      "skipped": {
+        "Document": 9,
+        "Manual": 51
+      },
+      "unanswered": [
+        "stig_server_2019_205648_a_store_name",
+        "stig_server_2019_205648_a_store_location",
+        "stig_server_2019_205648_b_store_name",
+        "stig_server_2019_205648_b_store_location",
+        "stig_server_2019_205648_c_store_name",
+        "stig_server_2019_205648_c_store_location",
+        "stig_server_2019_205648_d_store_name",
+        "stig_server_2019_205648_d_store_location",
+        "stig_server_2019_205649_store_name",
+        "stig_server_2019_205649_store_location",
+        "stig_server_2019_205650_a_store_name",
+        "stig_server_2019_205650_a_store_location",
+        "stig_server_2019_205650_b_store_name",
+        "stig_server_2019_205650_b_store_location",
+        "stig_server_2019_205909_accounts_rename_administrator_account",
+        "stig_server_2019_205910_accounts_rename_guest_account",
+        "stig_server_2019_205850_servicename",
+        "stig_server_2019_205850_startuptype",
+        "stig_server_2019_214936_servicename",
+        "stig_server_2019_214936_startuptype",
+        "stig_server_2019_205756_create_symbolic_links"
+      ]
+    },
+    "server_2019_ms": {
+      "stig": "WindowsServer-2019-MS",
+      "stig_version": "3.8",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2019",
+      "rules": 247,
+      "converted": 208,
+      "skipped": {
+        "Document": 5,
+        "Manual": 34
+      },
+      "unanswered": [
+        "stig_server_2019_205648_a_store_name",
+        "stig_server_2019_205648_a_store_location",
+        "stig_server_2019_205648_b_store_name",
+        "stig_server_2019_205648_b_store_location",
+        "stig_server_2019_205648_c_store_name",
+        "stig_server_2019_205648_c_store_location",
+        "stig_server_2019_205648_d_store_name",
+        "stig_server_2019_205648_d_store_location",
+        "stig_server_2019_205649_store_name",
+        "stig_server_2019_205649_store_location",
+        "stig_server_2019_205650_a_store_name",
+        "stig_server_2019_205650_a_store_location",
+        "stig_server_2019_205650_b_store_name",
+        "stig_server_2019_205650_b_store_location",
+        "stig_server_2019_205909_accounts_rename_administrator_account",
+        "stig_server_2019_205910_accounts_rename_guest_account",
+        "stig_server_2019_205850_servicename",
+        "stig_server_2019_205850_startuptype",
+        "stig_server_2019_214936_servicename",
+        "stig_server_2019_214936_startuptype"
+      ]
+    },
+    "server_2016_dc": {
+      "stig": "WindowsServer-2016-DC",
+      "stig_version": "2.10",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2016",
+      "rules": 269,
+      "converted": 213,
+      "skipped": {
+        "Document": 11,
+        "Manual": 45
+      },
+      "unanswered": [
+        "stig_server_2016_225021_a_store_name",
+        "stig_server_2016_225021_a_store_location",
+        "stig_server_2016_225021_b_store_name",
+        "stig_server_2016_225021_b_store_location",
+        "stig_server_2016_225021_c_store_name",
+        "stig_server_2016_225021_c_store_location",
+        "stig_server_2016_225021_d_store_name",
+        "stig_server_2016_225021_d_store_location",
+        "stig_server_2016_225021_e_store_name",
+        "stig_server_2016_225021_e_store_location",
+        "stig_server_2016_225022_store_name",
+        "stig_server_2016_225022_store_location",
+        "stig_server_2016_225023_store_name",
+        "stig_server_2016_225023_store_location",
+        "stig_server_2016_225026_accounts_rename_administrator_account",
+        "stig_server_2016_225027_accounts_rename_guest_account"
+      ]
+    },
+    "server_2016_ms": {
+      "stig": "WindowsServer-2016-MS",
+      "stig_version": "2.10",
+      "platform": "Windows",
+      "variable_prefix": "stig_server_2016",
+      "rules": 240,
+      "converted": 206,
+      "skipped": {
+        "Document": 7,
+        "Manual": 27
+      },
+      "unanswered": [
+        "stig_server_2016_225021_a_store_name",
+        "stig_server_2016_225021_a_store_location",
+        "stig_server_2016_225021_b_store_name",
+        "stig_server_2016_225021_b_store_location",
+        "stig_server_2016_225021_c_store_name",
+        "stig_server_2016_225021_c_store_location",
+        "stig_server_2016_225021_d_store_name",
+        "stig_server_2016_225021_d_store_location",
+        "stig_server_2016_225021_e_store_name",
+        "stig_server_2016_225021_e_store_location",
+        "stig_server_2016_225022_store_name",
+        "stig_server_2016_225022_store_location",
+        "stig_server_2016_225023_store_name",
+        "stig_server_2016_225023_store_location",
+        "stig_server_2016_225026_accounts_rename_administrator_account",
+        "stig_server_2016_225027_accounts_rename_guest_account"
+      ]
+    },
+    "client_11": {
+      "stig": "WindowsClient-11",
+      "stig_version": "2.7",
+      "platform": "Windows",
+      "variable_prefix": "stig_client_11",
+      "rules": 282,
+      "converted": 238,
+      "skipped": {
+        "Document": 5,
+        "Duplicate": 1,
+        "Manual": 38
+      },
+      "unanswered": [
+        "stig_client_11_253261_minimumpin",
+        "stig_client_11_253427_a_store_name",
+        "stig_client_11_253427_a_store_location",
+        "stig_client_11_253427_b_store_name",
+        "stig_client_11_253427_b_store_location",
+        "stig_client_11_253427_c_store_name",
+        "stig_client_11_253427_c_store_location",
+        "stig_client_11_253427_d_store_name",
+        "stig_client_11_253427_d_store_location",
+        "stig_client_11_253429_a_store_name",
+        "stig_client_11_253429_a_store_location",
+        "stig_client_11_253429_b_store_name",
+        "stig_client_11_253429_b_store_location",
+        "stig_client_11_253430_a_store_name",
+        "stig_client_11_253430_a_store_location",
+        "stig_client_11_253430_c_store_name",
+        "stig_client_11_253430_c_store_location",
+        "stig_client_11_253435_accounts_rename_administrator_account",
+        "stig_client_11_253436_accounts_rename_guest_account"
+      ]
+    },
+    "defender": {
+      "stig": "WindowsDefender-All",
+      "stig_version": "2.8",
+      "platform": "Windows",
+      "variable_prefix": "stig_defender",
+      "rules": 67,
+      "converted": 67,
+      "skipped": {},
+      "unanswered": []
+    },
+    "firewall": {
+      "stig": "WindowsFirewall-All",
+      "stig_version": "2.2",
+      "platform": "Windows",
+      "variable_prefix": "stig_firewall",
+      "rules": 39,
+      "converted": 38,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "dotnetframework_4": {
+      "stig": "DotNetFramework-4",
+      "stig_version": "2.8",
+      "platform": "Windows",
+      "variable_prefix": "stig_dotnetframework_4",
+      "rules": 18,
+      "converted": 6,
+      "skipped": {
+        "Document": 1,
+        "Manual": 11
+      },
+      "unanswered": []
+    },
+    "iisserver_10_0": {
+      "stig": "IISServer-10.0",
+      "stig_version": "3.7",
+      "platform": "Windows",
+      "variable_prefix": "stig_iisserver_10_0",
+      "rules": 54,
+      "converted": 27,
+      "skipped": {
+        "Document": 12,
+        "Duplicate": 1,
+        "Manual": 14
+      },
+      "unanswered": []
+    },
+    "iissite_10_0": {
+      "stig": "IISSite-10.0",
+      "stig_version": "2.15",
+      "platform": "Windows",
+      "variable_prefix": "stig_iissite_10_0",
+      "rules": 49,
+      "converted": 31,
+      "skipped": {
+        "Document": 7,
+        "Duplicate": 1,
+        "Manual": 10
+      },
+      "unanswered": [
+        "stig_iissite_10_0_218762_idletimeout"
+      ]
+    },
+    "sqlserver_2016_instance": {
+      "stig": "SqlServer-2016-Instance",
+      "stig_version": "3.6",
+      "platform": "Windows",
+      "variable_prefix": "stig_sqlserver_2016_instance",
+      "rules": 106,
+      "converted": 49,
+      "skipped": {
+        "Document": 42,
+        "Duplicate": 3,
+        "Manual": 12
+      },
+      "unanswered": [
+        "stig_sqlserver_2016_instance_213964_logins",
+        "stig_sqlserver_2016_instance_214029_variablevalue"
+      ]
+    },
+    "sqlserver_2022_instance": {
+      "stig": "SqlServer-2022-Instance",
+      "stig_version": "1.4",
+      "platform": "Windows",
+      "variable_prefix": "stig_sqlserver_2022_instance",
+      "rules": 84,
+      "converted": 17,
+      "skipped": {
+        "Document": 51,
+        "Manual": 16
+      },
+      "unanswered": [
+        "stig_sqlserver_2022_instance_271310_a_disabledbydefault_and_a_value_of_1_for_enabled_for_both_client_and_server",
+        "stig_sqlserver_2022_instance_271310_b_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys",
+        "stig_sqlserver_2022_instance_271310_c_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys",
+        "stig_sqlserver_2022_instance_271310_d_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys",
+        "stig_sqlserver_2022_instance_271310_e_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys",
+        "stig_sqlserver_2022_instance_271400_logins"
+      ]
+    },
+    "ms_edge": {
+      "stig": "MS-Edge",
+      "stig_version": "2.5",
+      "platform": "Windows",
+      "variable_prefix": "stig_ms_edge",
+      "rules": 61,
+      "converted": 56,
+      "skipped": {
+        "Document": 3,
+        "Manual": 2
+      },
+      "unanswered": [
+        "stig_ms_edge_235719_proxysettings"
+      ]
+    },
+    "google_chrome": {
+      "stig": "Google-Chrome",
+      "stig_version": "2.11",
+      "platform": "Windows",
+      "variable_prefix": "stig_google_chrome",
+      "rules": 46,
+      "converted": 45,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": [
+        "stig_google_chrome_221563_1",
+        "stig_google_chrome_221564_defaultsearchprovidername",
+        "stig_google_chrome_221565_defaultsearchprovidersearchurl"
+      ]
+    },
+    "firefox": {
+      "stig": "FireFox-All",
+      "stig_version": "6.7",
+      "platform": "Windows",
+      "variable_prefix": "stig_firefox",
+      "rules": 51,
+      "converted": 43,
+      "skipped": {
+        "Manual": 8
+      },
+      "unanswered": []
+    },
+    "internetexplorer_11": {
+      "stig": "InternetExplorer-11",
+      "stig_version": "2.6",
+      "platform": "Windows",
+      "variable_prefix": "stig_internetexplorer_11",
+      "rules": 139,
+      "converted": 138,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "adobe_acrobatpro": {
+      "stig": "Adobe-AcrobatPro",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_adobe_acrobatpro",
+      "rules": 23,
+      "converted": 22,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "adobe_acrobatreader": {
+      "stig": "Adobe-AcrobatReader",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_adobe_acrobatreader",
+      "rules": 27,
+      "converted": 26,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_365proplus": {
+      "stig": "Office-365ProPlus",
+      "stig_version": "3.5",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_365proplus",
+      "rules": 142,
+      "converted": 129,
+      "skipped": {
+        "Document": 13
+      },
+      "unanswered": []
+    },
+    "office_system2016": {
+      "stig": "Office-System2016",
+      "stig_version": "2.5",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_system2016",
+      "rules": 23,
+      "converted": 22,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_access2016": {
+      "stig": "Office-Access2016",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_access2016",
+      "rules": 17,
+      "converted": 16,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_excel2016": {
+      "stig": "Office-Excel2016",
+      "stig_version": "2.2",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_excel2016",
+      "rules": 42,
+      "converted": 41,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_onenote2016": {
+      "stig": "Office-OneNote2016",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_onenote2016",
+      "rules": 11,
+      "converted": 10,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_outlook2016": {
+      "stig": "Office-Outlook2016",
+      "stig_version": "2.4",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_outlook2016",
+      "rules": 64,
+      "converted": 63,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_powerpoint2016": {
+      "stig": "Office-PowerPoint2016",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_powerpoint2016",
+      "rules": 38,
+      "converted": 37,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_publisher2016": {
+      "stig": "Office-Publisher2016",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_publisher2016",
+      "rules": 16,
+      "converted": 15,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_skype2016": {
+      "stig": "Office-Skype2016",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_skype2016",
+      "rules": 4,
+      "converted": 3,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "office_word2016": {
+      "stig": "Office-Word2016",
+      "stig_version": "2.1",
+      "platform": "Windows",
+      "variable_prefix": "stig_office_word2016",
+      "rules": 35,
+      "converted": 34,
+      "skipped": {
+        "Manual": 1
+      },
+      "unanswered": []
+    },
+    "rhel_9": {
+      "stig": "RHEL-9",
+      "stig_version": "2.8",
+      "platform": "EL",
+      "variable_prefix": "stig_rhel_9",
+      "rules": 481,
+      "converted": 113,
+      "skipped": {
+        "AdapterSkipped": 18,
+        "Document": 33,
+        "Duplicate": 4,
+        "Manual": 313
+      },
+      "unanswered": [
+        "stig_rhel_9_257945_a_containsline",
+        "stig_rhel_9_257945_a_doesnotcontainpattern",
+        "stig_rhel_9_258049_containsline",
+        "stig_rhel_9_258049_doesnotcontainpattern",
+        "stig_rhel_9_258056_containsline",
+        "stig_rhel_9_258056_doesnotcontainpattern",
+        "stig_rhel_9_258068_containsline",
+        "stig_rhel_9_258068_doesnotcontainpattern",
+        "stig_rhel_9_258156_containsline",
+        "stig_rhel_9_258156_doesnotcontainpattern",
+        "stig_rhel_9_258163_containsline",
+        "stig_rhel_9_258163_doesnotcontainpattern"
+      ]
+    },
+    "oraclelinux_9": {
+      "stig": "OracleLinux-9",
+      "stig_version": "1.1",
+      "platform": "EL",
+      "variable_prefix": "stig_oraclelinux_9",
+      "rules": 411,
+      "converted": 102,
+      "skipped": {
+        "AdapterSkipped": 13,
+        "Document": 33,
+        "Duplicate": 3,
+        "Manual": 256,
+        "Unparsed": 1,
+        "WrongOsFamily": 3
+      },
+      "unanswered": [
+        "stig_oraclelinux_9_271582_containsline",
+        "stig_oraclelinux_9_271582_doesnotcontainpattern"
+      ]
+    },
+    "oraclelinux_8": {
+      "stig": "OracleLinux-8",
+      "stig_version": "2.4",
+      "platform": "EL",
+      "variable_prefix": "stig_oraclelinux_8",
+      "rules": 420,
+      "converted": 151,
+      "skipped": {
+        "AdapterSkipped": 25,
+        "Document": 3,
+        "Manual": 241
+      },
+      "unanswered": [
+        "stig_oraclelinux_8_248533_containsline",
+        "stig_oraclelinux_8_248533_doesnotcontainpattern",
+        "stig_oraclelinux_8_248652_a_containsline",
+        "stig_oraclelinux_8_248652_a_doesnotcontainpattern",
+        "stig_oraclelinux_8_248652_b_containsline",
+        "stig_oraclelinux_8_248652_b_doesnotcontainpattern",
+        "stig_oraclelinux_8_248652_c_containsline",
+        "stig_oraclelinux_8_248652_c_doesnotcontainpattern",
+        "stig_oraclelinux_8_248652_d_containsline",
+        "stig_oraclelinux_8_248652_d_doesnotcontainpattern",
+        "stig_oraclelinux_8_248652_e_containsline",
+        "stig_oraclelinux_8_248652_e_doesnotcontainpattern",
+        "stig_oraclelinux_8_248652_f_containsline",
+        "stig_oraclelinux_8_248652_f_doesnotcontainpattern",
+        "stig_oraclelinux_8_248653_containsline",
+        "stig_oraclelinux_8_248653_doesnotcontainpattern",
+        "stig_oraclelinux_8_248695_containsline",
+        "stig_oraclelinux_8_248695_doesnotcontainpattern",
+        "stig_oraclelinux_8_248696_containsline",
+        "stig_oraclelinux_8_248696_doesnotcontainpattern",
+        "stig_oraclelinux_8_248700_containsline",
+        "stig_oraclelinux_8_248700_doesnotcontainpattern",
+        "stig_oraclelinux_8_248712_containsline",
+        "stig_oraclelinux_8_248712_doesnotcontainpattern",
+        "stig_oraclelinux_8_248820_containsline",
+        "stig_oraclelinux_8_248820_doesnotcontainpattern",
+        "stig_oraclelinux_8_252658_containsline",
+        "stig_oraclelinux_8_252658_doesnotcontainpattern",
+        "stig_oraclelinux_8_252659_containsline",
+        "stig_oraclelinux_8_252659_doesnotcontainpattern"
+      ]
+    }
+  }
 }

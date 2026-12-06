@@ -1,0 +1,1209 @@
+- name: V-248533 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248533_containsline }}"
+  block:
+  - name: Assert the organization values for V-248533 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248533_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248533_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248533 needs stig_oraclelinux_8_248533_containsline, stig_oraclelinux_8_248533_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248533 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248533_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/login.defs
+      line: '{{ stig_oraclelinux_8_248533_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248533_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248533_when | bool
+  when: stig_oraclelinux_8_248533_when | bool
+
+- name: V-248538 | MEDIUM | grub.cfg
+  block:
+  - name: V-248538.a | MEDIUM | Ensure grub.cfg contains "set superusers="[someuniqueUserNamehere]""
+    ansible.builtin.lineinfile:
+      path: /boot/efi/EFI/redhat/grub.cfg
+      line: set superusers="[someuniqueUserNamehere]"
+      regexp: '#\s*set\s*superusers\s*=\s*"[someuniqueUserNamehere]"'
+    become: true
+  - name: V-248538.b | MEDIUM | Ensure grub.cfg contains "export superusers"
+    ansible.builtin.lineinfile:
+      path: /boot/efi/EFI/redhat/grub.cfg
+      line: export superusers
+      regexp: '#\s*export\s*superusers'
+    become: true
+  when: stig_oraclelinux_8_248538_when | bool
+
+- name: V-248539 | MEDIUM | grub.cfg
+  block:
+  - name: V-248539.a | MEDIUM | Ensure grub.cfg contains "set superusers="[someuniqueUserNamehere]""
+    ansible.builtin.lineinfile:
+      path: /boot/grub2/grub.cfg
+      line: set superusers="[someuniqueUserNamehere]"
+      regexp: '#\s*set\s*superusers\s*=\s*"[someuniqueUserNamehere]"'
+    become: true
+  - name: V-248539.b | MEDIUM | Ensure grub.cfg contains "export superusers"
+    ansible.builtin.lineinfile:
+      path: /boot/grub2/grub.cfg
+      line: export superusers
+      regexp: '#\s*export\s*superusers'
+    become: true
+  when: stig_oraclelinux_8_248539_when | bool
+
+- name: V-248541 | MEDIUM | Ensure rescue.service contains "ExecStart=-/usr/lib/systemd/systemd-sulogin-shell rescue"
+  ansible.builtin.lineinfile:
+    path: /usr/lib/systemd/system/rescue.service
+    line: ExecStart=-/usr/lib/systemd/systemd-sulogin-shell rescue
+    regexp: '#\s*ExecStart\s*=\s*-/usr/lib/systemd/systemd-sulogin-shell\s*rescue'
+  become: true
+  when: stig_oraclelinux_8_248541_when | bool
+
+- name: V-248542 | MEDIUM | Ensure emergency.service contains "ExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergency"
+  ansible.builtin.lineinfile:
+    path: /usr/lib/systemd/system/emergency.service
+    line: ExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergency
+    regexp: '#\s*ExecStart\s*=\s*-/usr/lib/systemd/systemd-sulogin-shell\s*emergency'
+  become: true
+  when: stig_oraclelinux_8_248542_when | bool
+
+- name: V-248544 | MEDIUM | Ensure password-auth contains "password sufficient pam_unix.so sha512"
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/password-auth
+    line: password sufficient pam_unix.so sha512
+    regexp: '#\s*password\s*sufficient\s*pam_unix.so\s*sha512'
+  become: true
+  when: stig_oraclelinux_8_248544_when | bool
+
+- name: V-248560 | MEDIUM | Ensure sshd contains "# CRYPTO_POLICY="
+  ansible.builtin.lineinfile:
+    path: /etc/sysconfig/sshd
+    line: '# CRYPTO_POLICY='
+    regexp: '#\s*#\s*CRYPTO_POLICY\s*=\s*'
+  become: true
+  when: stig_oraclelinux_8_248560_when | bool
+
+- name: V-248561 | MEDIUM | Ensure opensshserver.config contains "-oMACS=hmac-sha2-512,hmac-sha2-256,hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com"
+  ansible.builtin.lineinfile:
+    path: /etc/crypto-policies/back-ends/opensshserver.config
+    line: -oMACS=hmac-sha2-512,hmac-sha2-256,hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+    regexp: '#\s*-oMACS\s*=\s*hmac-sha2-512,hmac-sha2-256,hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com'
+  become: true
+  when: stig_oraclelinux_8_248561_when | bool
+
+- name: V-248562 | MEDIUM | Ensure opensshserver.config contains "CRYPTO_POLICY='-oCiphers=aes256-ctr,aes192-ctr,aes128-ctr,aes256-gcm@openssh.com,aes128-gcm@openssh.com'"
+  ansible.builtin.lineinfile:
+    path: /etc/crypto-policies/back-ends/opensshserver.config
+    line: CRYPTO_POLICY='-oCiphers=aes256-ctr,aes192-ctr,aes128-ctr,aes256-gcm@openssh.com,aes128-gcm@openssh.com'
+    regexp: "#\\s*CRYPTO_POLICY\\s*=\\s*'-oCiphers\\s*=\\s*aes256-ctr,aes192-ctr,aes128-ctr,aes256-gcm@openssh.com,aes128-gcm@openssh.com'"
+  become: true
+  when: stig_oraclelinux_8_248562_when | bool
+
+- name: V-248564 | MEDIUM | Ensure opensslcnf.config contains ".include /etc/crypto-policies/back-ends/opensslcnf.config"
+  ansible.builtin.lineinfile:
+    path: /etc/crypto-policies/back-ends/opensslcnf.config
+    line: .include /etc/crypto-policies/back-ends/opensslcnf.config
+    regexp: '#\s*.include\s*/etc/crypto-policies/back-ends/opensslcnf.config'
+  become: true
+  when: stig_oraclelinux_8_248564_when | bool
+
+- name: V-248565 | MEDIUM | opensslcnf.config
+  block:
+  - name: V-248565.a | MEDIUM | Ensure opensslcnf.config contains "MinProtocol = TLSv1.2"
+    ansible.builtin.lineinfile:
+      path: /etc/crypto-policies/back-ends/opensslcnf.config
+      line: MinProtocol = TLSv1.2
+      regexp: '#\s*MinProtocol\s*=\s*TLSv1.2'
+    become: true
+  - name: V-248565.b | MEDIUM | Ensure opensslcnf.config contains "TLS.MinProtocol = TLSv1.2"
+    ansible.builtin.lineinfile:
+      path: /etc/crypto-policies/back-ends/opensslcnf.config
+      line: TLS.MinProtocol = TLSv1.2
+      regexp: '#\s*TLS.MinProtocol\s*=\s*TLSv1.2'
+    become: true
+  - name: V-248565.c | MEDIUM | Ensure opensslcnf.config contains "DTLS.MinProtocol = DTLSv1.2"
+    ansible.builtin.lineinfile:
+      path: /etc/crypto-policies/back-ends/opensslcnf.config
+      line: DTLS.MinProtocol = DTLSv1.2
+      regexp: '#\s*DTLS.MinProtocol\s*=\s*DTLSv1.2'
+    become: true
+  when: stig_oraclelinux_8_248565_when | bool
+
+- name: 'V-248581 | MEDIUM | Ensure sudoers.d contains "%admin ALL=(ALL) NOPASSWD: ALL"'
+  ansible.builtin.lineinfile:
+    path: /etc/sudoers.d
+    line: '%admin ALL=(ALL) NOPASSWD: ALL'
+    regexp: '#\s*%admin\s*ALL\s*=\s*(ALL)\s*NOPASSWD:\s*ALL'
+  become: true
+  when: stig_oraclelinux_8_248581_when | bool
+
+- name: V-248590 | MEDIUM | Ensure grub contains "GRUB_CMDLINE_LINUX="page_poison=1""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="page_poison=1"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"page_poison\s*=\s*1"'
+  become: true
+  when: stig_oraclelinux_8_248590_when | bool
+
+- name: V-248591 | MEDIUM | Ensure grub contains "GRUB_CMDLINE_LINUX="vsyscall=none""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="vsyscall=none"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"vsyscall\s*=\s*none"'
+  become: true
+  when: stig_oraclelinux_8_248591_when | bool
+
+- name: V-248592 | MEDIUM | Ensure grub contains "GRUB_CMDLINE_LINUX="... init_on_free=1""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="... init_on_free=1"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"...\s*init_on_free\s*=\s*1"'
+  become: true
+  when: stig_oraclelinux_8_248592_when | bool
+
+- name: V-248596 | MEDIUM | Ensure config contains "SELINUXTYPE = targeted"
+  ansible.builtin.lineinfile:
+    path: /etc/selinux/config
+    line: SELINUXTYPE = targeted
+    regexp: '#\s*SELINUXTYPE\s*=\s*targeted'
+  become: true
+  when: stig_oraclelinux_8_248596_when | bool
+
+- name: V-248621 | MEDIUM | Ensure usbflash contains "UUID=2bc871e4-e2a3-4f29-9ece-3be60c835222 /mnt/usbflash vfat noauto,owner,ro,nosuid,nodev,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /mnt/usbflash
+    line: UUID=2bc871e4-e2a3-4f29-9ece-3be60c835222 /mnt/usbflash vfat noauto,owner,ro,nosuid,nodev,noexec 0 0
+    regexp: '#\s*UUID\s*=\s*2bc871e4-e2a3-4f29-9ece-3be60c835222\s*/mnt/usbflash\s*vfat\s*noauto,owner,ro,nosuid,nodev,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248621_when | bool
+
+- name: V-248624 | MEDIUM | Ensure fstab contains "UUID=e06097bb-cfcd-437b-9e4d-a691f5662a7d /store nfs rw,nosuid,nodev,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    line: UUID=e06097bb-cfcd-437b-9e4d-a691f5662a7d /store nfs rw,nosuid,nodev,noexec 0 0
+    regexp: '#\s*UUID\s*=\s*e06097bb-cfcd-437b-9e4d-a691f5662a7d\s*/store\s*nfs\s*rw,nosuid,nodev,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248624_when | bool
+
+- name: V-248628 | MEDIUM | Ensure kdump service is disabled
+  ansible.builtin.systemd_service:
+    name: kdump
+    enabled: false
+  become: true
+  when: stig_oraclelinux_8_248628_when | bool
+
+- name: V-248632 | MEDIUM | Ensure coredump.conf contains "Storage=none"
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/coredump.conf
+    line: Storage=none
+    regexp: '#\s*Storage\s*=\s*none'
+  become: true
+  when: stig_oraclelinux_8_248632_when | bool
+
+- name: V-248633 | MEDIUM | Ensure coredump.conf contains "ProcessSizeMax=0"
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/coredump.conf
+    line: ProcessSizeMax=0
+    regexp: '#\s*ProcessSizeMax\s*=\s*0'
+  become: true
+  when: stig_oraclelinux_8_248633_when | bool
+
+- name: V-248644 | MEDIUM | Ensure login.defs contains "CREATE_HOME yes"
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    line: CREATE_HOME yes
+    regexp: ^#\s*CREATE_HOME.*$|^CREATE_HOME\s*(?!yes\b)\w*$|^CREATE_HOME\t.*
+  become: true
+  when: stig_oraclelinux_8_248644_when | bool
+
+- name: V-248652 | MEDIUM | password-auth, system-auth
+  block:
+  - name: V-248652.a | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_248652_a_containsline }}"
+    block:
+    - name: Assert the organization values for V-248652.a have been filled in
+      ansible.builtin.assert:
+        that:
+        - stig_oraclelinux_8_248652_a_containsline | default("", true) | length > 0
+        - stig_oraclelinux_8_248652_a_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-248652.a needs stig_oraclelinux_8_248652_a_containsline, stig_oraclelinux_8_248652_a_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-248652.a | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_248652_a_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/password-auth
+        line: '{{ stig_oraclelinux_8_248652_a_containsline }}'
+        regexp: '{{ stig_oraclelinux_8_248652_a_doesnotcontainpattern }}'
+      become: true
+  - name: V-248652.b | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_248652_b_containsline }}"
+    block:
+    - name: Assert the organization values for V-248652.b have been filled in
+      ansible.builtin.assert:
+        that:
+        - stig_oraclelinux_8_248652_b_containsline | default("", true) | length > 0
+        - stig_oraclelinux_8_248652_b_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-248652.b needs stig_oraclelinux_8_248652_b_containsline, stig_oraclelinux_8_248652_b_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-248652.b | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_248652_b_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/password-auth
+        line: '{{ stig_oraclelinux_8_248652_b_containsline }}'
+        regexp: '{{ stig_oraclelinux_8_248652_b_doesnotcontainpattern }}'
+      become: true
+  - name: V-248652.c | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_248652_c_containsline }}"
+    block:
+    - name: Assert the organization values for V-248652.c have been filled in
+      ansible.builtin.assert:
+        that:
+        - stig_oraclelinux_8_248652_c_containsline | default("", true) | length > 0
+        - stig_oraclelinux_8_248652_c_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-248652.c needs stig_oraclelinux_8_248652_c_containsline, stig_oraclelinux_8_248652_c_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-248652.c | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_248652_c_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/password-auth
+        line: '{{ stig_oraclelinux_8_248652_c_containsline }}'
+        regexp: '{{ stig_oraclelinux_8_248652_c_doesnotcontainpattern }}'
+      become: true
+  - name: V-248652.d | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_248652_d_containsline }}"
+    block:
+    - name: Assert the organization values for V-248652.d have been filled in
+      ansible.builtin.assert:
+        that:
+        - stig_oraclelinux_8_248652_d_containsline | default("", true) | length > 0
+        - stig_oraclelinux_8_248652_d_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-248652.d needs stig_oraclelinux_8_248652_d_containsline, stig_oraclelinux_8_248652_d_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-248652.d | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_248652_d_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/system-auth
+        line: '{{ stig_oraclelinux_8_248652_d_containsline }}'
+        regexp: '{{ stig_oraclelinux_8_248652_d_doesnotcontainpattern }}'
+      become: true
+  - name: V-248652.e | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_248652_e_containsline }}"
+    block:
+    - name: Assert the organization values for V-248652.e have been filled in
+      ansible.builtin.assert:
+        that:
+        - stig_oraclelinux_8_248652_e_containsline | default("", true) | length > 0
+        - stig_oraclelinux_8_248652_e_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-248652.e needs stig_oraclelinux_8_248652_e_containsline, stig_oraclelinux_8_248652_e_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-248652.e | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_248652_e_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/system-auth
+        line: '{{ stig_oraclelinux_8_248652_e_containsline }}'
+        regexp: '{{ stig_oraclelinux_8_248652_e_doesnotcontainpattern }}'
+      become: true
+  - name: V-248652.f | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_248652_f_containsline }}"
+    block:
+    - name: Assert the organization values for V-248652.f have been filled in
+      ansible.builtin.assert:
+        that:
+        - stig_oraclelinux_8_248652_f_containsline | default("", true) | length > 0
+        - stig_oraclelinux_8_248652_f_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-248652.f needs stig_oraclelinux_8_248652_f_containsline, stig_oraclelinux_8_248652_f_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-248652.f | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_248652_f_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/system-auth
+        line: '{{ stig_oraclelinux_8_248652_f_containsline }}'
+        regexp: '{{ stig_oraclelinux_8_248652_f_doesnotcontainpattern }}'
+      become: true
+  when: stig_oraclelinux_8_248652_when | bool
+
+- name: V-248653 | MEDIUM | Ensure faillock.conf contains "{{ stig_oraclelinux_8_248653_containsline }}"
+  block:
+  - name: Assert the organization values for V-248653 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248653_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248653_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248653 needs stig_oraclelinux_8_248653_containsline, stig_oraclelinux_8_248653_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248653 | MEDIUM | Ensure faillock.conf contains "{{ stig_oraclelinux_8_248653_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/security/faillock.conf
+      line: '{{ stig_oraclelinux_8_248653_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248653_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248653_when | bool
+  when: stig_oraclelinux_8_248653_when | bool
+
+- name: V-248655 | MEDIUM | Ensure faillock.conf contains "fail_interval = 900"
+  ansible.builtin.lineinfile:
+    path: /etc/security/faillock.conf
+    line: fail_interval = 900
+    regexp: '#\s*fail_interval\s*=\s*900'
+  become: true
+  when: stig_oraclelinux_8_248655_when | bool
+
+- name: V-248657 | MEDIUM | Ensure faillock.conf contains "unlock_time = 0"
+  ansible.builtin.lineinfile:
+    path: /etc/security/faillock.conf
+    line: unlock_time = 0
+    regexp: '#\s*unlock_time\s*=\s*0'
+  become: true
+  when: stig_oraclelinux_8_248657_when | bool
+
+- name: V-248659 | MEDIUM | Ensure faillock contains "dir = /var/log/faillock"
+  ansible.builtin.lineinfile:
+    path: /var/log/faillock
+    line: dir = /var/log/faillock
+    regexp: '#\s*dir\s*=\s*/var/log/faillock'
+  become: true
+  when: stig_oraclelinux_8_248659_when | bool
+
+- name: V-248661 | MEDIUM | Ensure faillock.conf contains "silent"
+  ansible.builtin.lineinfile:
+    path: /etc/security/faillock.conf
+    line: silent
+    regexp: '#\s*silent'
+  become: true
+  when: stig_oraclelinux_8_248661_when | bool
+
+- name: V-248663 | MEDIUM | Ensure faillock.conf contains "audit"
+  ansible.builtin.lineinfile:
+    path: /etc/security/faillock.conf
+    line: audit
+    regexp: '#\s*audit'
+  become: true
+  when: stig_oraclelinux_8_248663_when | bool
+
+- name: V-248665 | MEDIUM | Ensure faillock.conf contains "even_deny_root"
+  ansible.builtin.lineinfile:
+    path: /etc/security/faillock.conf
+    line: even_deny_root
+    regexp: '#\s*even_deny_root'
+  become: true
+  when: stig_oraclelinux_8_248665_when | bool
+
+- name: V-248668 | MEDIUM | password-auth
+  block:
+  - name: V-248668.a | MEDIUM | Ensure password-auth contains "auth required pam_faillock.so preauth auth required pam_faillock.so authfail account required pam_faillock.so"
+    ansible.builtin.lineinfile:
+      path: /etc/pam.d/password-auth
+      line: auth required pam_faillock.so preauth auth required pam_faillock.so authfail account required pam_faillock.so
+      regexp: '#\s*auth\s*required\s*pam_faillock.so\s*preauth\s*auth\s*required\s*pam_faillock.so\s*authfail\s*account\s*required\s*pam_faillock.so'
+    become: true
+  - name: V-248668.b | MEDIUM | Ensure password-auth contains "auth required pam_faillock.so preauth auth required pam_faillock.so authfail account required pam_faillock.so"
+    ansible.builtin.lineinfile:
+      path: /etc/pam.d/password-auth
+      line: auth required pam_faillock.so preauth auth required pam_faillock.so authfail account required pam_faillock.so
+      regexp: '#\s*auth\s*required\s*pam_faillock.so\s*preauth\s*auth\s*required\s*pam_faillock.so\s*authfail\s*account\s*required\s*pam_faillock.so'
+    become: true
+  - name: V-248668.c | MEDIUM | Ensure password-auth contains "auth required pam_faillock.so preauth auth required pam_faillock.so authfail account required pam_faillock.so"
+    ansible.builtin.lineinfile:
+      path: /etc/pam.d/password-auth
+      line: auth required pam_faillock.so preauth auth required pam_faillock.so authfail account required pam_faillock.so
+      regexp: '#\s*auth\s*required\s*pam_faillock.so\s*preauth\s*auth\s*required\s*pam_faillock.so\s*authfail\s*account\s*required\s*pam_faillock.so'
+    become: true
+  when: stig_oraclelinux_8_248668_when | bool
+
+- name: V-248678 | MEDIUM | Ensure vlock contains "Binary file /usr/bin/vlock matches"
+  ansible.builtin.lineinfile:
+    path: /usr/bin/vlock
+    line: Binary file /usr/bin/vlock matches
+    regexp: '#\s*Binary\s*file\s*/usr/bin/vlock\s*matches'
+  become: true
+  when: stig_oraclelinux_8_248678_when | bool
+
+- name: V-248679 | MEDIUM | Ensure 20-authselect contains "/etc/dconf/db/distro.d/20-authselect:removal-action='lock-screen'"
+  ansible.builtin.lineinfile:
+    path: /etc/dconf/db/distro.d/20-authselect
+    line: /etc/dconf/db/distro.d/20-authselect:removal-action='lock-screen'
+    regexp: "#\\s*/etc/dconf/db/distro.d/20-authselect:removal-action\\s*=\\s*'lock-screen'"
+  become: true
+  when: stig_oraclelinux_8_248679_when | bool
+
+- name: V-248686 | MEDIUM | Ensure password-auth contains "password requisite pam_pwquality.so"
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/password-auth
+    line: password requisite pam_pwquality.so
+    regexp: '#\s*password\s*requisite\s*pam_pwquality.so'
+  become: true
+  when: stig_oraclelinux_8_248686_when | bool
+
+- name: V-248695 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248695_containsline }}"
+  block:
+  - name: Assert the organization values for V-248695 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248695_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248695_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248695 needs stig_oraclelinux_8_248695_containsline, stig_oraclelinux_8_248695_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248695 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248695_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/login.defs
+      line: '{{ stig_oraclelinux_8_248695_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248695_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248695_when | bool
+  when: stig_oraclelinux_8_248695_when | bool
+
+- name: V-248696 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248696_containsline }}"
+  block:
+  - name: Assert the organization values for V-248696 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248696_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248696_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248696 needs stig_oraclelinux_8_248696_containsline, stig_oraclelinux_8_248696_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248696 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248696_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/login.defs
+      line: '{{ stig_oraclelinux_8_248696_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248696_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248696_when | bool
+  when: stig_oraclelinux_8_248696_when | bool
+
+- name: V-248700 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248700_containsline }}"
+  block:
+  - name: Assert the organization values for V-248700 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248700_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248700_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248700 needs stig_oraclelinux_8_248700_containsline, stig_oraclelinux_8_248700_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248700 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248700_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/login.defs
+      line: '{{ stig_oraclelinux_8_248700_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248700_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248700_when | bool
+  when: stig_oraclelinux_8_248700_when | bool
+
+- name: V-248712 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248712_containsline }}"
+  block:
+  - name: Assert the organization values for V-248712 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248712_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248712_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248712 needs stig_oraclelinux_8_248712_containsline, stig_oraclelinux_8_248712_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248712 | MEDIUM | Ensure login.defs contains "{{ stig_oraclelinux_8_248712_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/login.defs
+      line: '{{ stig_oraclelinux_8_248712_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248712_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248712_when | bool
+  when: stig_oraclelinux_8_248712_when | bool
+
+- name: V-248721 | MEDIUM | bashrc, csh.cshrc, profile
+  block:
+  - name: 'V-248721.a | MEDIUM | Ensure bashrc contains "/etc/bashrc: umask 077"'
+    ansible.builtin.lineinfile:
+      path: /etc/bashrc
+      line: '/etc/bashrc: umask 077'
+      regexp: '#\s*/etc/bashrc:\s*umask\s*077'
+    become: true
+  - name: 'V-248721.b | MEDIUM | Ensure csh.cshrc contains "/etc/csh.cshrc: umask 077"'
+    ansible.builtin.lineinfile:
+      path: /etc/csh.cshrc
+      line: '/etc/csh.cshrc: umask 077'
+      regexp: '#\s*/etc/csh.cshrc:\s*umask\s*077'
+    become: true
+  - name: 'V-248721.c | MEDIUM | Ensure csh.cshrc contains "/etc/csh.cshrc: umask 077"'
+    ansible.builtin.lineinfile:
+      path: /etc/csh.cshrc
+      line: '/etc/csh.cshrc: umask 077'
+      regexp: '#\s*/etc/csh.cshrc:\s*umask\s*077'
+    become: true
+  - name: 'V-248721.d | MEDIUM | Ensure profile contains "/etc/profile: umask 077"'
+    ansible.builtin.lineinfile:
+      path: /etc/profile
+      line: '/etc/profile: umask 077'
+      regexp: '#\s*/etc/profile:\s*umask\s*077'
+    become: true
+  - name: 'V-248721.e | MEDIUM | Ensure profile contains "/etc/profile: umask 077"'
+    ansible.builtin.lineinfile:
+      path: /etc/profile
+      line: '/etc/profile: umask 077'
+      regexp: '#\s*/etc/profile:\s*umask\s*077'
+    become: true
+  when: stig_oraclelinux_8_248721_when | bool
+
+- name: V-248723 | MEDIUM | cron
+  block:
+  - name: V-248723.a | MEDIUM | Ensure cron contains "cron.* /var/log/cron"
+    ansible.builtin.lineinfile:
+      path: /var/log/cron
+      line: cron.* /var/log/cron
+      regexp: '#\s*cron.*\s*/var/log/cron'
+    become: true
+  when: stig_oraclelinux_8_248723_when | bool
+
+- name: 'V-248725 | MEDIUM | Ensure aliases contains "postmaster: root"'
+  ansible.builtin.lineinfile:
+    path: /etc/aliases
+    line: 'postmaster: root'
+    regexp: '#\s*postmaster:\s*root'
+  become: true
+  when: stig_oraclelinux_8_248725_when | bool
+
+- name: V-248726 | MEDIUM | Ensure auditd.conf contains "disk_error_action = HALT"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    line: disk_error_action = HALT
+    regexp: '#\s*disk_error_action\s*=\s*HALT'
+  become: true
+  when: stig_oraclelinux_8_248726_when | bool
+
+- name: V-248728 | MEDIUM | Ensure auditd.conf contains "disk_full_action = HALT"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    line: disk_full_action = HALT
+    regexp: '#\s*disk_full_action\s*=\s*HALT'
+  become: true
+  when: stig_oraclelinux_8_248728_when | bool
+
+- name: V-248729 | MEDIUM | Ensure auditd.conf contains "local_events = yes"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    line: local_events = yes
+    regexp: '#\s*local_events\s*=\s*yes'
+  become: true
+  when: stig_oraclelinux_8_248729_when | bool
+
+- name: V-248730 | MEDIUM | Ensure auditd.conf contains "name_format = hostname"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    line: name_format = hostname
+    regexp: ^#\s*name_format.*$|^name_format\s*=\s*(?!hostname$)\w*$
+  become: true
+  when: stig_oraclelinux_8_248730_when | bool
+
+- name: V-248731 | MEDIUM | Ensure auditd.conf contains "log_format = ENRICHED"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    line: log_format = ENRICHED
+    regexp: '#\s*log_format\s*=\s*ENRICHED'
+  become: true
+  when: stig_oraclelinux_8_248731_when | bool
+
+- name: V-248733 | MEDIUM | audit.log
+  block:
+  - name: V-248733.a | MEDIUM | Ensure audit.log contains "log_file = /var/log/audit/audit.log"
+    ansible.builtin.lineinfile:
+      path: /var/log/audit/audit.log
+      line: log_file = /var/log/audit/audit.log
+      regexp: '#\s*log_file\s*=\s*/var/log/audit/audit.log'
+    become: true
+  - name: V-248733.d | MEDIUM | Ensure audit.log contains "rw------- 2 root root 23 Jun 11 11:56 /var/log/audit/audit.log"
+    ansible.builtin.lineinfile:
+      path: /var/log/audit/audit.log
+      line: rw------- 2 root root 23 Jun 11 11:56 /var/log/audit/audit.log
+      regexp: '#\s*rw-------\s*2\s*root\s*root\s*23\s*Jun\s*11\s*11:56\s*/var/log/audit/audit.log'
+    become: true
+  when: stig_oraclelinux_8_248733_when | bool
+
+- name: V-248740 | MEDIUM | Ensure audit.rules contains "-w /etc/shadow -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/shadow -p wa -k identity
+    regexp: '#\s*-w\s*/etc/shadow\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248740_when | bool
+
+- name: V-248741 | MEDIUM | Ensure audit.rules contains "-w /etc/security/opasswd -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/security/opasswd -p wa -k identity
+    regexp: '#\s*-w\s*/etc/security/opasswd\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248741_when | bool
+
+- name: V-248742 | MEDIUM | Ensure audit.rules contains "-w /etc/passwd -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/passwd -p wa -k identity
+    regexp: '#\s*-w\s*/etc/passwd\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248742_when | bool
+
+- name: V-248743 | MEDIUM | Ensure audit.rules contains "-w /etc/gshadow -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/gshadow -p wa -k identity
+    regexp: '#\s*-w\s*/etc/gshadow\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248743_when | bool
+
+- name: V-248744 | MEDIUM | Ensure audit.rules contains "-w /etc/group -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/group -p wa -k identity
+    regexp: '#\s*-w\s*/etc/group\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248744_when | bool
+
+- name: V-248745 | MEDIUM | Ensure audit.rules contains "-w /etc/sudoers -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/sudoers -p wa -k identity
+    regexp: '#\s*-w\s*/etc/sudoers\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248745_when | bool
+
+- name: V-248746 | MEDIUM | Ensure audit.rules contains "-w /etc/sudoers.d/ -p wa -k identity"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /etc/sudoers.d/ -p wa -k identity
+    regexp: '#\s*-w\s*/etc/sudoers.d/\s*-p\s*wa\s*-k\s*identity'
+  become: true
+  when: stig_oraclelinux_8_248746_when | bool
+
+- name: V-248747 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=unset -k privileged-priv_change"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=unset -k privileged-priv_change
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/su\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-priv_change'
+  become: true
+  when: stig_oraclelinux_8_248747_when | bool
+
+- name: V-248748 | MEDIUM | audit.rules
+  block:
+  - name: V-248748.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_mod'
+    become: true
+  - name: V-248748.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_mod'
+    become: true
+  - name: V-248748.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr\s*-F\s*auid\s*=\s*0\s*-k\s*perm_mod'
+    become: true
+  - name: V-248748.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr\s*-F\s*auid\s*=\s*0\s*-k\s*perm_mod'
+    become: true
+  when: stig_oraclelinux_8_248748_when | bool
+
+- name: V-248753 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-chage"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-chage
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/chage\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-chage'
+  become: true
+  when: stig_oraclelinux_8_248753_when | bool
+
+- name: V-248754 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/chcon\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+  become: true
+  when: stig_oraclelinux_8_248754_when | bool
+
+- name: V-248756 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/ssh-agent\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-ssh'
+  become: true
+  when: stig_oraclelinux_8_248756_when | bool
+
+- name: V-248757 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-passwd"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-passwd
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/passwd\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-passwd'
+  become: true
+  when: stig_oraclelinux_8_248757_when | bool
+
+- name: V-248758 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/mount\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-mount'
+  become: true
+  when: stig_oraclelinux_8_248758_when | bool
+
+- name: V-248759 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/umount\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-mount'
+  become: true
+  when: stig_oraclelinux_8_248759_when | bool
+
+- name: V-248760 | MEDIUM | audit.rules
+  block:
+  - name: V-248760.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=unset -k privileged-mount"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=unset -k privileged-mount
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*mount\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-mount'
+    become: true
+  - name: V-248760.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k privileged-mount"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k privileged-mount
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*mount\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-mount'
+    become: true
+  when: stig_oraclelinux_8_248760_when | bool
+
+- name: V-248761 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/sbin/unix_update\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-unix-update'
+  become: true
+  when: stig_oraclelinux_8_248761_when | bool
+
+- name: V-248762 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/sbin/postdrop\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-unix-update'
+  become: true
+  when: stig_oraclelinux_8_248762_when | bool
+
+- name: V-248763 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/sbin/postqueue\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-unix-update'
+  become: true
+  when: stig_oraclelinux_8_248763_when | bool
+
+- name: V-248769 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/libexec/openssh/ssh-keysign\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-ssh'
+  become: true
+  when: stig_oraclelinux_8_248769_when | bool
+
+- name: V-248770 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/setfacl\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+  become: true
+  when: stig_oraclelinux_8_248770_when | bool
+
+- name: V-248771 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=unset -k privileged-pam_timestamp_check"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=unset -k privileged-pam_timestamp_check
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/sbin/pam_timestamp_check\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-pam_timestamp_check'
+  become: true
+  when: stig_oraclelinux_8_248771_when | bool
+
+- name: V-248772 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/newgrp\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*priv_cmd'
+  become: true
+  when: stig_oraclelinux_8_248772_when | bool
+
+- name: V-248773 | MEDIUM | audit.rules
+  block:
+  - name: V-248773.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*init_module,finit_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*module_chng'
+    become: true
+  - name: V-248773.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*init_module,finit_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*module_chng'
+    become: true
+  when: stig_oraclelinux_8_248773_when | bool
+
+- name: V-248774 | MEDIUM | audit.rules
+  block:
+  - name: V-248774.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*rename,unlink,rmdir,renameat,unlinkat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*delete'
+    become: true
+  - name: V-248774.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*rename,unlink,rmdir,renameat,unlinkat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*delete'
+    become: true
+  when: stig_oraclelinux_8_248774_when | bool
+
+- name: V-248779 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-gpasswd"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-gpasswd
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/gpasswd\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-gpasswd'
+  become: true
+  when: stig_oraclelinux_8_248779_when | bool
+
+- name: V-248781 | MEDIUM | audit.rules
+  block:
+  - name: V-248781.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*delete_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*module_chng'
+    become: true
+  - name: V-248781.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*delete_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*module_chng'
+    become: true
+  when: stig_oraclelinux_8_248781_when | bool
+
+- name: V-248782 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=unset -k privileged-crontab"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=unset -k privileged-crontab
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/crontab\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-crontab'
+  become: true
+  when: stig_oraclelinux_8_248782_when | bool
+
+- name: V-248783 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/chsh\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*priv_cmd'
+  become: true
+  when: stig_oraclelinux_8_248783_when | bool
+
+- name: V-248784 | MEDIUM | audit.rules
+  block:
+  - name: V-248784.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*truncate,ftruncate,creat,open,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EPERM\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_access'
+    become: true
+  - name: V-248784.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*truncate,ftruncate,creat,open,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EPERM\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_access'
+    become: true
+  - name: V-248784.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*truncate,ftruncate,creat,open,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EACCES\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_access'
+    become: true
+  - name: V-248784.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*truncate,ftruncate,creat,open,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EACCES\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_access'
+    become: true
+  when: stig_oraclelinux_8_248784_when | bool
+
+- name: V-248790 | MEDIUM | audit.rules
+  block:
+  - name: V-248790.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*chown,fchown,fchownat,lchown\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+    become: true
+  - name: V-248790.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*chown,fchown,fchownat,lchown\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+    become: true
+  when: stig_oraclelinux_8_248790_when | bool
+
+- name: V-248791 | MEDIUM | audit.rules
+  block:
+  - name: V-248791.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*chmod,fchmod,fchmodat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+    become: true
+  - name: V-248791.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_chng"
+    ansible.builtin.lineinfile:
+      path: /etc/audit/rules.d/audit.rules
+      line: -a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_chng
+      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*chmod,fchmod,fchmodat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+    become: true
+  when: stig_oraclelinux_8_248791_when | bool
+
+- name: V-248797 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/sudo\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*priv_cmd'
+  become: true
+  when: stig_oraclelinux_8_248797_when | bool
+
+- name: V-248798 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k privileged-usermod"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k privileged-usermod
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/sbin/usermod\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*privileged-usermod'
+  become: true
+  when: stig_oraclelinux_8_248798_when | bool
+
+- name: V-248799 | MEDIUM | Ensure audit.rules contains "-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
+    regexp: '#\s*-a\s*always,exit\s*-F\s*path\s*=\s*/usr/bin/chacl\s*-F\s*perm\s*=\s*x\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*unset\s*-k\s*perm_chng'
+  become: true
+  when: stig_oraclelinux_8_248799_when | bool
+
+- name: V-248800 | MEDIUM | Ensure audit.rules contains "-w /usr/bin/kmod -p x -k modules"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /usr/bin/kmod -p x -k modules
+    regexp: '#\s*-w\s*/usr/bin/kmod\s*-p\s*x\s*-k\s*modules'
+  become: true
+  when: stig_oraclelinux_8_248800_when | bool
+
+- name: V-248802 | MEDIUM | Ensure audit.rules contains "-w /var/log/lastlog -p wa -k logins"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/rules.d/audit.rules
+    line: -w /var/log/lastlog -p wa -k logins
+    regexp: '#\s*-w\s*/var/log/lastlog\s*-p\s*wa\s*-k\s*logins'
+  become: true
+  when: stig_oraclelinux_8_248802_when | bool
+
+- name: V-248803 | MEDIUM | Ensure grub contains "GRUB_CMDLINE_LINUX="audit=1""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="audit=1"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"audit\s*=\s*1"'
+  become: true
+  when: stig_oraclelinux_8_248803_when | bool
+
+- name: V-248805 | MEDIUM | Ensure usbguard-daemon.conf contains "AuditBackend=LinuxAudit"
+  ansible.builtin.lineinfile:
+    path: /etc/usbguard/usbguard-daemon.conf
+    line: AuditBackend=LinuxAudit
+    regexp: '#\s*AuditBackend\s*=\s*LinuxAudit'
+  become: true
+  when: stig_oraclelinux_8_248805_when | bool
+
+- name: V-248815 | MEDIUM | Ensure auditd.conf contains "overflow_action = syslog"
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    line: overflow_action = syslog
+    regexp: ^#\s*overflow_action.*$|^overflow_action\s*=\s*(?!syslog$)\w*$
+  become: true
+  when: stig_oraclelinux_8_248815_when | bool
+
+- name: V-248820 | MEDIUM | Ensure chrony.conf contains "{{ stig_oraclelinux_8_248820_containsline }}"
+  block:
+  - name: Assert the organization values for V-248820 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_248820_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_248820_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-248820 needs stig_oraclelinux_8_248820_containsline, stig_oraclelinux_8_248820_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-248820 | MEDIUM | Ensure chrony.conf contains "{{ stig_oraclelinux_8_248820_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      line: '{{ stig_oraclelinux_8_248820_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_248820_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_248820_when | bool
+  when: stig_oraclelinux_8_248820_when | bool
+
+- name: V-248828 | MEDIUM | false
+  block:
+  - name: V-248828.a | MEDIUM | Ensure false contains "install uvcvideo /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install uvcvideo /bin/false
+      regexp: '#\s*install\s*uvcvideo\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248828_when | bool
+
+- name: V-248829 | MEDIUM | false
+  block:
+  - name: V-248829.a | MEDIUM | Ensure false contains "install atm /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install atm /bin/false
+      regexp: '#\s*install\s*atm\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248829_when | bool
+
+- name: V-248830 | MEDIUM | false
+  block:
+  - name: V-248830.a | MEDIUM | Ensure false contains "install can /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install can /bin/false
+      regexp: '#\s*install\s*can\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248830_when | bool
+
+- name: V-248831 | MEDIUM | false
+  block:
+  - name: V-248831.a | MEDIUM | Ensure false contains "install sctp /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install sctp /bin/false
+      regexp: '#\s*install\s*sctp\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248831_when | bool
+
+- name: V-248836 | MEDIUM | Ensure autofs service is disabled
+  ansible.builtin.systemd_service:
+    name: autofs
+    enabled: false
+  become: true
+  when: stig_oraclelinux_8_248836_when | bool
+
+- name: V-248837 | MEDIUM | false, blacklist.conf
+  block:
+  - name: V-248837.a | MEDIUM | Ensure false contains "install usb-storage /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install usb-storage /bin/false
+      regexp: '#\s*install\s*usb-storage\s*/bin/false'
+    become: true
+  - name: V-248837.b | MEDIUM | Ensure blacklist.conf contains "/etc/modprobe.d/blacklist.conf:blacklist usb-storage"
+    ansible.builtin.lineinfile:
+      path: /etc/modprobe.d/blacklist.conf
+      line: /etc/modprobe.d/blacklist.conf:blacklist usb-storage
+      regexp: '#\s*/etc/modprobe.d/blacklist.conf:blacklist\s*usb-storage'
+    become: true
+  when: stig_oraclelinux_8_248837_when | bool
+
+- name: V-248843 | MEDIUM | modprobe.d
+  block:
+  - name: V-248843.b | MEDIUM | Ensure modprobe.d contains "blacklist bluetooth"
+    ansible.builtin.lineinfile:
+      path: /etc/modprobe.d
+      line: blacklist bluetooth
+      regexp: '#\s*blacklist\s*bluetooth'
+    become: true
+  when: stig_oraclelinux_8_248843_when | bool
+
+- name: V-248844 | MEDIUM | Ensure shm contains "tmpfs /dev/shm tmpfs defaults,nodev,nosuid,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /dev/shm
+    line: tmpfs /dev/shm tmpfs defaults,nodev,nosuid,noexec 0 0
+    regexp: '#\s*tmpfs\s*/dev/shm\s*tmpfs\s*defaults,nodev,nosuid,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248844_when | bool
+
+- name: V-248847 | MEDIUM | Ensure ol-tmp contains "/dev/mapper/ol-tmp /tmp xfs defaults,nodev,nosuid,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /dev/mapper/ol-tmp
+    line: /dev/mapper/ol-tmp /tmp xfs defaults,nodev,nosuid,noexec 0 0
+    regexp: '#\s*/dev/mapper/ol-tmp\s*/tmp\s*xfs\s*defaults,nodev,nosuid,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248847_when | bool
+
+- name: V-248850 | MEDIUM | Ensure log contains "/dev/mapper/ol-var_log /var/log xfs defaults,nodev,nosuid,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /var/log
+    line: /dev/mapper/ol-var_log /var/log xfs defaults,nodev,nosuid,noexec 0 0
+    regexp: '#\s*/dev/mapper/ol-var_log\s*/var/log\s*xfs\s*defaults,nodev,nosuid,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248850_when | bool
+
+- name: V-248853 | MEDIUM | Ensure audit contains "/dev/mapper/ol-var_log_audit /var/log/audit xfs defaults,nodev,nosuid,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /var/log/audit
+    line: /dev/mapper/ol-var_log_audit /var/log/audit xfs defaults,nodev,nosuid,noexec 0 0
+    regexp: '#\s*/dev/mapper/ol-var_log_audit\s*/var/log/audit\s*xfs\s*defaults,nodev,nosuid,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248853_when | bool
+
+- name: V-248856 | MEDIUM | Ensure tmp contains "/dev/mapper/ol-var_tmp /var/tmp xfs defaults,nodev,nosuid,noexec 0 0"
+  ansible.builtin.lineinfile:
+    path: /var/tmp
+    line: /dev/mapper/ol-var_tmp /var/tmp xfs defaults,nodev,nosuid,noexec 0 0
+    regexp: '#\s*/dev/mapper/ol-var_tmp\s*/var/tmp\s*xfs\s*defaults,nodev,nosuid,noexec\s*0\s*0'
+  become: true
+  when: stig_oraclelinux_8_248856_when | bool
+
+- name: V-248865 | MEDIUM | firewalld.conf
+  block:
+  - name: V-248865.a | MEDIUM | Ensure firewalld.conf contains "# FirewallBackend"
+    ansible.builtin.lineinfile:
+      path: /etc/firewalld/firewalld.conf
+      line: '# FirewallBackend'
+      regexp: '#\s*#\s*FirewallBackend'
+    become: true
+  - name: V-248865.b | MEDIUM | Ensure firewalld.conf contains "FirewallBackend=nftables"
+    ansible.builtin.lineinfile:
+      path: /etc/firewalld/firewalld.conf
+      line: FirewallBackend=nftables
+      regexp: '#\s*FirewallBackend\s*=\s*nftables'
+    become: true
+  when: stig_oraclelinux_8_248865_when | bool
+
+- name: V-248871 | MEDIUM | Ensure system.conf contains "CtrlAltDelBurstAction=none"
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/system.conf
+    line: CtrlAltDelBurstAction=none
+    regexp: '#\s*CtrlAltDelBurstAction\s*=\s*none'
+  become: true
+  when: stig_oraclelinux_8_248871_when | bool
+
+- name: V-248902 | MEDIUM | Ensure tftpboot contains "server_args = -s /var/lib/tftpboot"
+  ansible.builtin.lineinfile:
+    path: /var/lib/tftpboot
+    line: server_args = -s /var/lib/tftpboot
+    regexp: '#\s*server_args\s*=\s*-s\s*/var/lib/tftpboot'
+  become: true
+  when: stig_oraclelinux_8_248902_when | bool
+
+- name: V-252658 | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_252658_containsline }}"
+  block:
+  - name: Assert the organization values for V-252658 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_252658_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_252658_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-252658 needs stig_oraclelinux_8_252658_containsline, stig_oraclelinux_8_252658_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-252658 | MEDIUM | Ensure system-auth contains "{{ stig_oraclelinux_8_252658_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/pam.d/system-auth
+      line: '{{ stig_oraclelinux_8_252658_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_252658_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_252658_when | bool
+  when: stig_oraclelinux_8_252658_when | bool
+
+- name: V-252659 | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_252659_containsline }}"
+  block:
+  - name: Assert the organization values for V-252659 have been filled in
+    ansible.builtin.assert:
+      that:
+      - stig_oraclelinux_8_252659_containsline | default("", true) | length > 0
+      - stig_oraclelinux_8_252659_doesnotcontainpattern | default("", true) | length > 0
+      fail_msg: V-252659 needs stig_oraclelinux_8_252659_containsline, stig_oraclelinux_8_252659_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+  - name: V-252659 | MEDIUM | Ensure password-auth contains "{{ stig_oraclelinux_8_252659_containsline }}"
+    ansible.builtin.lineinfile:
+      path: /etc/pam.d/password-auth
+      line: '{{ stig_oraclelinux_8_252659_containsline }}'
+      regexp: '{{ stig_oraclelinux_8_252659_doesnotcontainpattern }}'
+    become: true
+    when: stig_oraclelinux_8_252659_when | bool
+  when: stig_oraclelinux_8_252659_when | bool
+
+- name: V-255898 | MEDIUM | Ensure opensshserver.config contains "CRYPTO_POLICY='-oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512'"
+  ansible.builtin.lineinfile:
+    path: /etc/crypto-policies/back-ends/opensshserver.config
+    line: CRYPTO_POLICY='-oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512'
+    regexp: "#\\s*CRYPTO_POLICY\\s*=\\s*'-oKexAlgorithms\\s*=\\s*ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512'"
+  become: true
+  when: stig_oraclelinux_8_255898_when | bool
+
+- name: V-257259 | MEDIUM | Ensure logind.conf contains "StopIdleSessionSec=900"
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/logind.conf
+    line: StopIdleSessionSec=900
+    regexp: '#\s*StopIdleSessionSec\s*=\s*900'
+  become: true
+  when: stig_oraclelinux_8_257259_when | bool
+

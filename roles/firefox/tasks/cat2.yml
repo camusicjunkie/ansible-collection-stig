@@ -1,0 +1,294 @@
+- name: V-251549 | MEDIUM | Set ExtensionUpdate in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: ExtensionUpdate
+    data: 0
+    type: dword
+  when: stig_firefox_251549_when | bool
+
+- name: V-251551 | MEDIUM | Set DisableFormHistory in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisableFormHistory
+    data: 1
+    type: dword
+  when: stig_firefox_251551_when | bool
+
+- name: V-251552 | MEDIUM | Set PasswordManagerEnabled in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: PasswordManagerEnabled
+    data: 0
+    type: dword
+  when: stig_firefox_251552_when | bool
+
+- name: V-251553 | MEDIUM | PopupBlocking
+  block:
+  - name: V-251553.a | MEDIUM | Set Default in PopupBlocking
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\PopupBlocking
+      name: Default
+      data: 1
+      type: dword
+  - name: V-251553.b | MEDIUM | Set Locked in PopupBlocking
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\PopupBlocking
+      name: Locked
+      data: 1
+      type: dword
+  when: stig_firefox_251553_when | bool
+
+- name: V-251557 | MEDIUM | Set Default in InstallAddonsPermission
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\InstallAddonsPermission
+    name: Default
+    data: 0
+    type: dword
+  when: stig_firefox_251557_when | bool
+
+- name: V-251558 | MEDIUM | Set DisableTelemetry in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisableTelemetry
+    data: 1
+    type: dword
+  when: stig_firefox_251558_when | bool
+
+- name: V-251560 | MEDIUM | Set ImportEnterpriseRoots in Certificates
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\Certificates
+    name: ImportEnterpriseRoots
+    data: 1
+    type: dword
+  when: stig_firefox_251560_when | bool
+
+- name: V-251562 | MEDIUM | Set DisableForgetButton in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisableForgetButton
+    data: 1
+    type: dword
+  when: stig_firefox_251562_when | bool
+
+- name: V-251563 | MEDIUM | Set DisablePrivateBrowsing in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisablePrivateBrowsing
+    data: 1
+    type: dword
+  when: stig_firefox_251563_when | bool
+
+- name: V-251564 | MEDIUM | Set SearchSuggestEnabled in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: SearchSuggestEnabled
+    data: 0
+    type: dword
+  when: stig_firefox_251564_when | bool
+
+- name: V-251566 | MEDIUM | Set NetworkPrediction in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: NetworkPrediction
+    data: 0
+    type: dword
+  when: stig_firefox_251566_when | bool
+
+- name: V-251567 | MEDIUM | Set Fingerprinting in EnableTrackingProtection
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\EnableTrackingProtection
+    name: Fingerprinting
+    data: 1
+    type: dword
+  when: stig_firefox_251567_when | bool
+
+- name: V-251568 | MEDIUM | Set Cryptomining in EnableTrackingProtection
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\EnableTrackingProtection
+    name: Cryptomining
+    data: 1
+    type: dword
+  when: stig_firefox_251568_when | bool
+
+- name: V-251571 | MEDIUM | Set TLS_RSA_WITH_3DES_EDE_CBC_SHA in DisabledCiphers
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\DisabledCiphers
+    name: TLS_RSA_WITH_3DES_EDE_CBC_SHA
+    data: 1
+    type: dword
+  when: stig_firefox_251571_when | bool
+
+- name: V-251572 | MEDIUM | Set ExtensionRecommendations in UserMessaging
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\UserMessaging
+    name: ExtensionRecommendations
+    data: 0
+    type: dword
+  when: stig_firefox_251572_when | bool
+
+- name: V-251573 | MEDIUM | FirefoxHome
+  block:
+  - name: V-251573.a | MEDIUM | Set Highlights in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: Highlights
+      data: 0
+      type: dword
+  - name: V-251573.b | MEDIUM | Set Locked in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: Locked
+      data: 1
+      type: dword
+  - name: V-251573.c | MEDIUM | Set Pocket in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: Pocket
+      data: 0
+      type: dword
+  - name: V-251573.d | MEDIUM | Set Search in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: Search
+      data: 0
+      type: dword
+  - name: V-251573.e | MEDIUM | Set Snippets in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: Snippets
+      data: 0
+      type: dword
+  - name: V-251573.f | MEDIUM | Set SponsoredPocket in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: SponsoredPocket
+      data: 0
+      type: dword
+  - name: V-251573.g | MEDIUM | Set SponsoredTopSites in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: SponsoredTopSites
+      data: 0
+      type: dword
+  - name: V-251573.h | MEDIUM | Set TopSites in FirefoxHome
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome
+      name: TopSites
+      data: 0
+      type: dword
+  when: stig_firefox_251573_when | bool
+
+- name: V-251577 | MEDIUM | Set Enabled in DNSOverHTTPS
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\DNSOverHTTPS
+    name: Enabled
+    data: 0
+    type: dword
+  when: stig_firefox_251577_when | bool
+
+- name: V-251578 | MEDIUM | Set DisableFirefoxAccounts in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisableFirefoxAccounts
+    data: 1
+    type: dword
+  when: stig_firefox_251578_when | bool
+
+- name: V-251580 | MEDIUM | Set DisableFeedbackCommands in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisableFeedbackCommands
+    data: 1
+    type: dword
+  when: stig_firefox_251580_when | bool
+
+- name: V-251581 | MEDIUM | EncryptedMediaExtensions
+  block:
+  - name: V-251581.a | MEDIUM | Set Enabled in EncryptedMediaExtensions
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\EncryptedMediaExtensions
+      name: Enabled
+      data: 0
+      type: dword
+  - name: V-251581.b | MEDIUM | Set Locked in EncryptedMediaExtensions
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\EncryptedMediaExtensions
+      name: Locked
+      data: 1
+      type: dword
+  when: stig_firefox_251581_when | bool
+
+- name: V-252881 | MEDIUM | SanitizeOnShutdown
+  block:
+  - name: V-252881.a | MEDIUM | Set Cache in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: Cache
+      data: 0
+      type: dword
+  - name: V-252881.b | MEDIUM | Set Cookies in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: Cookies
+      data: 0
+      type: dword
+  - name: V-252881.c | MEDIUM | Set Downloads in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: Downloads
+      data: 0
+      type: dword
+  - name: V-252881.d | MEDIUM | Set FormData in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: FormData
+      data: 0
+      type: dword
+  - name: V-252881.e | MEDIUM | Set History in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: History
+      data: 0
+      type: dword
+  - name: V-252881.f | MEDIUM | Set Locked in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: Locked
+      data: 1
+      type: dword
+  - name: V-252881.g | MEDIUM | Set OfflineApps in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: OfflineApps
+      data: 0
+      type: dword
+  - name: V-252881.h | MEDIUM | Set Sessions in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: Sessions
+      data: 0
+      type: dword
+  - name: V-252881.i | MEDIUM | Set SiteSettings in SanitizeOnShutdown
+    ansible.windows.win_regedit:
+      path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox\SanitizeOnShutdown
+      name: SiteSettings
+      data: 0
+      type: dword
+  when: stig_firefox_252881_when | bool
+
+- name: V-252908 | MEDIUM | Set DisablePocket in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisablePocket
+    data: 1
+    type: dword
+  when: stig_firefox_252908_when | bool
+
+- name: V-252909 | MEDIUM | Set DisableFirefoxStudies in Firefox
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Mozilla\Firefox
+    name: DisableFirefoxStudies
+    data: 1
+    type: dword
+  when: stig_firefox_252909_when | bool
+

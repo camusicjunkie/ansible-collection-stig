@@ -1,0 +1,94 @@
+- name: V-248563 | LOW | Ensure sshd contains "SSH_USE_STRONG_RNG=32"
+  ansible.builtin.lineinfile:
+    path: /etc/sysconfig/sshd
+    line: SSH_USE_STRONG_RNG=32
+    regexp: '#\s*SSH_USE_STRONG_RNG\s*=\s*32'
+  become: true
+  when: stig_oraclelinux_8_248563_when | bool
+
+- name: V-248595 | LOW | Ensure yum.conf contains "clean_requirements_on_remove=True"
+  ansible.builtin.lineinfile:
+    path: /etc/yum.conf
+    line: clean_requirements_on_remove=True
+    regexp: '#\s*clean_requirements_on_remove\s*=\s*True'
+  become: true
+  when: stig_oraclelinux_8_248595_when | bool
+
+- name: V-248717 | LOW | Ensure postlogin contains "session required pam_lastlog.so showfailed"
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/postlogin
+    line: session required pam_lastlog.so showfailed
+    regexp: ^\s*session\s*(?!required)\w*\s*pam_lastlog\.so.*|#\s*session\s*\w*\s*pam_lastlog\.so.*|^\s*session(?:\t+|\s{2,})required(?:\t+|\s{2,})pam_lastlog\.so.*
+  become: true
+  when: stig_oraclelinux_8_248717_when | bool
+
+- name: V-248804 | LOW | Ensure grub contains "GRUB_CMDLINE_LINUX="audit_backlog_limit=8192""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="audit_backlog_limit=8192"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"audit_backlog_limit\s*=\s*8192"'
+  become: true
+  when: stig_oraclelinux_8_248804_when | bool
+
+- name: V-248821 | LOW | Ensure chrony.conf contains "port 0"
+  ansible.builtin.lineinfile:
+    path: /etc/chrony.conf
+    line: port 0
+    regexp: '#\s*port\s*0'
+  become: true
+  when: stig_oraclelinux_8_248821_when | bool
+
+- name: V-248822 | LOW | Ensure chrony.conf contains "cmdport 0"
+  ansible.builtin.lineinfile:
+    path: /etc/chrony.conf
+    line: cmdport 0
+    regexp: '#\s*cmdport\s*0'
+  become: true
+  when: stig_oraclelinux_8_248822_when | bool
+
+- name: V-248826 | LOW | Ensure grub contains "GRUB_CMDLINE_LINUX="pti=on""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="pti=on"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"pti\s*=\s*on"'
+  become: true
+  when: stig_oraclelinux_8_248826_when | bool
+
+- name: V-248832 | LOW | false
+  block:
+  - name: V-248832.a | LOW | Ensure false contains "install tipc /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install tipc /bin/false
+      regexp: '#\s*install\s*tipc\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248832_when | bool
+
+- name: V-248833 | LOW | false
+  block:
+  - name: V-248833.a | LOW | Ensure false contains "install cramfs /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install cramfs /bin/false
+      regexp: '#\s*install\s*cramfs\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248833_when | bool
+
+- name: V-248834 | LOW | false
+  block:
+  - name: V-248834.a | LOW | Ensure false contains "install firewire-core /bin/false"
+    ansible.builtin.lineinfile:
+      path: /bin/false
+      line: install firewire-core /bin/false
+      regexp: '#\s*install\s*firewire-core\s*/bin/false'
+    become: true
+  when: stig_oraclelinux_8_248834_when | bool
+
+- name: V-248897 | LOW | Ensure aide.conf contains "VarFile = OwnerMode+n+l+X+acl"
+  ansible.builtin.lineinfile:
+    path: /etc/aide.conf
+    line: VarFile = OwnerMode+n+l+X+acl
+    regexp: '#\s*VarFile\s*=\s*OwnerMode+n+l+X+acl'
+  become: true
+  when: stig_oraclelinux_8_248897_when | bool
+

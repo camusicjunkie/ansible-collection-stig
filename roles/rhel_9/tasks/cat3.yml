@@ -1,0 +1,16 @@
+- name: V-258037 | LOW | Ensure usbguard-daemon.conf contains "AuditBackend=LinuxAudit"
+  ansible.builtin.lineinfile:
+    path: /etc/usbguard/usbguard-daemon.conf
+    line: AuditBackend=LinuxAudit
+    regexp: '#\s*AuditBackend\s*=\s*LinuxAudit'
+  become: true
+  when: stig_rhel_9_258037_when | bool
+
+- name: V-258138 | LOW | Ensure aide.conf contains "All= p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux"
+  ansible.builtin.lineinfile:
+    path: /etc/aide.conf
+    line: All= p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux
+    regexp: '#\s*All\s*=\s*p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux'
+  become: true
+  when: stig_rhel_9_258138_when | bool
+
