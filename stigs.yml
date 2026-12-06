@@ -4,4 +4,39 @@
 # A role's name is part of its FQCN, so renaming or removing one is a major release.
 # Left out because DISA has sunset them: WindowsClient-10, WindowsDnsServer-2012R2, Ubuntu-18.04
 # and RHEL-7.
-stigs: {}
+stigs:
+  WindowsServer-2025-DC: server_2025_dc
+  WindowsServer-2025-MS: server_2025_ms
+  WindowsServer-2022-DC: server_2022_dc
+  WindowsServer-2022-MS: server_2022_ms
+  WindowsServer-2019-DC: server_2019_dc
+  WindowsServer-2019-MS: server_2019_ms
+  WindowsServer-2016-DC: server_2016_dc
+  WindowsServer-2016-MS: server_2016_ms
+  WindowsClient-11: client_11
+  WindowsDefender-All: defender
+  WindowsFirewall-All: firewall
+  DotNetFramework-4: dotnetframework_4
+  IISServer-10.0: iisserver_10_0
+  IISSite-10.0: iissite_10_0
+  SqlServer-2016-Instance: sqlserver_2016_instance
+  SqlServer-2022-Instance: sqlserver_2022_instance
+  MS-Edge: ms_edge
+  Google-Chrome: google_chrome
+  FireFox-All: firefox
+  InternetExplorer-11: internetexplorer_11
+  Adobe-AcrobatPro: adobe_acrobatpro
+  Adobe-AcrobatReader: adobe_acrobatreader
+  Office-365ProPlus: office_365proplus
+  Office-System2016: office_system2016
+  Office-Access2016: office_access2016
+  Office-Excel2016: office_excel2016
+  Office-OneNote2016: office_onenote2016
+  Office-Outlook2016: office_outlook2016
+  Office-PowerPoint2016: office_powerpoint2016
+  Office-Publisher2016: office_publisher2016
+  Office-Skype2016: office_skype2016
+  Office-Word2016: office_word2016
+  RHEL-9: rhel_9
+  OracleLinux-9: oraclelinux_9
+  OracleLinux-8: oraclelinux_8
