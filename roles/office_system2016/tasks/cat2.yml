@@ -1,0 +1,173 @@
+- name: V-238024 | MEDIUM | Set PTWOptIn in ptwatson
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\ptwatson
+    name: PTWOptIn
+    data: 0
+    type: dword
+  when: stig_office_system2016_238024_when | bool
+
+- name: V-238025 | MEDIUM | Set TrustBar in trustcenter
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\trustcenter
+    name: TrustBar
+    data: 0
+    type: dword
+  when: stig_office_system2016_238025_when | bool
+
+- name: V-238026 | MEDIUM | Set DRMEncryptProperty in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security
+    name: DRMEncryptProperty
+    data: 1
+    type: dword
+  when: stig_office_system2016_238026_when | bool
+
+- name: V-238027 | MEDIUM | Set OpenXMLEncryptProperty in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security
+    name: OpenXMLEncryptProperty
+    data: 1
+    type: dword
+  when: stig_office_system2016_238027_when | bool
+
+- name: V-238028 | MEDIUM | Set OpenXMLEncryption in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security
+    name: OpenXMLEncryption
+    data: Microsoft Enhanced RSA and AES Cryptographic Provider, AES 256, 256
+    type: string
+  when: stig_office_system2016_238028_when | bool
+
+- name: V-238029 | MEDIUM | Set DefaultEncryption12 in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security
+    name: DefaultEncryption12
+    data: Microsoft Enhanced RSA and AES Cryptographic Provider, AES 256, 256
+    type: string
+  when: stig_office_system2016_238029_when | bool
+
+- name: V-238030 | MEDIUM | Security
+  when: stig_office_system2016_238030_when | bool
+  block:
+    - name: V-238030.a | MEDIUM | Set **del.uficontrols in Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+        name: '**del.uficontrols'
+        data: ""
+        type: string
+    - name: V-238030.b | MEDIUM | Remove uficontrols from Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+        name: uficontrols
+        state: absent
+
+- name: V-238031 | MEDIUM | Security
+  when: stig_office_system2016_238031_when | bool
+  block:
+    - name: V-238031.a | MEDIUM | Set **del.loadcontrolsinforms in Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\VBA\Security
+        name: '**del.loadcontrolsinforms'
+        data: ""
+        type: string
+    - name: V-238031.b | MEDIUM | Remove loadcontrolsinforms from Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\VBA\Security
+        name: loadcontrolsinforms
+        state: absent
+
+- name: V-238032 | MEDIUM | Set AutomationSecurity in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+    name: AutomationSecurity
+    data: 2
+    type: dword
+  when: stig_office_system2016_238032_when | bool
+
+- name: V-238033 | MEDIUM | Set Allow User Locations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security\trusted locations
+    name: Allow User Locations
+    data: 0
+    type: dword
+  when: stig_office_system2016_238033_when | bool
+
+- name: V-238034 | MEDIUM | Set NeverLoadManifests in Smart Tag
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\Common\Smart Tag
+    name: NeverLoadManifests
+    data: 1
+    type: dword
+  when: stig_office_system2016_238034_when | bool
+
+- name: V-238035 | MEDIUM | Set RequireConnection in drm
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\drm
+    name: RequireConnection
+    data: 1
+    type: dword
+  when: stig_office_system2016_238035_when | bool
+
+- name: V-238036 | MEDIUM | Set DisableFixedFormatDocProperties in fixedformat
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\fixedformat
+    name: DisableFixedFormatDocProperties
+    data: 1
+    type: dword
+  when: stig_office_system2016_238036_when | bool
+
+- name: V-238037 | MEDIUM | Set EncryptDocProps in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\common\security
+    name: EncryptDocProps
+    data: 1
+    type: dword
+  when: stig_office_system2016_238037_when | bool
+
+- name: V-238038 | MEDIUM | Set disabledefaultservice in broadcast
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\common\broadcast
+    name: disabledefaultservice
+    data: 1
+    type: dword
+  when: stig_office_system2016_238038_when | bool
+
+- name: V-238039 | MEDIUM | Set disableprogrammaticaccess in broadcast
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\common\broadcast
+    name: disableprogrammaticaccess
+    data: 1
+    type: dword
+  when: stig_office_system2016_238039_when | bool
+
+- name: V-238040 | MEDIUM | Set includescreenshot in feedback
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\common\feedback
+    name: includescreenshot
+    data: 0
+    type: dword
+  when: stig_office_system2016_238040_when | bool
+
+- name: V-238041 | MEDIUM | Set requireserververification in trustedcatalogs
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\wef\trustedcatalogs
+    name: requireserververification
+    data: 1
+    type: dword
+  when: stig_office_system2016_238041_when | bool
+
+- name: V-238042 | MEDIUM | Set enablefileobfuscation in osm
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\osm
+    name: enablefileobfuscation
+    data: 1
+    type: dword
+  when: stig_office_system2016_238042_when | bool
+
+- name: V-238043 | MEDIUM | Set sendcustomerdata in common
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\common
+    name: sendcustomerdata
+    data: 0
+    type: dword
+  when: stig_office_system2016_238043_when | bool

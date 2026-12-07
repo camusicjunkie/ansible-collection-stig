@@ -1,0 +1,79 @@
+- name: V-238044 | MEDIUM | Set onenote.exe in FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238044_when | bool
+
+- name: V-238045 | MEDIUM | Set onenote.exe in FEATURE_SAFE_BINDTOOBJECT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SAFE_BINDTOOBJECT
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238045_when | bool
+
+- name: V-238046 | MEDIUM | Set onenote.exe in FEATURE_UNC_SAVEDFILECHECK
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238046_when | bool
+
+- name: V-238047 | MEDIUM | Set onenote.exe in FEATURE_VALIDATE_NAVIGATE_URL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238047_when | bool
+
+- name: V-238048 | MEDIUM | Set onenote.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238048_when | bool
+
+- name: V-238049 | MEDIUM | Set onenote.exe in FEATURE_ADDON_MANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238049_when | bool
+
+- name: V-238050 | MEDIUM | Set onenote.exe in FEATURE_WEBOC_POPUPMANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WEBOC_POPUPMANAGEMENT
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238050_when | bool
+
+- name: V-238051 | MEDIUM | Set onenote.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238051_when | bool
+
+- name: V-238052 | MEDIUM | Set onenote.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238052_when | bool
+
+- name: V-238053 | MEDIUM | Set onenote.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: onenote.exe
+    data: 1
+    type: dword
+  when: stig_office_onenote2016_238053_when | bool

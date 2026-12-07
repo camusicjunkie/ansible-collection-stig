@@ -1,0 +1,38 @@
+stig_server_2022_254248_servicename:
+stig_server_2022_254248_startuptype:
+stig_server_2022_254265_servicename:
+stig_server_2022_254265_startuptype:
+stig_server_2022_254285_account_lockout_duration: 15
+stig_server_2022_254286_account_lockout_threshold: 3
+stig_server_2022_254287_reset_account_lockout_counter_after: 15
+stig_server_2022_254288_enforce_password_history: 24
+stig_server_2022_254289_maximum_password_age: 60
+stig_server_2022_254290_minimum_password_age: 1
+stig_server_2022_254291_minimum_password_length: 14
+stig_server_2022_254343_b_requireplatformsecurityfeatures: 1
+stig_server_2022_254344_driverloadpolicy: 8
+stig_server_2022_254357_dodownloadmode: 100
+stig_server_2022_254358_maxsize: 32768
+stig_server_2022_254359_maxsize: 1234569216
+stig_server_2022_254360_maxsize: 32768
+stig_server_2022_254432_cachedlogonscount: 4
+stig_server_2022_254435_deny_access_to_this_computer_from_the_network: [Enterprise Admins, Domain Admins, Local account and member of Administrators group, Guests]
+stig_server_2022_254442_a_store_location:
+stig_server_2022_254442_a_store_name:
+stig_server_2022_254442_b_store_location:
+stig_server_2022_254442_b_store_name:
+stig_server_2022_254442_c_store_location:
+stig_server_2022_254442_c_store_name:
+stig_server_2022_254442_d_store_location:
+stig_server_2022_254442_d_store_name:
+stig_server_2022_254443_store_location:
+stig_server_2022_254443_store_name:
+stig_server_2022_254447_accounts_rename_administrator_account:
+stig_server_2022_254448_accounts_rename_guest_account:
+stig_server_2022_254454_maximumpasswordage: 30
+stig_server_2022_254456_inactivitytimeoutsecs: 900
+stig_server_2022_254457_legalnoticetext: 'You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.  By using this IS (which includes any device attached to this IS), you consent to the following conditions:  -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.  -At any time, the USG may inspect and seize data stored on this IS.  -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.  -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.  -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.'
+stig_server_2022_254458_legalnoticecaption: DoD Notice and Consent Banner
+stig_server_2022_254459_scremoveoption: 1
+stig_server_2022_254484_consentpromptbehavioradmin: 11
+stig_server_2022_254499_create_symbolic_links: [Administrators]

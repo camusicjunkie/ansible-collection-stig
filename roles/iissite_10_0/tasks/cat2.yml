@@ -1,0 +1,328 @@
+- name: Assert stig_iissite_10_0_218739_logpath names something
+  ansible.builtin.assert:
+    that:
+      - stig_iissite_10_0_218739_logpath | length > 0
+    fail_msg: stig_iissite_10_0_218739_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_218741_logpath names something
+  ansible.builtin.assert:
+    that:
+      - stig_iissite_10_0_218741_logpath | length > 0
+    fail_msg: stig_iissite_10_0_218741_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_218742_logpath names something
+  ansible.builtin.assert:
+    that:
+      - stig_iissite_10_0_218742_logpath | length > 0
+    fail_msg: stig_iissite_10_0_218742_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_webapppools names something
+  ansible.builtin.assert:
+    that:
+      - stig_iissite_10_0_webapppools | length > 0
+    fail_msg: stig_iissite_10_0_webapppools is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: Assert stig_iissite_10_0_websites names something
+  ansible.builtin.assert:
+    that:
+      - stig_iissite_10_0_websites | length > 0
+    fail_msg: stig_iissite_10_0_websites is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: V-218736 | MEDIUM | Ensure UseCookies is set to cookieless on section /system.web/sessionState
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.web/sessionState
+    PropertyName: cookieless
+    Value: UseCookies
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218736_when | bool
+
+- name: V-218737 | MEDIUM | Ensure SSL settings include Ssl
+  ansible.builtin.set_fact:
+    stig_iissite_10_0_sslflags: "{{ (stig_iissite_10_0_sslflags | default([])) + ['Ssl'] }}"
+  changed_when: true
+  notify: Apply SSL settings
+  when: stig_iissite_10_0_218737_when | bool
+
+- name: V-218739 | MEDIUM | IIS Logging on {{ stig_iissite_10_0_218739_logpath }}
+  ansible.windows.win_dsc:
+    resource_name: IISLogging
+    LogPath: '{{ stig_iissite_10_0_218739_logpath }}'
+    LogTargetW3C:
+      - File
+      - ETW
+  when: stig_iissite_10_0_218739_when | bool
+
+- name: V-218741 | MEDIUM | IIS Logging on {{ stig_iissite_10_0_218741_logpath }}
+  ansible.windows.win_dsc:
+    resource_name: IISLogging
+    LogPath: '{{ stig_iissite_10_0_218741_logpath }}'
+    LogFormat: W3C
+    LogCustomFields:
+      - DSC_LogCustomField:
+          LogFieldName: RequestHeader-Connection
+          SourceName: Connection
+          SourceType: RequestHeader
+      - DSC_LogCustomField:
+          LogFieldName: RequestHeader-Warning
+          SourceName: Warning
+          SourceType: RequestHeader
+  when: stig_iissite_10_0_218741_when | bool
+
+- name: V-218742 | MEDIUM | IIS Logging on {{ stig_iissite_10_0_218742_logpath }}
+  ansible.windows.win_dsc:
+    resource_name: IISLogging
+    LogPath: '{{ stig_iissite_10_0_218742_logpath }}'
+    LogFlags:
+      - UserAgent
+      - UserName
+      - Referer
+    LogFormat: W3C
+    LogCustomFields:
+      - DSC_LogCustomField:
+          LogFieldName: RequestHeader-Authorization
+          SourceName: Authorization
+          SourceType: RequestHeader
+      - DSC_LogCustomField:
+          LogFieldName: ResponseHeader-Content-Type
+          SourceName: Content-Type
+          SourceType: ResponseHeader
+  when: stig_iissite_10_0_218742_when | bool
+
+- name: V-218743 | MEDIUM | Ensure octet-stream MIME types are set, Ensure x-msdownload MIME types are set, Ensure x-bat MIME types are set, Ensure x-csh MIME types are set
+  when: stig_iissite_10_0_218743_when | bool
+  block:
+    - name: V-218743.a | MEDIUM | Ensure .exe for application/octet-stream is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: IIS:\Sites\{{ item }}
+        Extension: .exe
+        MimeType: application/octet-stream
+        Ensure: Absent
+      loop: '{{ stig_iissite_10_0_websites }}'
+    - name: V-218743.b | MEDIUM | Ensure .dll for application/x-msdownload is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: IIS:\Sites\{{ item }}
+        Extension: .dll
+        MimeType: application/x-msdownload
+        Ensure: Absent
+      loop: '{{ stig_iissite_10_0_websites }}'
+    - name: V-218743.c | MEDIUM | Ensure .com for application/octet-stream is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: IIS:\Sites\{{ item }}
+        Extension: .com
+        MimeType: application/octet-stream
+        Ensure: Absent
+      loop: '{{ stig_iissite_10_0_websites }}'
+    - name: V-218743.d | MEDIUM | Ensure .bat for application/x-bat is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: IIS:\Sites\{{ item }}
+        Extension: .bat
+        MimeType: application/x-bat
+        Ensure: Absent
+      loop: '{{ stig_iissite_10_0_websites }}'
+    - name: V-218743.e | MEDIUM | Ensure .csh for application/x-csh is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: IIS:\Sites\{{ item }}
+        Extension: .csh
+        MimeType: application/x-csh
+        Ensure: Absent
+      loop: '{{ stig_iissite_10_0_websites }}'
+
+- name: V-218749 | MEDIUM | Ensure SSL settings include SslRequireCert
+  ansible.builtin.set_fact:
+    stig_iissite_10_0_sslflags: "{{ (stig_iissite_10_0_sslflags | default([])) + ['SslRequireCert'] }}"
+  changed_when: true
+  notify: Apply SSL settings
+  when: stig_iissite_10_0_218749_when | bool
+
+- name: V-218751 | MEDIUM | Ensure InProc is set to mode on section /system.web/sessionState
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.web/sessionState
+    PropertyName: mode
+    Value: InProc
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218751_when | bool
+
+- name: V-218753 | MEDIUM | Ensure  is set to maxUrl on section /system.webServer/security/requestFiltering/requestlimits
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/security/requestFiltering/requestlimits
+    PropertyName: maxUrl
+    Value: ""
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218753_when | bool
+
+- name: V-218755 | MEDIUM | Ensure  is set to maxQueryString on section /system.webServer/security/requestFiltering/requestlimits
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/security/requestFiltering/requestlimits
+    PropertyName: maxQueryString
+    Value: ""
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218755_when | bool
+
+- name: V-218756 | MEDIUM | Ensure false is set to allowHighBitCharacters on section /system.webServer/security/requestFiltering
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/security/requestFiltering
+    PropertyName: allowHighBitCharacters
+    Value: "false"
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218756_when | bool
+
+- name: V-218757 | MEDIUM | Ensure false is set to allowDoubleEscaping on section /system.webServer/security/requestFiltering
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/security/requestFiltering
+    PropertyName: allowDoubleEscaping
+    Value: "false"
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218757_when | bool
+
+- name: V-218758 | MEDIUM | Ensure false is set to allowUnlisted on section /system.webServer/security/requestFiltering/fileExtensions
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/security/requestFiltering/fileExtensions
+    PropertyName: allowUnlisted
+    Value: "false"
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218758_when | bool
+
+- name: V-218759 | MEDIUM | Ensure false is set to enabled on section /system.webServer/directoryBrowse
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/directoryBrowse
+    PropertyName: enabled
+    Value: "false"
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218759_when | bool
+
+- name: V-218760 | MEDIUM | Ensure DetailedLocalOnly is set to errormode on section /system.webServer/httpErrors
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/httpErrors
+    PropertyName: errormode
+    Value: DetailedLocalOnly
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218760_when | bool
+
+- name: V-218761 | MEDIUM | Ensure false is set to debug on section /system.web/compilation
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.web/compilation
+    PropertyName: debug
+    Value: "false"
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218761_when | bool
+
+- name: V-218762 | MEDIUM | Ensure idleTimeout
+  when: stig_iissite_10_0_218762_when | bool
+  block:
+    - name: Assert the organization values for V-218762 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_iissite_10_0_218762_idletimeout | default("", true) | length > 0
+        fail_msg: V-218762 needs stig_iissite_10_0_218762_idletimeout set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-218762 | MEDIUM | Ensure idleTimeout
+      ansible.windows.win_dsc:
+        resource_name: WebAppPool
+        Name: '{{ item }}'
+        idleTimeout: '{{ stig_iissite_10_0_218762_idletimeout }}'
+      loop: '{{ stig_iissite_10_0_webapppools }}'
+      when: stig_iissite_10_0_218762_when | bool
+
+- name: V-218763 | MEDIUM | Ensure  is set to timeout on section /system.web/sessionState
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.web/sessionState
+    PropertyName: timeout
+    Value: ""
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218763_when | bool
+
+- name: V-218769 | MEDIUM | Ensure True is set to keepSessionIdSecure on section /system.webServer/asp/session
+  ansible.windows.win_dsc:
+    resource_name: WebConfigProperty
+    WebsitePath: IIS:\Sites\{{ item }}
+    Filter: /system.webServer/asp/session
+    PropertyName: keepSessionIdSecure
+    Value: "True"
+  loop: '{{ stig_iissite_10_0_websites }}'
+  when: stig_iissite_10_0_218769_when | bool
+
+- name: V-218770 | MEDIUM | Ensure section httpCookies is configured, Ensure section sessionState is configured
+  when: stig_iissite_10_0_218770_when | bool
+  block:
+    - name: V-218770.a | MEDIUM | Ensure True is set to requireSSL on section httpCookies
+      ansible.windows.win_dsc:
+        resource_name: WebConfigProperty
+        WebsitePath: IIS:\Sites\{{ item }}
+        Filter: /system.web/httpCookies
+        PropertyName: requireSSL
+        Value: "True"
+      loop: '{{ stig_iissite_10_0_websites }}'
+    - name: V-218770.b | MEDIUM | Ensure False is set to compressionEnabled on section sessionState
+      ansible.windows.win_dsc:
+        resource_name: WebConfigProperty
+        WebsitePath: IIS:\Sites\{{ item }}
+        Filter: /system.web/sessionState
+        PropertyName: compressionEnabled
+        Value: "False"
+      loop: '{{ stig_iissite_10_0_websites }}'
+
+- name: V-218772 | MEDIUM | Ensure restartRequestsLimit
+  ansible.windows.win_dsc:
+    resource_name: WebAppPool
+    Name: '{{ item }}'
+    restartRequestsLimit: '{{ stig_iissite_10_0_218772_restartrequestslimit }}'
+  loop: '{{ stig_iissite_10_0_webapppools }}'
+  when: stig_iissite_10_0_218772_when | bool
+
+- name: V-218775 | MEDIUM | Ensure logEventOnRecycle
+  ansible.windows.win_dsc:
+    resource_name: WebAppPool
+    Name: '{{ item }}'
+    logEventOnRecycle: '{{ stig_iissite_10_0_218775_logeventonrecycle }}'
+  loop: '{{ stig_iissite_10_0_webapppools }}'
+  when: stig_iissite_10_0_218775_when | bool
+
+- name: V-218777 | MEDIUM | Ensure rapidFailProtection
+  ansible.windows.win_dsc:
+    resource_name: WebAppPool
+    Name: '{{ item }}'
+    rapidFailProtection: true
+  loop: '{{ stig_iissite_10_0_webapppools }}'
+  when: stig_iissite_10_0_218777_when | bool
+
+- name: V-218778 | MEDIUM | Ensure rapidFailProtectionInterval
+  ansible.windows.win_dsc:
+    resource_name: WebAppPool
+    Name: '{{ item }}'
+    rapidFailProtectionInterval: '{{ stig_iissite_10_0_218778_rapidfailprotectioninterval }}'
+  loop: '{{ stig_iissite_10_0_webapppools }}'
+  when: stig_iissite_10_0_218778_when | bool
+
+- name: V-278953 | MEDIUM | Set DisableServerHeader in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\System\CurrentControlSet\Services\HTTP\Parameters
+    name: DisableServerHeader
+    data: 2
+    type: dword
+  when: stig_iissite_10_0_278953_when | bool

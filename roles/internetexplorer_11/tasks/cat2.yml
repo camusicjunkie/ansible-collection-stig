@@ -1,0 +1,1079 @@
+- name: V-223015 | MEDIUM | Set WarnOnBadCertRecving in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: WarnOnBadCertRecving
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223015_when | bool
+
+- name: V-223017 | MEDIUM | Set 1001 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1001"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223017_when | bool
+
+- name: V-223018 | MEDIUM | Set 1004 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1004"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223018_when | bool
+
+- name: V-223019 | MEDIUM | Set 1201 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1201"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223019_when | bool
+
+- name: V-223020 | MEDIUM | Set 1C00 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223020_when | bool
+
+- name: V-223021 | MEDIUM | Set 1406 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1406"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223021_when | bool
+
+- name: V-223022 | MEDIUM | Set 1802 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1802"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223022_when | bool
+
+- name: V-223023 | MEDIUM | Set 1804 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1804"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223023_when | bool
+
+- name: V-223024 | MEDIUM | Set 1607 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1607"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223024_when | bool
+
+- name: V-223025 | MEDIUM | Set 1606 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1606"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223025_when | bool
+
+- name: V-223026 | MEDIUM | Set 1407 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1407"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223026_when | bool
+
+- name: V-223027 | MEDIUM | Set 1A00 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 1A00
+    data: 65536
+    type: dword
+  when: stig_internetexplorer_11_223027_when | bool
+
+- name: V-223028 | MEDIUM | Set 1C00 in 1
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\1
+    name: 1C00
+    data: 65536
+    type: dword
+  when: stig_internetexplorer_11_223028_when | bool
+
+- name: V-223029 | MEDIUM | Set 270C in 1
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\1
+    name: 270C
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223029_when | bool
+
+- name: V-223030 | MEDIUM | Set 1C00 in 2
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\2
+    name: 1C00
+    data: 65536
+    type: dword
+  when: stig_internetexplorer_11_223030_when | bool
+
+- name: V-223031 | MEDIUM | Set 270C in 2
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\2
+    name: 270C
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223031_when | bool
+
+- name: V-223032 | MEDIUM | Set 2708 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2708"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223032_when | bool
+
+- name: V-223033 | MEDIUM | Set 2709 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2709"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223033_when | bool
+
+- name: V-223034 | MEDIUM | Set explorer.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223034_when | bool
+
+- name: V-223035 | MEDIUM | Set iexplore.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223035_when | bool
+
+- name: V-223036 | MEDIUM | Set 2708 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2708"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223036_when | bool
+
+- name: V-223037 | MEDIUM | Set 270C in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 270C
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223037_when | bool
+
+- name: V-223038 | MEDIUM | Set 270C in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 270C
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223038_when | bool
+
+- name: V-223039 | MEDIUM | Set PreventOverride in PhishingFilter
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\PhishingFilter
+    name: PreventOverride
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223039_when | bool
+
+- name: V-223040 | MEDIUM | Set PreventOverrideAppRepUnknown in PhishingFilter
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\PhishingFilter
+    name: PreventOverrideAppRepUnknown
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223040_when | bool
+
+- name: V-223041 | MEDIUM | Set BlockNonAdminActiveXInstall in ActiveX
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Security\ActiveX
+    name: BlockNonAdminActiveXInstall
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223041_when | bool
+
+- name: V-223042 | MEDIUM | Set PreventIgnoreCertErrors in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: PreventIgnoreCertErrors
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223042_when | bool
+
+- name: V-223043 | MEDIUM | Set 2301 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2301"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223043_when | bool
+
+- name: V-223044 | MEDIUM | Set 2301 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2301"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223044_when | bool
+
+- name: V-223045 | MEDIUM | Set 1201 in 1
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\1
+    name: "1201"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223045_when | bool
+
+- name: V-223046 | MEDIUM | Set 1201 in 2
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\2
+    name: "1201"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223046_when | bool
+
+- name: V-223048 | MEDIUM | Set RunThisTimeEnabled in Ext
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\Ext
+    name: RunThisTimeEnabled
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223048_when | bool
+
+- name: V-223049 | MEDIUM | Set VersionCheckEnabled in Ext
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\Ext
+    name: VersionCheckEnabled
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223049_when | bool
+
+- name: V-223050 | MEDIUM | Set 120c in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 120c
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223050_when | bool
+
+- name: V-223051 | MEDIUM | Set 1001 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1001"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223051_when | bool
+
+- name: V-223052 | MEDIUM | Set 120c in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 120c
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223052_when | bool
+
+- name: V-223053 | MEDIUM | Set 140C in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 140C
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223053_when | bool
+
+- name: V-223054 | MEDIUM | Set 1004 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1004"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223054_when | bool
+
+- name: V-223055 | MEDIUM | Set 140C in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 140C
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223055_when | bool
+
+- name: V-223057 | MEDIUM | Set 1201 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1201"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223057_when | bool
+
+- name: V-223058 | MEDIUM | Set 1200 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1200"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223058_when | bool
+
+- name: V-223059 | MEDIUM | Set 1405 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1405"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223059_when | bool
+
+- name: V-223060 | MEDIUM | Set 1803 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1803"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223060_when | bool
+
+- name: V-223061 | MEDIUM | Set 1C00 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223061_when | bool
+
+- name: V-223062 | MEDIUM | Set 1406 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1406"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223062_when | bool
+
+- name: V-223063 | MEDIUM | Set 1608 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1608"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223063_when | bool
+
+- name: V-223064 | MEDIUM | Set 1802 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1802"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223064_when | bool
+
+- name: V-223065 | MEDIUM | Set 1804 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1804"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223065_when | bool
+
+- name: V-223066 | MEDIUM | Set 1607 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1607"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223066_when | bool
+
+- name: V-223067 | MEDIUM | Set 1606 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1606"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223067_when | bool
+
+- name: V-223068 | MEDIUM | Set 1400 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1400"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223068_when | bool
+
+- name: V-223069 | MEDIUM | Set 1407 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1407"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223069_when | bool
+
+- name: V-223070 | MEDIUM | Set 1A00 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 1A00
+    data: 196608
+    type: dword
+  when: stig_internetexplorer_11_223070_when | bool
+
+- name: V-223071 | MEDIUM | Control Panel, Url History
+  when: stig_internetexplorer_11_223071_when | bool
+  block:
+    - name: V-223071.a | MEDIUM | Set History in Control Panel
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Control Panel
+        name: History
+        data: 1
+        type: dword
+    - name: V-223071.b | MEDIUM | Set DaysToKeep in Url History
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Url History
+        name: DaysToKeep
+        data: 40
+        type: dword
+
+- name: V-223072 | MEDIUM | Set Security_zones_map_edit in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: Security_zones_map_edit
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223072_when | bool
+
+- name: V-223073 | MEDIUM | Set Security_options_edit in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: Security_options_edit
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223073_when | bool
+
+- name: V-223074 | MEDIUM | Set Security_HKLM_only in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: Security_HKLM_only
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223074_when | bool
+
+- name: V-223075 | MEDIUM | Set DisableSecuritySettingsCheck in Security
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Security
+    name: DisableSecuritySettingsCheck
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223075_when | bool
+
+- name: V-223076 | MEDIUM | Set RunInvalidSignatures in Download
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Download
+    name: RunInvalidSignatures
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223076_when | bool
+
+- name: V-223077 | MEDIUM | Set Isolation64Bit in Main
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main
+    name: Isolation64Bit
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223077_when | bool
+
+- name: V-223079 | MEDIUM | Set CheckExeSignatures in Download
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Download
+    name: CheckExeSignatures
+    data: "yes"
+    type: string
+  when: stig_internetexplorer_11_223079_when | bool
+
+- name: V-223080 | MEDIUM | Set UNCAsIntranet in ZoneMap
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap
+    name: UNCAsIntranet
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223080_when | bool
+
+- name: V-223081 | MEDIUM | Set 2102 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2102"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223081_when | bool
+
+- name: V-223082 | MEDIUM | Set 2102 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2102"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223082_when | bool
+
+- name: V-223083 | MEDIUM | Set 1209 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1209"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223083_when | bool
+
+- name: V-223084 | MEDIUM | Set 2200 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2200"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223084_when | bool
+
+- name: V-223085 | MEDIUM | Set 1C00 in 0
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\0
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223085_when | bool
+
+- name: V-223086 | MEDIUM | Set 270C in 0
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\0
+    name: 270C
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223086_when | bool
+
+- name: V-223087 | MEDIUM | Set 1C00 in 0
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Lockdown_Zones\0
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223087_when | bool
+
+- name: V-223088 | MEDIUM | Set 1C00 in 1
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Lockdown_Zones\1
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223088_when | bool
+
+- name: V-223089 | MEDIUM | Set 1C00 in 2
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Lockdown_Zones\2
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223089_when | bool
+
+- name: V-223090 | MEDIUM | Set 1C00 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Lockdown_Zones\4
+    name: 1C00
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223090_when | bool
+
+- name: V-223091 | MEDIUM | Set 2402 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2402"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223091_when | bool
+
+- name: V-223092 | MEDIUM | Set 2402 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2402"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223092_when | bool
+
+- name: V-223093 | MEDIUM | Set 2500 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2500"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223093_when | bool
+
+- name: V-223094 | MEDIUM | Set 2500 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2500"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223094_when | bool
+
+- name: V-223095 | MEDIUM | Set 1809 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1809"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223095_when | bool
+
+- name: V-223096 | MEDIUM | Set 1809 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1809"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223096_when | bool
+
+- name: V-223097 | MEDIUM | Set 2101 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2101"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223097_when | bool
+
+- name: V-223098 | MEDIUM | Set 2101 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2101"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223098_when | bool
+
+- name: V-223099 | MEDIUM | Set 2000 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2000"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223099_when | bool
+
+- name: V-223100 | MEDIUM | Set 2200 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2200"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223100_when | bool
+
+- name: V-223101 | MEDIUM | Set (Reserved) in FEATURE_MIME_HANDLING
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_MIME_HANDLING
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223101_when | bool
+
+- name: V-223102 | MEDIUM | Set explorer.exe in FEATURE_MIME_HANDLING
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_MIME_HANDLING
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223102_when | bool
+
+- name: V-223103 | MEDIUM | Set iexplore.exe in FEATURE_MIME_HANDLING
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_MIME_HANDLING
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223103_when | bool
+
+- name: V-223104 | MEDIUM | Set (Reserved) in FEATURE_MIME_SNIFFING
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_MIME_SNIFFING
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223104_when | bool
+
+- name: V-223105 | MEDIUM | Set explorer.exe in FEATURE_MIME_SNIFFING
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_MIME_SNIFFING
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223105_when | bool
+
+- name: V-223106 | MEDIUM | Set iexplore.exe in FEATURE_MIME_SNIFFING
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_MIME_SNIFFING
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223106_when | bool
+
+- name: V-223107 | MEDIUM | Set (Reserved) in FEATURE_DISABLE_MK_PROTOCOL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_DISABLE_MK_PROTOCOL
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223107_when | bool
+
+- name: V-223108 | MEDIUM | Set explorer.exe in FEATURE_DISABLE_MK_PROTOCOL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_DISABLE_MK_PROTOCOL
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223108_when | bool
+
+- name: V-223109 | MEDIUM | Set iexplore.exe in FEATURE_DISABLE_MK_PROTOCOL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_DISABLE_MK_PROTOCOL
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223109_when | bool
+
+- name: V-223110 | MEDIUM | Set (Reserved) in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223110_when | bool
+
+- name: V-223111 | MEDIUM | Set explorer.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223111_when | bool
+
+- name: V-223112 | MEDIUM | Set iexplore.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223112_when | bool
+
+- name: V-223113 | MEDIUM | Set (Reserved) in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223113_when | bool
+
+- name: V-223114 | MEDIUM | Set explorer.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223114_when | bool
+
+- name: V-223115 | MEDIUM | Set iexplore.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223115_when | bool
+
+- name: V-223116 | MEDIUM | Set (Reserved) in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223116_when | bool
+
+- name: V-223117 | MEDIUM | Set explorer.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223117_when | bool
+
+- name: V-223118 | MEDIUM | Set iexplore.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223118_when | bool
+
+- name: V-223119 | MEDIUM | Set 2004 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2004"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223119_when | bool
+
+- name: V-223120 | MEDIUM | Set 2001 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2001"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223120_when | bool
+
+- name: V-223121 | MEDIUM | Set 1402 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1402"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223121_when | bool
+
+- name: V-223122 | MEDIUM | Set Use FormSuggest in Main
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Internet Explorer\Main
+    name: Use FormSuggest
+    data: "no"
+    type: string
+  when: stig_internetexplorer_11_223122_when | bool
+
+- name: V-223123 | MEDIUM | Set NoCrashDetection in Restrictions
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Restrictions
+    name: NoCrashDetection
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223123_when | bool
+
+- name: V-223124 | MEDIUM | Main
+  when: stig_internetexplorer_11_223124_when | bool
+  block:
+    - name: V-223124.a | MEDIUM | Set FormSuggest Passwords in Main
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Internet Explorer\Main
+        name: FormSuggest Passwords
+        data: "no"
+        type: string
+    - name: V-223124.b | MEDIUM | Set FormSuggest PW Ask in Main
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Internet Explorer\Main
+        name: FormSuggest PW Ask
+        data: "no"
+        type: string
+
+- name: V-223125 | MEDIUM | Set EnabledV9 in PhishingFilter
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\PhishingFilter
+    name: EnabledV9
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223125_when | bool
+
+- name: V-223126 | MEDIUM | Set ClearBrowsingHistoryOnExit in Privacy
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Privacy
+    name: ClearBrowsingHistoryOnExit
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223126_when | bool
+
+- name: V-223127 | MEDIUM | Set CleanHistory in Privacy
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Privacy
+    name: CleanHistory
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223127_when | bool
+
+- name: V-223128 | MEDIUM | Set EnableInPrivateBrowsing in Privacy
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Privacy
+    name: EnableInPrivateBrowsing
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223128_when | bool
+
+- name: V-223129 | MEDIUM | Set 1206 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1206"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223129_when | bool
+
+- name: V-223130 | MEDIUM | Set 160A in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 160A
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223130_when | bool
+
+- name: V-223131 | MEDIUM | Set (Reserved) in FEATURE_SECURITYBAND
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SECURITYBAND
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223131_when | bool
+
+- name: V-223132 | MEDIUM | Set 1806 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1806"
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223132_when | bool
+
+- name: V-223133 | MEDIUM | Set explorer.exe in FEATURE_SECURITYBAND
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SECURITYBAND
+    name: explorer.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223133_when | bool
+
+- name: V-223134 | MEDIUM | Set 120b in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: 120b
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223134_when | bool
+
+- name: V-223135 | MEDIUM | Set iexplore.exe in FEATURE_SECURITYBAND
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SECURITYBAND
+    name: iexplore.exe
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223135_when | bool
+
+- name: V-223136 | MEDIUM | Set 1409 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "1409"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223136_when | bool
+
+- name: V-223137 | MEDIUM | Set 1206 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1206"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223137_when | bool
+
+- name: V-223138 | MEDIUM | Set 160A in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 160A
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223138_when | bool
+
+- name: V-223139 | MEDIUM | Set 1806 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1806"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223139_when | bool
+
+- name: V-223140 | MEDIUM | Set 120b in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: 120b
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223140_when | bool
+
+- name: V-223141 | MEDIUM | Set 1409 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1409"
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_223141_when | bool
+
+- name: V-223142 | MEDIUM | Set (Reserved) in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: (Reserved)
+    data: 1
+    type: string
+  when: stig_internetexplorer_11_223142_when | bool
+
+- name: V-223143 | MEDIUM | Set 2103 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2103"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223143_when | bool
+
+- name: V-223144 | MEDIUM | Set 2004 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2004"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223144_when | bool
+
+- name: V-223145 | MEDIUM | Set 2001 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2001"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223145_when | bool
+
+- name: V-223146 | MEDIUM | Set 1209 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "1209"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223146_when | bool
+
+- name: V-223147 | MEDIUM | Set 2103 in 4
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4
+    name: "2103"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223147_when | bool
+
+- name: V-223148 | MEDIUM | Set DisableEPMCompat in Main
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Internet Explorer\Main
+    name: DisableEPMCompat
+    data: 1
+    type: dword
+  when: stig_internetexplorer_11_223148_when | bool
+
+- name: V-223149 | MEDIUM | Set 2709 in 3
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3
+    name: "2709"
+    data: 3
+    type: dword
+  when: stig_internetexplorer_11_223149_when | bool
+
+- name: V-250540 | MEDIUM | Set SecureProtocols in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: SecureProtocols
+    data: 2048
+    type: dword
+  when: stig_internetexplorer_11_250540_when | bool
+
+- name: V-250541 | MEDIUM | Set EnableSSL3Fallback in Internet Settings
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings
+    name: EnableSSL3Fallback
+    data: 0
+    type: dword
+  when: stig_internetexplorer_11_250541_when | bool

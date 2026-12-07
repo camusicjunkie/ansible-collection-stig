@@ -1,0 +1,23 @@
+- name: V-221563 | LOW | Set 1 in ExtensionInstallAllowlist
+  when: stig_google_chrome_221563_when | bool
+  block:
+    - name: Assert the organization values for V-221563 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_google_chrome_221563_1 | default("", true) | length > 0
+        fail_msg: V-221563 needs stig_google_chrome_221563_1 set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-221563 | LOW | Set 1 in ExtensionInstallAllowlist
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Policies\Google\Chrome\ExtensionInstallAllowlist
+        name: "1"
+        data: '{{ stig_google_chrome_221563_1 }}'
+        type: string
+      when: stig_google_chrome_221563_when | bool
+
+- name: V-221599 | LOW | Set DeveloperToolsAvailability in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DeveloperToolsAvailability
+    data: 2
+    type: dword
+  when: stig_google_chrome_221599_when | bool

@@ -1,0 +1,87 @@
+- name: 'V-213120 | LOW | Set iUnknownURLPerms in '
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cDefaultLaunchURLPerms\
+    name: iUnknownURLPerms
+    data: 3
+    type: dword
+  when: stig_adobe_acrobatpro_213120_when | bool
+
+- name: 'V-213121 | LOW | Set iURLPerms in '
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cDefaultLaunchURLPerms\
+    name: iURLPerms
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213121_when | bool
+
+- name: V-213126 | LOW | Set bLoadSettingsFromURL in cEUTLDownload
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Adobe\Adobe Acrobat\DC\Security\cDigSig\cEUTLDownload
+    name: bLoadSettingsFromURL
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatpro_213126_when | bool
+
+- name: V-213130 | LOW | Set bDisablePDFHandlerSwitching in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bDisablePDFHandlerSwitching
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213130_when | bool
+
+- name: V-213133 | LOW | Set DisableMaintenance in Installer
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Adobe\Adobe Acrobat\DC\Installer
+    name: DisableMaintenance
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213133_when | bool
+
+- name: V-213134 | LOW | Set bToggleWebConnectors in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cServices
+    name: bToggleWebConnectors
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213134_when | bool
+
+- name: V-213135 | LOW | Set bDisableWebmail in cWebmailProfiles
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cWebmailProfiles
+    name: bDisableWebmail
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213135_when | bool
+
+- name: V-213136 | LOW | Set bShowWelcomeScreen in cWelcomeScreen
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cWelcomeScreen
+    name: bShowWelcomeScreen
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatpro_213136_when | bool
+
+- name: V-213137 | LOW | Set bDisableSharePointFeatures in cSharePoint
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cSharePoint
+    name: bDisableSharePointFeatures
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213137_when | bool
+
+- name: V-213138 | LOW | Set bLoadSettingsFromURL in cAdobeDownload
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Adobe\Adobe Acrobat\DC\Security\cDigSig\cAdobeDownload
+    name: bLoadSettingsFromURL
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatpro_213138_when | bool
+
+- name: V-213139 | LOW | Set bDisableTrustedSites in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown
+    name: bDisableTrustedSites
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatpro_213139_when | bool

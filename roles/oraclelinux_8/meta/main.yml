@@ -1,0 +1,17 @@
+---
+# Generated once by the scaffold and never overwritten - New-AnsibleRoleScaffold only runs
+# the template when the role does not already exist. Edit galaxy_info here if the role's
+# needs change.
+galaxy_info:
+  role_name: oraclelinux_8
+  description: STIG hardening role for Oracle Linux 8
+  author: PowerStigConverter
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: EL
+      versions:
+        - "8"
+
+# Every Linux task generator targets ansible.builtin only, which ships with ansible-core,
+# so no collections entry is needed here.

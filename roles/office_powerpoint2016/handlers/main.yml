@@ -1,0 +1,8 @@
+---
+# Also reachable by its earlier name, so a play that notifies reboot_windows still reboots.
+- name: Reboot Windows
+  ansible.windows.win_reboot:
+  listen: reboot_windows
+
+- name: Import the generated handlers
+  ansible.builtin.import_tasks: generated.yml

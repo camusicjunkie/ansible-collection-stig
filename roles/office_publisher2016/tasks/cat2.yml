@@ -1,0 +1,119 @@
+- name: V-238482 | MEDIUM | Set mspub.exe in FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238482_when | bool
+
+- name: V-238483 | MEDIUM | Set mspub.exe in FEATURE_SAFE_BINDTOOBJECT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SAFE_BINDTOOBJECT
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238483_when | bool
+
+- name: V-238484 | MEDIUM | Set mspub.exe in FEATURE_UNC_SAVEDFILECHECK
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238484_when | bool
+
+- name: V-238485 | MEDIUM | Set mspub.exe in FEATURE_VALIDATE_NAVIGATE_URL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238485_when | bool
+
+- name: V-238486 | MEDIUM | Set mspub.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238486_when | bool
+
+- name: V-238487 | MEDIUM | Set mspub.exe in FEATURE_ADDON_MANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238487_when | bool
+
+- name: V-238488 | MEDIUM | Set RequireAddinSig in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\publisher\security
+    name: RequireAddinSig
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238488_when | bool
+
+- name: V-238489 | MEDIUM | Set mspub.exe in FEATURE_WEBOC_POPUPMANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WEBOC_POPUPMANAGEMENT
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238489_when | bool
+
+- name: V-238490 | MEDIUM | Set NoTBPromptUnsignedAddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\publisher\security
+    name: NoTBPromptUnsignedAddin
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238490_when | bool
+
+- name: V-238491 | MEDIUM | Set mspub.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238491_when | bool
+
+- name: V-238492 | MEDIUM | Set mspub.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238492_when | bool
+
+- name: V-238493 | MEDIUM | Set mspub.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: mspub.exe
+    data: 1
+    type: dword
+  when: stig_office_publisher2016_238493_when | bool
+
+- name: V-238494 | MEDIUM | Set VBAWarnings in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\publisher\security
+    name: VBAWarnings
+    data: '{{ stig_office_publisher2016_238494_vbawarnings }}'
+    type: dword
+  when: stig_office_publisher2016_238494_when | bool
+
+- name: V-238495 | MEDIUM | Set PromptForBadFiles in publisher
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\publisher
+    name: PromptForBadFiles
+    data: 0
+    type: dword
+  when: stig_office_publisher2016_238495_when | bool
+
+- name: V-238496 | MEDIUM | Set AutomationSecurityPublisher in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+    name: AutomationSecurityPublisher
+    data: 3
+    type: dword
+  when: stig_office_publisher2016_238496_when | bool

@@ -1,0 +1,46 @@
+- name: V-225223 | MEDIUM | Remove  from Verification
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\StrongName\Verification
+    name: ""
+    state: absent
+  when: stig_dotnetframework_4_225223_when | bool
+
+- name: V-225224 | MEDIUM | Set State in Software Publishing
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Microsoft\Windows\CurrentVersion\WinTrust\Trust Providers\Software Publishing
+    name: State
+    data: 146432
+    type: dword
+  when: stig_dotnetframework_4_225224_when | bool
+
+- name: V-225231 | MEDIUM | .NETFramework
+  when: stig_dotnetframework_4_225231_when | bool
+  block:
+    - name: V-225231.a | MEDIUM | Set AllowStrongNameBypass in .NETFramework
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Microsoft\.NETFramework
+        name: AllowStrongNameBypass
+        data: 0
+        type: dword
+    - name: V-225231.b | MEDIUM | Set AllowStrongNameBypass in .NETFramework
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Wow6432Node\Microsoft\.NETFramework
+        name: AllowStrongNameBypass
+        data: 0
+        type: dword
+
+- name: V-225238 | MEDIUM | v4.0.30319
+  when: stig_dotnetframework_4_225238_when | bool
+  block:
+    - name: V-225238.a | MEDIUM | Set SchUseStrongCrypto in v4.0.30319
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Microsoft\.NETFramework\v4.0.30319
+        name: SchUseStrongCrypto
+        data: 1
+        type: dword
+    - name: V-225238.b | MEDIUM | Set SchUseStrongCrypto in v4.0.30319
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Wow6432Node\Microsoft\.NETFramework\v4.0.30319
+        name: SchUseStrongCrypto
+        data: 1
+        type: dword

@@ -1,0 +1,71 @@
+- name: V-205632 | LOW | Set LegalNoticeCaption in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: LegalNoticeCaption
+    data: '{{ stig_server_2019_205632_legalnoticecaption }}'
+    type: string
+  when: stig_server_2019_205632_when | bool
+
+- name: V-205691 | LOW | Set DisableInventory in AppCompat
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat
+    name: DisableInventory
+    data: 1
+    type: dword
+  when: stig_server_2019_205691_when | bool
+
+- name: V-205819 | LOW | Set NoNameReleaseOnDemand in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netbt\Parameters
+    name: NoNameReleaseOnDemand
+    data: 1
+    type: dword
+  when: stig_server_2019_205819_when | bool
+
+- name: V-205858 | LOW | Set DisableIPSourceRouting in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters
+    name: DisableIPSourceRouting
+    data: 2
+    type: dword
+  when: stig_server_2019_205858_when | bool
+
+- name: V-205859 | LOW | Set DisableIPSourceRouting in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+    name: DisableIPSourceRouting
+    data: 2
+    type: dword
+  when: stig_server_2019_205859_when | bool
+
+- name: V-205860 | LOW | Set EnableICMPRedirect in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+    name: EnableICMPRedirect
+    data: 0
+    type: dword
+  when: stig_server_2019_205860_when | bool
+
+- name: V-205870 | LOW | Set DODownloadMode in DeliveryOptimization
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization
+    name: DODownloadMode
+    data: '{{ stig_server_2019_205870_dodownloadmode }}'
+    type: dword
+  when: stig_server_2019_205870_when | bool
+
+- name: V-205871 | LOW | Set NoHeapTerminationOnCorruption in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer
+    name: NoHeapTerminationOnCorruption
+    data: 0
+    type: dword
+  when: stig_server_2019_205871_when | bool
+
+- name: V-205923 | LOW | Set ProtectionMode in Session Manager
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager
+    name: ProtectionMode
+    data: 1
+    type: dword
+  when: stig_server_2019_205923_when | bool

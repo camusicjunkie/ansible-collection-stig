@@ -14,7 +14,8 @@ param (
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 
-Import-Module powershell-yaml
+# The converter may already have loaded its own copy; a second one clashes on its aliases.
+if (-not (Get-Module -Name powershell-yaml)) { Import-Module powershell-yaml }
 $conversion = Get-Content -Path (Join-Path $root 'conversion.json') -Raw | ConvertFrom-Json -AsHashtable
 $verified = (Get-Content -Path (Join-Path $root 'verified.yml') -Raw | ConvertFrom-Yaml).verified
 if ($null -eq $verified) { $verified = @{} }

@@ -1,0 +1,2348 @@
+- name: V-254286 | MEDIUM | Account lockout threshold
+  community.windows.win_security_policy:
+    section: System Access
+    key: LockoutBadCount
+    value: '{{ stig_server_2022_254286_account_lockout_threshold }}'
+  when: stig_server_2022_254286_when | bool
+
+- name: V-254247 | MEDIUM | Audit 10.0.20348 -le Version
+  when: stig_server_2022_254247_when | bool
+  block:
+    - name: Gather 10.0.20348 -le Version
+      ansible.windows.win_powershell:
+        script: |-
+          [CmdletBinding(SupportsShouldProcess)]
+          param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
+          $Ansible.Changed = $false
+          $cim = @{ Query = $Query; ErrorAction = "Stop" }
+          if ($Namespace) { $cim.Namespace = $Namespace }
+          foreach ($instance in @(Get-CimInstance @cim)) {
+              $actual = [string] $instance.$Property
+              $pass = switch -Exact ($Operator) {
+                  "-eq" { $DesiredValue -eq $actual }
+                  "-ne" { $DesiredValue -ne $actual }
+                  "-match" { $DesiredValue -match $actual }
+                  "-notmatch" { $DesiredValue -notmatch $actual }
+                  "-like" { $DesiredValue -like $actual }
+                  "-notlike" { $DesiredValue -notlike $actual }
+                  "-lt" { $DesiredValue -lt $actual }
+                  "-le" { $DesiredValue -le $actual }
+                  "-gt" { $DesiredValue -gt $actual }
+                  "-ge" { $DesiredValue -ge $actual }
+                  default { throw "Unsupported operator '$Operator'" }
+              }
+              if (-not $pass) { $actual }
+          }
+        parameters:
+          Query: SELECT * FROM Win32_OperatingSystem
+          Property: Version
+          Operator: -le
+          DesiredValue: 10.0.20348
+      register: stig_server_2022_254247_noncompliant
+    - name: Assert 10.0.20348 -le Version
+      ansible.builtin.assert:
+        that: stig_server_2022_254247_noncompliant.output | length == 0
+        fail_msg: "10.0.20348 -le Version is false for: {{ stig_server_2022_254247_noncompliant.output | join(', ') }}"
+
+- name: V-254248 | MEDIUM | Set service startup type and started | {{ [stig_server_2022_254248_servicename, stig_server_2022_254248_startuptype] | join(' ') }}
+  when: stig_server_2022_254248_when | bool
+  block:
+    - name: Assert the organization values for V-254248 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_server_2022_254248_servicename | default("", true) | length > 0
+          - stig_server_2022_254248_startuptype | default("", true) | length > 0
+        fail_msg: V-254248 needs stig_server_2022_254248_servicename, stig_server_2022_254248_startuptype set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-254248 | MEDIUM | Set service startup type and started | {{ [stig_server_2022_254248_servicename, stig_server_2022_254248_startuptype] | join(' ') }}
+      when: stig_server_2022_254248_when | bool
+      block:
+        - name: Gather info for {{ stig_server_2022_254248_servicename }}
+          ansible.windows.win_service_info:
+            name: '{{ stig_server_2022_254248_servicename }}'
+          register: stig_server_2022_254248_service_info
+        - name: Assert service is installed | {{ stig_server_2022_254248_servicename }}
+          ansible.builtin.assert:
+            that: stig_server_2022_254248_service_info.services | length == 1
+            fail_msg: '{{ stig_server_2022_254248_servicename }} is not installed, so it cannot be set to run'
+        - name: Set service startup type and started | {{ [stig_server_2022_254248_servicename, stig_server_2022_254248_startuptype] | join(' ') }}
+          ansible.windows.win_service:
+            name: '{{ stig_server_2022_254248_servicename }}'
+            start_mode: "{{ {'Automatic': 'auto', 'Disabled': 'disabled', 'Manual': 'manual'}.get(stig_server_2022_254248_startuptype, stig_server_2022_254248_startuptype) }}"
+            state: started
+
+- name: V-254251 | MEDIUM | Set permissions on %SystemDrive%\
+  when: stig_server_2022_254251_when | bool
+  block:
+    - name: V-254251 | MEDIUM | Set FullControl permissions for SYSTEM on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['systemdrive'] }}\\"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254251 | MEDIUM | Set FullControl permissions for Administrators on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['systemdrive'] }}\\"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254251 | MEDIUM | Set ReadAndExecute permissions for Users on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['systemdrive'] }}\\"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254251 | MEDIUM | Set CreateDirectories,AppendData permissions for Users on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['systemdrive'] }}\\"
+        user: Users
+        rights: CreateDirectories,AppendData
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254251 | MEDIUM | Set CreateFiles,WriteData permissions for Users on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['systemdrive'] }}\\"
+        user: Users
+        rights: CreateFiles,WriteData
+        type: Allow
+        inherit: ContainerInherit
+        propagation: InheritOnly
+    - name: V-254251 | MEDIUM | Set FullControl permissions for CREATOR OWNER on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['systemdrive'] }}\\"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+
+- name: V-254252 | MEDIUM | Set permissions on %ProgramFiles(x86)%, Set permissions on %ProgramFiles%
+  when: stig_server_2022_254252_when | bool
+  block:
+    - name: V-254252.a | MEDIUM | Set FullControl permissions for TrustedInstaller on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254252.a | MEDIUM | Set Modify permissions for SYSTEM on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: SYSTEM
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254252.a | MEDIUM | Set FullControl permissions for SYSTEM on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254252.a | MEDIUM | Set Modify permissions for Administrators on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: Administrators
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254252.a | MEDIUM | Set FullControl permissions for Administrators on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254252.a | MEDIUM | Set ReadAndExecute permissions for Users on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254252.a | MEDIUM | Set FullControl permissions for CREATOR OWNER on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254252.a | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254252.a | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %ProgramFiles(x86)%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles(x86)'] }}"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254252.b | MEDIUM | Set FullControl permissions for TrustedInstaller on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254252.b | MEDIUM | Set Modify permissions for SYSTEM on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: SYSTEM
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254252.b | MEDIUM | Set FullControl permissions for SYSTEM on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254252.b | MEDIUM | Set Modify permissions for Administrators on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: Administrators
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254252.b | MEDIUM | Set FullControl permissions for Administrators on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254252.b | MEDIUM | Set ReadAndExecute permissions for Users on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254252.b | MEDIUM | Set FullControl permissions for CREATOR OWNER on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254252.b | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254252.b | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['programfiles'] }}"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+
+- name: V-254253 | MEDIUM | Set permissions on %windir%
+  when: stig_server_2022_254253_when | bool
+  block:
+    - name: V-254253 | MEDIUM | Set FullControl permissions for TrustedInstaller on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254253 | MEDIUM | Set Modify permissions for SYSTEM on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: SYSTEM
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254253 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254253 | MEDIUM | Set Modify permissions for Administrators on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: Administrators
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254253 | MEDIUM | Set FullControl permissions for Administrators on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254253 | MEDIUM | Set ReadAndExecute permissions for Users on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254253 | MEDIUM | Set FullControl permissions for CREATOR OWNER on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-254253 | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-254253 | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+
+- name: V-254254 | MEDIUM | Set permissions on HKLM:\SECURITY, Set permissions on HKLM:\SOFTWARE, Set permissions on HKLM:\SYSTEM
+  when: stig_server_2022_254254_when | bool
+  block:
+    - name: V-254254.a | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SECURITY
+      ansible.windows.win_powershell:
+        script: |-
+          [CmdletBinding(SupportsShouldProcess)]
+          param ([string] $Key, [string] $Identity, [string] $Rights, [string] $Type, [string] $Inheritance, [string] $Propagation)
+          $access = [System.Security.AccessControl.RegistryRights] "ReadPermissions, ChangePermissions"
+          $handle = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($Key, [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, $access)
+          if (-not $handle) { throw "HKLM:\$Key does not exist" }
+          try {
+              $acl = $handle.GetAccessControl()
+              $before = $acl.Sddl
+              $acl.AddAccessRule([System.Security.AccessControl.RegistryAccessRule]::new($Identity,
+                  [System.Security.AccessControl.RegistryRights] $Rights, [System.Security.AccessControl.InheritanceFlags] $Inheritance,
+                  [System.Security.AccessControl.PropagationFlags] $Propagation, [System.Security.AccessControl.AccessControlType] $Type))
+              $Ansible.Changed = $acl.Sddl -ne $before
+              if ($Ansible.Changed -and $PSCmdlet.ShouldProcess("HKLM:\$Key")) { $handle.SetAccessControl($acl) }
+          } finally { $handle.Close() }
+        parameters:
+          Key: SECURITY
+          Identity: SYSTEM
+          Rights: FullControl
+          Type: Allow
+          Inheritance: ContainerInherit
+          Propagation: None
+    - name: V-254254.b | MEDIUM | Set ReadKey permissions for Users on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: Users
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.b | MEDIUM | Set FullControl permissions for Administrators on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.b | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.b | MEDIUM | Set FullControl permissions for CREATOR OWNER on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.b | MEDIUM | Set ReadKey permissions for ALL APPLICATION PACKAGES on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: ALL APPLICATION PACKAGES
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.b | MEDIUM | Set ReadKey permissions for S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681 on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set ReadKey permissions for Authenticated Users on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: Authenticated Users
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set FullControl permissions for Administrators on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set FullControl permissions for CREATOR OWNER on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set ReadKey permissions for ALL APPLICATION PACKAGES on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: ALL APPLICATION PACKAGES
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set ReadKey permissions for Server Operators on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: Server Operators
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-254254.c | MEDIUM | Set ReadKey permissions for S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681 on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+
+- name: V-254265 | MEDIUM | Set service startup type and started | {{ [stig_server_2022_254265_servicename, stig_server_2022_254265_startuptype] | join(' ') }}
+  when: stig_server_2022_254265_when | bool
+  block:
+    - name: Assert the organization values for V-254265 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_server_2022_254265_servicename | default("", true) | length > 0
+          - stig_server_2022_254265_startuptype | default("", true) | length > 0
+        fail_msg: V-254265 needs stig_server_2022_254265_servicename, stig_server_2022_254265_startuptype set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-254265 | MEDIUM | Set service startup type and started | {{ [stig_server_2022_254265_servicename, stig_server_2022_254265_startuptype] | join(' ') }}
+      when: stig_server_2022_254265_when | bool
+      block:
+        - name: Gather info for {{ stig_server_2022_254265_servicename }}
+          ansible.windows.win_service_info:
+            name: '{{ stig_server_2022_254265_servicename }}'
+          register: stig_server_2022_254265_service_info
+        - name: Assert service is installed | {{ stig_server_2022_254265_servicename }}
+          ansible.builtin.assert:
+            that: stig_server_2022_254265_service_info.services | length == 1
+            fail_msg: '{{ stig_server_2022_254265_servicename }} is not installed, so it cannot be set to run'
+        - name: Set service startup type and started | {{ [stig_server_2022_254265_servicename, stig_server_2022_254265_startuptype] | join(' ') }}
+          ansible.windows.win_service:
+            name: '{{ stig_server_2022_254265_servicename }}'
+            start_mode: "{{ {'Automatic': 'auto', 'Disabled': 'disabled', 'Manual': 'manual'}.get(stig_server_2022_254265_startuptype, stig_server_2022_254265_startuptype) }}"
+            state: started
+
+- name: V-254269 | MEDIUM | Set Fax to absent
+  ansible.windows.win_feature:
+    name: Fax
+    state: absent
+  register: stig_server_2022_254269_feature_result
+  failed_when: stig_server_2022_254269_feature_result is failed and 'is not valid' not in (stig_server_2022_254269_feature_result.msg | default(''))
+  when: stig_server_2022_254269_when | bool
+
+- name: V-254270 | MEDIUM | Set Web-Ftp-Service to absent
+  ansible.windows.win_feature:
+    name: Web-Ftp-Service
+    state: absent
+  register: stig_server_2022_254270_feature_result
+  failed_when: stig_server_2022_254270_feature_result is failed and 'is not valid' not in (stig_server_2022_254270_feature_result.msg | default(''))
+  when: stig_server_2022_254270_when | bool
+
+- name: V-254271 | MEDIUM | Set PNRP to absent
+  ansible.windows.win_feature:
+    name: PNRP
+    state: absent
+  register: stig_server_2022_254271_feature_result
+  failed_when: stig_server_2022_254271_feature_result is failed and 'is not valid' not in (stig_server_2022_254271_feature_result.msg | default(''))
+  when: stig_server_2022_254271_when | bool
+
+- name: V-254272 | MEDIUM | Set Simple-TCPIP to absent
+  ansible.windows.win_feature:
+    name: Simple-TCPIP
+    state: absent
+  register: stig_server_2022_254272_feature_result
+  failed_when: stig_server_2022_254272_feature_result is failed and 'is not valid' not in (stig_server_2022_254272_feature_result.msg | default(''))
+  when: stig_server_2022_254272_when | bool
+
+- name: V-254273 | MEDIUM | Set Telnet-Client to absent
+  ansible.windows.win_feature:
+    name: Telnet-Client
+    state: absent
+  register: stig_server_2022_254273_feature_result
+  failed_when: stig_server_2022_254273_feature_result is failed and 'is not valid' not in (stig_server_2022_254273_feature_result.msg | default(''))
+  when: stig_server_2022_254273_when | bool
+
+- name: V-254274 | MEDIUM | Set TFTP-Client to absent
+  ansible.windows.win_feature:
+    name: TFTP-Client
+    state: absent
+  register: stig_server_2022_254274_feature_result
+  failed_when: stig_server_2022_254274_feature_result is failed and 'is not valid' not in (stig_server_2022_254274_feature_result.msg | default(''))
+  when: stig_server_2022_254274_when | bool
+
+- name: V-254275 | MEDIUM | Set FS-SMB1 to absent
+  ansible.windows.win_feature:
+    name: FS-SMB1
+    state: absent
+  register: stig_server_2022_254275_feature_result
+  failed_when: stig_server_2022_254275_feature_result is failed and 'is not valid' not in (stig_server_2022_254275_feature_result.msg | default(''))
+  when: stig_server_2022_254275_when | bool
+
+- name: V-254276 | MEDIUM | Set SMB1 in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+    name: SMB1
+    data: 0
+    type: dword
+  when: stig_server_2022_254276_when | bool
+
+- name: V-254277 | MEDIUM | Set Start in mrxsmb10
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\mrxsmb10
+    name: Start
+    data: 4
+    type: dword
+  when: stig_server_2022_254277_when | bool
+
+- name: V-254278 | MEDIUM | Set PowerShell-v2 to absent
+  ansible.windows.win_feature:
+    name: PowerShell-v2
+    state: absent
+  register: stig_server_2022_254278_feature_result
+  failed_when: stig_server_2022_254278_feature_result is failed and 'is not valid' not in (stig_server_2022_254278_feature_result.msg | default(''))
+  when: stig_server_2022_254278_when | bool
+
+- name: V-254285 | MEDIUM | Account lockout duration
+  community.windows.win_security_policy:
+    section: System Access
+    key: LockoutDuration
+    value: '{{ stig_server_2022_254285_account_lockout_duration }}'
+  when: stig_server_2022_254285_when | bool
+
+- name: V-254287 | MEDIUM | Reset account lockout counter after
+  community.windows.win_security_policy:
+    section: System Access
+    key: ResetLockoutCount
+    value: '{{ stig_server_2022_254287_reset_account_lockout_counter_after }}'
+  when: stig_server_2022_254287_when | bool
+
+- name: V-254288 | MEDIUM | Enforce password history
+  community.windows.win_security_policy:
+    section: System Access
+    key: PasswordHistorySize
+    value: '{{ stig_server_2022_254288_enforce_password_history }}'
+  when: stig_server_2022_254288_when | bool
+
+- name: V-254289 | MEDIUM | Maximum password age
+  community.windows.win_security_policy:
+    section: System Access
+    key: MaximumPasswordAge
+    value: '{{ stig_server_2022_254289_maximum_password_age }}'
+  when: stig_server_2022_254289_when | bool
+
+- name: V-254290 | MEDIUM | Minimum password age
+  community.windows.win_security_policy:
+    section: System Access
+    key: MinimumPasswordAge
+    value: '{{ stig_server_2022_254290_minimum_password_age }}'
+  when: stig_server_2022_254290_when | bool
+
+- name: V-254291 | MEDIUM | Minimum password length
+  community.windows.win_security_policy:
+    section: System Access
+    key: MinimumPasswordLength
+    value: '{{ stig_server_2022_254291_minimum_password_length }}'
+  when: stig_server_2022_254291_when | bool
+
+- name: V-254292 | MEDIUM | Password must meet complexity requirements
+  community.windows.win_security_policy:
+    section: System Access
+    key: PasswordComplexity
+    value: 1
+  when: stig_server_2022_254292_when | bool
+
+- name: V-254296 | MEDIUM | Set permissions on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+  when: stig_server_2022_254296_when | bool
+  block:
+    - name: V-254296 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
+        user: NT SERVICE\EventLog
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254296 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254296 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+
+- name: V-254297 | MEDIUM | Set permissions on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+  when: stig_server_2022_254297_when | bool
+  block:
+    - name: V-254297 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
+        user: NT SERVICE\EventLog
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254297 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254297 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+
+- name: V-254298 | MEDIUM | Set permissions on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+  when: stig_server_2022_254298_when | bool
+  block:
+    - name: V-254298 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
+        user: NT SERVICE\EventLog
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254298 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254298 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+
+- name: V-254299 | MEDIUM | Set permissions on %windir%\SYSTEM32\eventvwr.exe
+  when: stig_server_2022_254299_when | bool
+  block:
+    - name: V-254299 | MEDIUM | Set FullControl permissions for TrustedInstaller on %windir%\SYSTEM32\eventvwr.exe
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\eventvwr.exe"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254299 | MEDIUM | Set ReadAndExecute permissions for Administrators on %windir%\SYSTEM32\eventvwr.exe
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\eventvwr.exe"
+        user: Administrators
+        rights: ReadAndExecute
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254299 | MEDIUM | Set ReadAndExecute permissions for SYSTEM on %windir%\SYSTEM32\eventvwr.exe
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\eventvwr.exe"
+        user: SYSTEM
+        rights: ReadAndExecute
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254299 | MEDIUM | Set ReadAndExecute permissions for Users on %windir%\SYSTEM32\eventvwr.exe
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\eventvwr.exe"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254299 | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %windir%\SYSTEM32\eventvwr.exe
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\eventvwr.exe"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-254299 | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %windir%\SYSTEM32\eventvwr.exe
+      ansible.windows.win_acl:
+        path: "{{ stig_server_2022_env['windir'] }}\\SYSTEM32\\eventvwr.exe"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: None
+        propagation: None
+
+- name: V-254300 | MEDIUM | Credential Validation - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Credential Validation
+    audit_type: Success
+  when: stig_server_2022_254300_when | bool
+
+- name: V-254301 | MEDIUM | Credential Validation - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Credential Validation
+    audit_type: Failure
+  when: stig_server_2022_254301_when | bool
+
+- name: V-254302 | MEDIUM | Other Account Management Events - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Other Account Management Events
+    audit_type: Success
+  when: stig_server_2022_254302_when | bool
+
+- name: V-254303 | MEDIUM | Security Group Management - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Security Group Management
+    audit_type: Success
+  when: stig_server_2022_254303_when | bool
+
+- name: V-254304 | MEDIUM | User Account Management - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: User Account Management
+    audit_type: Success
+  when: stig_server_2022_254304_when | bool
+
+- name: V-254305 | MEDIUM | User Account Management - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: User Account Management
+    audit_type: Failure
+  when: stig_server_2022_254305_when | bool
+
+- name: V-254306 | MEDIUM | Plug and Play Events - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Plug and Play Events
+    audit_type: Success
+  when: stig_server_2022_254306_when | bool
+
+- name: V-254307 | MEDIUM | Process Creation - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Process Creation
+    audit_type: Success
+  when: stig_server_2022_254307_when | bool
+
+- name: V-254309 | MEDIUM | Account Lockout - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Account Lockout
+    audit_type: Failure
+  when: stig_server_2022_254309_when | bool
+
+- name: V-254310 | MEDIUM | Group Membership - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Group Membership
+    audit_type: Success
+  when: stig_server_2022_254310_when | bool
+
+- name: V-254311 | MEDIUM | Logoff - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Logoff
+    audit_type: Success
+  when: stig_server_2022_254311_when | bool
+
+- name: V-254312 | MEDIUM | Logon - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Logon
+    audit_type: Success
+  when: stig_server_2022_254312_when | bool
+
+- name: V-254313 | MEDIUM | Logon - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Logon
+    audit_type: Failure
+  when: stig_server_2022_254313_when | bool
+
+- name: V-254314 | MEDIUM | Special Logon - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Special Logon
+    audit_type: Success
+  when: stig_server_2022_254314_when | bool
+
+- name: V-254315 | MEDIUM | Other Object Access Events - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Other Object Access Events
+    audit_type: Success
+  when: stig_server_2022_254315_when | bool
+
+- name: V-254316 | MEDIUM | Other Object Access Events - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Other Object Access Events
+    audit_type: Failure
+  when: stig_server_2022_254316_when | bool
+
+- name: V-254317 | MEDIUM | Removable Storage - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Removable Storage
+    audit_type: Success
+  when: stig_server_2022_254317_when | bool
+
+- name: V-254318 | MEDIUM | Removable Storage - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Removable Storage
+    audit_type: Failure
+  when: stig_server_2022_254318_when | bool
+
+- name: V-254319 | MEDIUM | Audit Policy Change - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Audit Policy Change
+    audit_type: Success
+  when: stig_server_2022_254319_when | bool
+
+- name: V-254320 | MEDIUM | Audit Policy Change - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Audit Policy Change
+    audit_type: Failure
+  when: stig_server_2022_254320_when | bool
+
+- name: V-254321 | MEDIUM | Authentication Policy Change - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Authentication Policy Change
+    audit_type: Success
+  when: stig_server_2022_254321_when | bool
+
+- name: V-254322 | MEDIUM | Authorization Policy Change - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Authorization Policy Change
+    audit_type: Success
+  when: stig_server_2022_254322_when | bool
+
+- name: V-254323 | MEDIUM | Sensitive Privilege Use - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Sensitive Privilege Use
+    audit_type: Success
+  when: stig_server_2022_254323_when | bool
+
+- name: V-254324 | MEDIUM | Sensitive Privilege Use - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Sensitive Privilege Use
+    audit_type: Failure
+  when: stig_server_2022_254324_when | bool
+
+- name: V-254325 | MEDIUM | IPsec Driver - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: IPsec Driver
+    audit_type: Success
+  when: stig_server_2022_254325_when | bool
+
+- name: V-254326 | MEDIUM | IPsec Driver - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: IPsec Driver
+    audit_type: Failure
+  when: stig_server_2022_254326_when | bool
+
+- name: V-254327 | MEDIUM | Other System Events - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Other System Events
+    audit_type: Success
+  when: stig_server_2022_254327_when | bool
+
+- name: V-254328 | MEDIUM | Other System Events - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Other System Events
+    audit_type: Failure
+  when: stig_server_2022_254328_when | bool
+
+- name: V-254329 | MEDIUM | Security State Change - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Security State Change
+    audit_type: Success
+  when: stig_server_2022_254329_when | bool
+
+- name: V-254330 | MEDIUM | Security System Extension - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Security System Extension
+    audit_type: Success
+  when: stig_server_2022_254330_when | bool
+
+- name: V-254331 | MEDIUM | System Integrity - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: System Integrity
+    audit_type: Success
+  when: stig_server_2022_254331_when | bool
+
+- name: V-254332 | MEDIUM | System Integrity - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: System Integrity
+    audit_type: Failure
+  when: stig_server_2022_254332_when | bool
+
+- name: V-254333 | MEDIUM | Set NoLockScreenSlideshow in Personalization
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization
+    name: NoLockScreenSlideshow
+    data: 1
+    type: dword
+  when: stig_server_2022_254333_when | bool
+
+- name: V-254334 | MEDIUM | Set UseLogonCredential in Wdigest
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\Wdigest
+    name: UseLogonCredential
+    data: 0
+    type: dword
+  when: stig_server_2022_254334_when | bool
+
+- name: V-254339 | MEDIUM | Set AllowInsecureGuestAuth in LanmanWorkstation
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation
+    name: AllowInsecureGuestAuth
+    data: 0
+    type: dword
+  when: stig_server_2022_254339_when | bool
+
+- name: V-254340 | MEDIUM | HardenedPaths
+  when: stig_server_2022_254340_when | bool
+  block:
+    - name: V-254340.a | MEDIUM | Set \\*\NETLOGON in HardenedPaths
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths
+        name: '\\*\NETLOGON'
+        data: RequireMutualAuthentication=1, RequireIntegrity=1
+        type: string
+    - name: V-254340.b | MEDIUM | Set \\*\SYSVOL in HardenedPaths
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths
+        name: '\\*\SYSVOL'
+        data: RequireMutualAuthentication=1, RequireIntegrity=1
+        type: string
+
+- name: V-254341 | MEDIUM | Set ProcessCreationIncludeCmdLine_Enabled in Audit
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit
+    name: ProcessCreationIncludeCmdLine_Enabled
+    data: 1
+    type: dword
+  when: stig_server_2022_254341_when | bool
+
+- name: V-254342 | MEDIUM | Set AllowProtectedCreds in CredentialsDelegation
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\CredentialsDelegation
+    name: AllowProtectedCreds
+    data: 1
+    type: dword
+  when: stig_server_2022_254342_when | bool
+
+- name: V-254343 | MEDIUM | DeviceGuard
+  when: stig_server_2022_254343_when | bool
+  block:
+    - name: V-254343.a | MEDIUM | Set EnableVirtualizationBasedSecurity in DeviceGuard
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard
+        name: EnableVirtualizationBasedSecurity
+        data: 1
+        type: dword
+    - name: V-254343.b | MEDIUM | Set RequirePlatformSecurityFeatures in DeviceGuard
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard
+        name: RequirePlatformSecurityFeatures
+        data: '{{ stig_server_2022_254343_b_requireplatformsecurityfeatures }}'
+        type: dword
+
+- name: V-254344 | MEDIUM | Set DriverLoadPolicy in EarlyLaunch
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Policies\EarlyLaunch
+    name: DriverLoadPolicy
+    data: '{{ stig_server_2022_254344_driverloadpolicy }}'
+    type: dword
+  when: stig_server_2022_254344_when | bool
+
+- name: V-254345 | MEDIUM | Set NoGPOListChanges in {35378EAC-683F-11D2-A89A-00C04FBBCFA2}
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}
+    name: NoGPOListChanges
+    data: 0
+    type: dword
+  when: stig_server_2022_254345_when | bool
+
+- name: V-254346 | MEDIUM | Set DisableWebPnPDownload in Printers
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers
+    name: DisableWebPnPDownload
+    data: 1
+    type: dword
+  when: stig_server_2022_254346_when | bool
+
+- name: V-254347 | MEDIUM | Set DisableHTTPPrinting in Printers
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers
+    name: DisableHTTPPrinting
+    data: 1
+    type: dword
+  when: stig_server_2022_254347_when | bool
+
+- name: V-254348 | MEDIUM | Set DontDisplayNetworkSelectionUI in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\System
+    name: DontDisplayNetworkSelectionUI
+    data: 1
+    type: dword
+  when: stig_server_2022_254348_when | bool
+
+- name: V-254349 | MEDIUM | Set DCSettingIndex in 0e796bdb-100d-47d6-a2d5-f7d2daa51f51
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51
+    name: DCSettingIndex
+    data: 1
+    type: dword
+  when: stig_server_2022_254349_when | bool
+
+- name: V-254350 | MEDIUM | Set ACSettingIndex in 0e796bdb-100d-47d6-a2d5-f7d2daa51f51
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51
+    name: ACSettingIndex
+    data: 1
+    type: dword
+  when: stig_server_2022_254350_when | bool
+
+- name: V-254355 | MEDIUM | Set EnumerateAdministrators in CredUI
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI
+    name: EnumerateAdministrators
+    data: 0
+    type: dword
+  when: stig_server_2022_254355_when | bool
+
+- name: V-254356 | MEDIUM | Set AllowTelemetry in DataCollection
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection
+    name: AllowTelemetry
+    data: 1
+    type: dword
+  when: stig_server_2022_254356_when | bool
+
+- name: V-254358 | MEDIUM | Set MaxSize in Application
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application
+    name: MaxSize
+    data: '{{ stig_server_2022_254358_maxsize }}'
+    type: dword
+  when: stig_server_2022_254358_when | bool
+
+- name: V-254359 | MEDIUM | Set MaxSize in Security
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\EventLog\Security
+    name: MaxSize
+    data: '{{ stig_server_2022_254359_maxsize }}'
+    type: dword
+  when: stig_server_2022_254359_when | bool
+
+- name: V-254360 | MEDIUM | Set MaxSize in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\EventLog\System
+    name: MaxSize
+    data: '{{ stig_server_2022_254360_maxsize }}'
+    type: dword
+  when: stig_server_2022_254360_when | bool
+
+- name: V-254361 | MEDIUM | Set EnableSmartScreen in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\System
+    name: EnableSmartScreen
+    data: 1
+    type: dword
+  when: stig_server_2022_254361_when | bool
+
+- name: V-254362 | MEDIUM | Set NoDataExecutionPrevention in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer
+    name: NoDataExecutionPrevention
+    data: 0
+    type: dword
+  when: stig_server_2022_254362_when | bool
+
+- name: V-254364 | MEDIUM | Set PreXPSP2ShellProtocolBehavior in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer
+    name: PreXPSP2ShellProtocolBehavior
+    data: 0
+    type: dword
+  when: stig_server_2022_254364_when | bool
+
+- name: V-254365 | MEDIUM | Set DisablePasswordSaving in Terminal Services
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
+    name: DisablePasswordSaving
+    data: 1
+    type: dword
+  when: stig_server_2022_254365_when | bool
+
+- name: V-254366 | MEDIUM | Set fDisableCdm in Terminal Services
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
+    name: fDisableCdm
+    data: 1
+    type: dword
+  when: stig_server_2022_254366_when | bool
+
+- name: V-254367 | MEDIUM | Set fPromptForPassword in Terminal Services
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
+    name: fPromptForPassword
+    data: 1
+    type: dword
+  when: stig_server_2022_254367_when | bool
+
+- name: V-254368 | MEDIUM | Set fEncryptRPCTraffic in Terminal Services
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
+    name: fEncryptRPCTraffic
+    data: 1
+    type: dword
+  when: stig_server_2022_254368_when | bool
+
+- name: V-254369 | MEDIUM | Set MinEncryptionLevel in Terminal Services
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
+    name: MinEncryptionLevel
+    data: 3
+    type: dword
+  when: stig_server_2022_254369_when | bool
+
+- name: V-254370 | MEDIUM | Set DisableEnclosureDownload in Feeds
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds
+    name: DisableEnclosureDownload
+    data: 1
+    type: dword
+  when: stig_server_2022_254370_when | bool
+
+- name: V-254371 | MEDIUM | Set AllowBasicAuthInClear in Feeds
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds
+    name: AllowBasicAuthInClear
+    data: 0
+    type: dword
+  when: stig_server_2022_254371_when | bool
+
+- name: V-254372 | MEDIUM | Set AllowIndexingEncryptedStoresOrItems in Windows Search
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search
+    name: AllowIndexingEncryptedStoresOrItems
+    data: 0
+    type: dword
+  when: stig_server_2022_254372_when | bool
+
+- name: V-254373 | MEDIUM | Set EnableUserControl in Installer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer
+    name: EnableUserControl
+    data: 0
+    type: dword
+  when: stig_server_2022_254373_when | bool
+
+- name: V-254375 | MEDIUM | Set SafeForScripting in Installer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer
+    name: SafeForScripting
+    data: 0
+    type: dword
+  when: stig_server_2022_254375_when | bool
+
+- name: V-254376 | MEDIUM | Set DisableAutomaticRestartSignOn in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: DisableAutomaticRestartSignOn
+    data: 1
+    type: dword
+  when: stig_server_2022_254376_when | bool
+
+- name: V-254377 | MEDIUM | Set EnableScriptBlockLogging in ScriptBlockLogging
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
+    name: EnableScriptBlockLogging
+    data: 1
+    type: dword
+  when: stig_server_2022_254377_when | bool
+
+- name: V-254379 | MEDIUM | Set AllowUnencryptedTraffic in Client
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client
+    name: AllowUnencryptedTraffic
+    data: 0
+    type: dword
+  when: stig_server_2022_254379_when | bool
+
+- name: V-254380 | MEDIUM | Set AllowDigest in Client
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client
+    name: AllowDigest
+    data: 0
+    type: dword
+  when: stig_server_2022_254380_when | bool
+
+- name: V-254382 | MEDIUM | Set AllowUnencryptedTraffic in Service
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service
+    name: AllowUnencryptedTraffic
+    data: 0
+    type: dword
+  when: stig_server_2022_254382_when | bool
+
+- name: V-254383 | MEDIUM | Set DisableRunAs in Service
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service
+    name: DisableRunAs
+    data: 1
+    type: dword
+  when: stig_server_2022_254383_when | bool
+
+- name: V-254384 | MEDIUM | Set EnableTranscripting in Transcription
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription
+    name: EnableTranscripting
+    data: 1
+    type: dword
+  when: stig_server_2022_254384_when | bool
+
+- name: V-254386 | MEDIUM | Enforce user logon restrictions
+  ansible.windows.win_powershell:
+    script: |
+      # Sets one key in the Default Domain Policy's security template, on a domain controller. A
+      # generated task runs this as its script. Read-then-write: a template that already holds the value
+      # is left alone, so the GPO's version only moves when something changed. See docs/adr/0028.
+      # SupportsShouldProcess makes win_powershell run the script under check mode, rather than skip it
+      # and report a change.
+      [CmdletBinding(SupportsShouldProcess)]
+      param (
+          [Parameter(Mandatory)] [string] $Section,
+          [Parameter(Mandatory)] [string] $Key,
+          [Parameter(Mandatory)] [string] $Value
+      )
+
+      $ErrorActionPreference = 'Stop'
+      # The Default Domain Policy's GUID is the same in every domain; its display name can be changed.
+      $guid = '{31B2F340-016D-11D2-945F-00C04FB984F9}'
+      $domain = Get-ADDomain
+      $sysvol = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters').SysVol
+      $policy = Join-Path $sysvol "$($domain.DNSRoot)\Policies\$guid"
+      $template = Join-Path $policy 'MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf'
+
+      $lines = [System.Collections.Generic.List[string]] @(Get-Content -LiteralPath $template)
+      $header = '[{0}]' -f $Section
+      $start = $lines.IndexOf($header)
+      $line = '{0} = {1}' -f $Key, $Value
+
+      if ($start -lt 0) {
+          $lines.Add($header)
+          $lines.Add($line)
+      }
+      else {
+          $end = $start + 1
+          while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+          $at = -1
+          for ($i = $start + 1; $i -lt $end; $i++) { if ($lines[$i] -match ('^{0}\s*=' -f [regex]::Escape($Key))) { $at = $i; break } }
+
+          if ($at -ge 0 -and ($lines[$at] -replace '^[^=]*=\s*') -eq $Value) {
+              $Ansible.Changed = $false
+              return
+          }
+          if ($at -ge 0) { $lines[$at] = $line } else { $lines.Insert($end, $line) }
+      }
+
+      $Ansible.Changed = $true
+      if ($Ansible.CheckMode) { return }
+
+      Set-Content -LiteralPath $template -Value $lines -Encoding Unicode
+
+      # A client applies a GPO only when its version moves: the computer half is the low 16 bits, and the
+      # same number lives on the AD object and in GPT.INI.
+      $adPath = 'CN={0},CN=Policies,CN=System,{1}' -f $guid, $domain.DistinguishedName
+      $version = [int] (Get-ADObject -Identity $adPath -Properties versionNumber).versionNumber + 1
+      Set-ADObject -Identity $adPath -Replace @{ versionNumber = $version }
+      $ini = Join-Path $policy 'GPT.INI'
+      (Get-Content -LiteralPath $ini) -replace '^Version=\d+', "Version=$version" | Set-Content -LiteralPath $ini
+    parameters:
+      Section: Kerberos Policy
+      Key: TicketValidateClient
+      Value: 1
+  when: stig_server_2022_254386_when | bool
+
+- name: V-254387 | MEDIUM | Maximum lifetime for service ticket
+  ansible.windows.win_powershell:
+    script: |
+      # Sets one key in the Default Domain Policy's security template, on a domain controller. A
+      # generated task runs this as its script. Read-then-write: a template that already holds the value
+      # is left alone, so the GPO's version only moves when something changed. See docs/adr/0028.
+      # SupportsShouldProcess makes win_powershell run the script under check mode, rather than skip it
+      # and report a change.
+      [CmdletBinding(SupportsShouldProcess)]
+      param (
+          [Parameter(Mandatory)] [string] $Section,
+          [Parameter(Mandatory)] [string] $Key,
+          [Parameter(Mandatory)] [string] $Value
+      )
+
+      $ErrorActionPreference = 'Stop'
+      # The Default Domain Policy's GUID is the same in every domain; its display name can be changed.
+      $guid = '{31B2F340-016D-11D2-945F-00C04FB984F9}'
+      $domain = Get-ADDomain
+      $sysvol = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters').SysVol
+      $policy = Join-Path $sysvol "$($domain.DNSRoot)\Policies\$guid"
+      $template = Join-Path $policy 'MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf'
+
+      $lines = [System.Collections.Generic.List[string]] @(Get-Content -LiteralPath $template)
+      $header = '[{0}]' -f $Section
+      $start = $lines.IndexOf($header)
+      $line = '{0} = {1}' -f $Key, $Value
+
+      if ($start -lt 0) {
+          $lines.Add($header)
+          $lines.Add($line)
+      }
+      else {
+          $end = $start + 1
+          while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+          $at = -1
+          for ($i = $start + 1; $i -lt $end; $i++) { if ($lines[$i] -match ('^{0}\s*=' -f [regex]::Escape($Key))) { $at = $i; break } }
+
+          if ($at -ge 0 -and ($lines[$at] -replace '^[^=]*=\s*') -eq $Value) {
+              $Ansible.Changed = $false
+              return
+          }
+          if ($at -ge 0) { $lines[$at] = $line } else { $lines.Insert($end, $line) }
+      }
+
+      $Ansible.Changed = $true
+      if ($Ansible.CheckMode) { return }
+
+      Set-Content -LiteralPath $template -Value $lines -Encoding Unicode
+
+      # A client applies a GPO only when its version moves: the computer half is the low 16 bits, and the
+      # same number lives on the AD object and in GPT.INI.
+      $adPath = 'CN={0},CN=Policies,CN=System,{1}' -f $guid, $domain.DistinguishedName
+      $version = [int] (Get-ADObject -Identity $adPath -Properties versionNumber).versionNumber + 1
+      Set-ADObject -Identity $adPath -Replace @{ versionNumber = $version }
+      $ini = Join-Path $policy 'GPT.INI'
+      (Get-Content -LiteralPath $ini) -replace '^Version=\d+', "Version=$version" | Set-Content -LiteralPath $ini
+    parameters:
+      Section: Kerberos Policy
+      Key: MaxServiceAge
+      Value: '{{ stig_server_2022_254387_maximum_lifetime_for_service_ticket }}'
+  when: stig_server_2022_254387_when | bool
+
+- name: V-254388 | MEDIUM | Maximum lifetime for user ticket
+  ansible.windows.win_powershell:
+    script: |
+      # Sets one key in the Default Domain Policy's security template, on a domain controller. A
+      # generated task runs this as its script. Read-then-write: a template that already holds the value
+      # is left alone, so the GPO's version only moves when something changed. See docs/adr/0028.
+      # SupportsShouldProcess makes win_powershell run the script under check mode, rather than skip it
+      # and report a change.
+      [CmdletBinding(SupportsShouldProcess)]
+      param (
+          [Parameter(Mandatory)] [string] $Section,
+          [Parameter(Mandatory)] [string] $Key,
+          [Parameter(Mandatory)] [string] $Value
+      )
+
+      $ErrorActionPreference = 'Stop'
+      # The Default Domain Policy's GUID is the same in every domain; its display name can be changed.
+      $guid = '{31B2F340-016D-11D2-945F-00C04FB984F9}'
+      $domain = Get-ADDomain
+      $sysvol = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters').SysVol
+      $policy = Join-Path $sysvol "$($domain.DNSRoot)\Policies\$guid"
+      $template = Join-Path $policy 'MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf'
+
+      $lines = [System.Collections.Generic.List[string]] @(Get-Content -LiteralPath $template)
+      $header = '[{0}]' -f $Section
+      $start = $lines.IndexOf($header)
+      $line = '{0} = {1}' -f $Key, $Value
+
+      if ($start -lt 0) {
+          $lines.Add($header)
+          $lines.Add($line)
+      }
+      else {
+          $end = $start + 1
+          while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+          $at = -1
+          for ($i = $start + 1; $i -lt $end; $i++) { if ($lines[$i] -match ('^{0}\s*=' -f [regex]::Escape($Key))) { $at = $i; break } }
+
+          if ($at -ge 0 -and ($lines[$at] -replace '^[^=]*=\s*') -eq $Value) {
+              $Ansible.Changed = $false
+              return
+          }
+          if ($at -ge 0) { $lines[$at] = $line } else { $lines.Insert($end, $line) }
+      }
+
+      $Ansible.Changed = $true
+      if ($Ansible.CheckMode) { return }
+
+      Set-Content -LiteralPath $template -Value $lines -Encoding Unicode
+
+      # A client applies a GPO only when its version moves: the computer half is the low 16 bits, and the
+      # same number lives on the AD object and in GPT.INI.
+      $adPath = 'CN={0},CN=Policies,CN=System,{1}' -f $guid, $domain.DistinguishedName
+      $version = [int] (Get-ADObject -Identity $adPath -Properties versionNumber).versionNumber + 1
+      Set-ADObject -Identity $adPath -Replace @{ versionNumber = $version }
+      $ini = Join-Path $policy 'GPT.INI'
+      (Get-Content -LiteralPath $ini) -replace '^Version=\d+', "Version=$version" | Set-Content -LiteralPath $ini
+    parameters:
+      Section: Kerberos Policy
+      Key: MaxTicketAge
+      Value: '{{ stig_server_2022_254388_maximum_lifetime_for_user_ticket }}'
+  when: stig_server_2022_254388_when | bool
+
+- name: V-254389 | MEDIUM | Maximum lifetime for user ticket renewal
+  ansible.windows.win_powershell:
+    script: |
+      # Sets one key in the Default Domain Policy's security template, on a domain controller. A
+      # generated task runs this as its script. Read-then-write: a template that already holds the value
+      # is left alone, so the GPO's version only moves when something changed. See docs/adr/0028.
+      # SupportsShouldProcess makes win_powershell run the script under check mode, rather than skip it
+      # and report a change.
+      [CmdletBinding(SupportsShouldProcess)]
+      param (
+          [Parameter(Mandatory)] [string] $Section,
+          [Parameter(Mandatory)] [string] $Key,
+          [Parameter(Mandatory)] [string] $Value
+      )
+
+      $ErrorActionPreference = 'Stop'
+      # The Default Domain Policy's GUID is the same in every domain; its display name can be changed.
+      $guid = '{31B2F340-016D-11D2-945F-00C04FB984F9}'
+      $domain = Get-ADDomain
+      $sysvol = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters').SysVol
+      $policy = Join-Path $sysvol "$($domain.DNSRoot)\Policies\$guid"
+      $template = Join-Path $policy 'MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf'
+
+      $lines = [System.Collections.Generic.List[string]] @(Get-Content -LiteralPath $template)
+      $header = '[{0}]' -f $Section
+      $start = $lines.IndexOf($header)
+      $line = '{0} = {1}' -f $Key, $Value
+
+      if ($start -lt 0) {
+          $lines.Add($header)
+          $lines.Add($line)
+      }
+      else {
+          $end = $start + 1
+          while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+          $at = -1
+          for ($i = $start + 1; $i -lt $end; $i++) { if ($lines[$i] -match ('^{0}\s*=' -f [regex]::Escape($Key))) { $at = $i; break } }
+
+          if ($at -ge 0 -and ($lines[$at] -replace '^[^=]*=\s*') -eq $Value) {
+              $Ansible.Changed = $false
+              return
+          }
+          if ($at -ge 0) { $lines[$at] = $line } else { $lines.Insert($end, $line) }
+      }
+
+      $Ansible.Changed = $true
+      if ($Ansible.CheckMode) { return }
+
+      Set-Content -LiteralPath $template -Value $lines -Encoding Unicode
+
+      # A client applies a GPO only when its version moves: the computer half is the low 16 bits, and the
+      # same number lives on the AD object and in GPT.INI.
+      $adPath = 'CN={0},CN=Policies,CN=System,{1}' -f $guid, $domain.DistinguishedName
+      $version = [int] (Get-ADObject -Identity $adPath -Properties versionNumber).versionNumber + 1
+      Set-ADObject -Identity $adPath -Replace @{ versionNumber = $version }
+      $ini = Join-Path $policy 'GPT.INI'
+      (Get-Content -LiteralPath $ini) -replace '^Version=\d+', "Version=$version" | Set-Content -LiteralPath $ini
+    parameters:
+      Section: Kerberos Policy
+      Key: MaxRenewAge
+      Value: '{{ stig_server_2022_254389_maximum_lifetime_for_user_ticket_renewal }}'
+  when: stig_server_2022_254389_when | bool
+
+- name: V-254390 | MEDIUM | Maximum tolerance for computer clock synchronization
+  ansible.windows.win_powershell:
+    script: |
+      # Sets one key in the Default Domain Policy's security template, on a domain controller. A
+      # generated task runs this as its script. Read-then-write: a template that already holds the value
+      # is left alone, so the GPO's version only moves when something changed. See docs/adr/0028.
+      # SupportsShouldProcess makes win_powershell run the script under check mode, rather than skip it
+      # and report a change.
+      [CmdletBinding(SupportsShouldProcess)]
+      param (
+          [Parameter(Mandatory)] [string] $Section,
+          [Parameter(Mandatory)] [string] $Key,
+          [Parameter(Mandatory)] [string] $Value
+      )
+
+      $ErrorActionPreference = 'Stop'
+      # The Default Domain Policy's GUID is the same in every domain; its display name can be changed.
+      $guid = '{31B2F340-016D-11D2-945F-00C04FB984F9}'
+      $domain = Get-ADDomain
+      $sysvol = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters').SysVol
+      $policy = Join-Path $sysvol "$($domain.DNSRoot)\Policies\$guid"
+      $template = Join-Path $policy 'MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf'
+
+      $lines = [System.Collections.Generic.List[string]] @(Get-Content -LiteralPath $template)
+      $header = '[{0}]' -f $Section
+      $start = $lines.IndexOf($header)
+      $line = '{0} = {1}' -f $Key, $Value
+
+      if ($start -lt 0) {
+          $lines.Add($header)
+          $lines.Add($line)
+      }
+      else {
+          $end = $start + 1
+          while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+          $at = -1
+          for ($i = $start + 1; $i -lt $end; $i++) { if ($lines[$i] -match ('^{0}\s*=' -f [regex]::Escape($Key))) { $at = $i; break } }
+
+          if ($at -ge 0 -and ($lines[$at] -replace '^[^=]*=\s*') -eq $Value) {
+              $Ansible.Changed = $false
+              return
+          }
+          if ($at -ge 0) { $lines[$at] = $line } else { $lines.Insert($end, $line) }
+      }
+
+      $Ansible.Changed = $true
+      if ($Ansible.CheckMode) { return }
+
+      Set-Content -LiteralPath $template -Value $lines -Encoding Unicode
+
+      # A client applies a GPO only when its version moves: the computer half is the low 16 bits, and the
+      # same number lives on the AD object and in GPT.INI.
+      $adPath = 'CN={0},CN=Policies,CN=System,{1}' -f $guid, $domain.DistinguishedName
+      $version = [int] (Get-ADObject -Identity $adPath -Properties versionNumber).versionNumber + 1
+      Set-ADObject -Identity $adPath -Replace @{ versionNumber = $version }
+      $ini = Join-Path $policy 'GPT.INI'
+      (Get-Content -LiteralPath $ini) -replace '^Version=\d+', "Version=$version" | Set-Content -LiteralPath $ini
+    parameters:
+      Section: Kerberos Policy
+      Key: MaxClockSkew
+      Value: '{{ stig_server_2022_254390_maximum_tolerance_for_computer_clock_synchronization }}'
+  when: stig_server_2022_254390_when | bool
+
+- name: V-254407 | MEDIUM | Computer Account Management - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Computer Account Management
+    audit_type: Success
+  when: stig_server_2022_254407_when | bool
+
+- name: V-254408 | MEDIUM | Directory Service Access - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Directory Service Access
+    audit_type: Success
+  when: stig_server_2022_254408_when | bool
+
+- name: V-254409 | MEDIUM | Directory Service Access - Failure
+  ansible.windows.win_audit_policy_system:
+    subcategory: Directory Service Access
+    audit_type: Failure
+  when: stig_server_2022_254409_when | bool
+
+- name: V-254410 | MEDIUM | Directory Service Changes - Success
+  ansible.windows.win_audit_policy_system:
+    subcategory: Directory Service Changes
+    audit_type: Success
+  when: stig_server_2022_254410_when | bool
+
+- name: V-254416 | MEDIUM | Set LDAPServerIntegrity in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\NTDS\Parameters
+    name: LDAPServerIntegrity
+    data: 2
+    type: dword
+  when: stig_server_2022_254416_when | bool
+
+- name: V-254417 | MEDIUM | Set RefusePasswordChange in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: RefusePasswordChange
+    data: 0
+    type: dword
+  when: stig_server_2022_254417_when | bool
+
+- name: V-254418 | MEDIUM | Access this computer from the network
+  ansible.windows.win_user_right:
+    name: SeNetworkLogonRight
+    action: set
+    users:
+      - Administrators
+      - Authenticated Users
+      - Enterprise Domain Controllers
+  when: stig_server_2022_254418_when | bool
+
+- name: V-254419 | MEDIUM | Add workstations to domain
+  ansible.windows.win_user_right:
+    name: SeMachineAccountPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254419_when | bool
+
+- name: V-254420 | MEDIUM | Allow log on through Remote Desktop Services
+  ansible.windows.win_user_right:
+    name: SeRemoteInteractiveLogonRight
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254420_when | bool
+
+- name: V-254421 | MEDIUM | Deny access to this computer from the network
+  ansible.windows.win_user_right:
+    name: SeDenyNetworkLogonRight
+    action: add
+    users:
+      - Guests
+  when: stig_server_2022_254421_when | bool
+
+- name: V-254422 | MEDIUM | Deny log on as a batch job
+  ansible.windows.win_user_right:
+    name: SeDenyBatchLogonRight
+    action: add
+    users:
+      - Guests
+  when: stig_server_2022_254422_when | bool
+
+- name: V-254423 | MEDIUM | Ensure no one holds Deny log on as a service
+  when: stig_server_2022_254423_when | bool
+  block:
+    - name: Gather the holders of Deny log on as a service
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeDenyServiceLogonRight\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_server_2022_254423_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Deny log on as a service
+      ansible.windows.win_user_right:
+        name: SeDenyServiceLogonRight
+        action: remove
+        users: '{{ stig_server_2022_254423_holders.result }}'
+      when: stig_server_2022_254423_holders.result | length > 0
+
+- name: V-254424 | MEDIUM | Deny log on locally
+  ansible.windows.win_user_right:
+    name: SeDenyInteractiveLogonRight
+    action: add
+    users:
+      - Guests
+  when: stig_server_2022_254424_when | bool
+
+- name: V-254425 | MEDIUM | Deny log on through Remote Desktop Services
+  ansible.windows.win_user_right:
+    name: SeDenyRemoteInteractiveLogonRight
+    action: add
+    users:
+      - Guests
+  when: stig_server_2022_254425_when | bool
+
+- name: V-254426 | MEDIUM | Enable computer and user accounts to be trusted for delegation
+  ansible.windows.win_user_right:
+    name: SeEnableDelegationPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254426_when | bool
+
+- name: V-254442 | MEDIUM | Assert DoD Root CA exists in the appropriate certificate store
+  when: stig_server_2022_254442_when | bool
+  block:
+    - name: Gather info for DoD Root CA 3
+      block:
+        - name: Assert the organization values for V-254442.a have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_server_2022_254442_a_store_name | default("", true) | length > 0
+              - stig_server_2022_254442_a_store_location | default("", true) | length > 0
+            fail_msg: V-254442.a needs stig_server_2022_254442_a_store_name, stig_server_2022_254442_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 3
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_server_2022_254442_a_store_name }}'
+            store_location: '{{ stig_server_2022_254442_a_store_location }}'
+            thumbprint: D73CA91102A2204A36459ED32213B467D7CE97FB
+          register: stig_server_2022_254442_certificate_info
+    - name: Assert DoD Root CA 3 is set to {{ stig_server_2022_254442_a_store_name }}
+      ansible.builtin.assert:
+        that: stig_server_2022_254442_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 3 (thumbprint D73CA91102A2204A36459ED32213B467D7CE97FB) is not in the {{ stig_server_2022_254442_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Root CA 4
+      block:
+        - name: Assert the organization values for V-254442.b have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_server_2022_254442_b_store_name | default("", true) | length > 0
+              - stig_server_2022_254442_b_store_location | default("", true) | length > 0
+            fail_msg: V-254442.b needs stig_server_2022_254442_b_store_name, stig_server_2022_254442_b_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 4
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_server_2022_254442_b_store_name }}'
+            store_location: '{{ stig_server_2022_254442_b_store_location }}'
+            thumbprint: B8269F25DBD937ECAFD4C35A9838571723F2D026
+          register: stig_server_2022_254442_certificate_info
+    - name: Assert DoD Root CA 4 is set to {{ stig_server_2022_254442_b_store_name }}
+      ansible.builtin.assert:
+        that: stig_server_2022_254442_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 4 (thumbprint B8269F25DBD937ECAFD4C35A9838571723F2D026) is not in the {{ stig_server_2022_254442_b_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Root CA 5
+      block:
+        - name: Assert the organization values for V-254442.c have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_server_2022_254442_c_store_name | default("", true) | length > 0
+              - stig_server_2022_254442_c_store_location | default("", true) | length > 0
+            fail_msg: V-254442.c needs stig_server_2022_254442_c_store_name, stig_server_2022_254442_c_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 5
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_server_2022_254442_c_store_name }}'
+            store_location: '{{ stig_server_2022_254442_c_store_location }}'
+            thumbprint: 4ECB5CC3095670454DA1CBD410FC921F46B8564B
+          register: stig_server_2022_254442_certificate_info
+    - name: Assert DoD Root CA 5 is set to {{ stig_server_2022_254442_c_store_name }}
+      ansible.builtin.assert:
+        that: stig_server_2022_254442_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 5 (thumbprint 4ECB5CC3095670454DA1CBD410FC921F46B8564B) is not in the {{ stig_server_2022_254442_c_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Root CA 6
+      block:
+        - name: Assert the organization values for V-254442.d have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_server_2022_254442_d_store_name | default("", true) | length > 0
+              - stig_server_2022_254442_d_store_location | default("", true) | length > 0
+            fail_msg: V-254442.d needs stig_server_2022_254442_d_store_name, stig_server_2022_254442_d_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 6
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_server_2022_254442_d_store_name }}'
+            store_location: '{{ stig_server_2022_254442_d_store_location }}'
+            thumbprint: D37ECF61C0B4ED88681EF3630C4E2FC787B37AEFB
+          register: stig_server_2022_254442_certificate_info
+    - name: Assert DoD Root CA 6 is set to {{ stig_server_2022_254442_d_store_name }}
+      ansible.builtin.assert:
+        that: stig_server_2022_254442_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 6 (thumbprint D37ECF61C0B4ED88681EF3630C4E2FC787B37AEFB) is not in the {{ stig_server_2022_254442_d_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+
+- name: V-254443 | MEDIUM | Assert DoD Interoperability Root CA 2 exists in the appropriate certificate store
+  when: stig_server_2022_254443_when | bool
+  block:
+    - name: Gather info for DoD Interoperability Root CA 2
+      block:
+        - name: Assert the organization values for V-254443 have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_server_2022_254443_store_name | default("", true) | length > 0
+              - stig_server_2022_254443_store_location | default("", true) | length > 0
+            fail_msg: V-254443 needs stig_server_2022_254443_store_name, stig_server_2022_254443_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Interoperability Root CA 2
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_server_2022_254443_store_name }}'
+            store_location: '{{ stig_server_2022_254443_store_location }}'
+            thumbprint: 49CBE933151872E17C8EAE7F0ABA97FB610F6477
+          register: stig_server_2022_254443_certificate_info
+    - name: Assert DoD Interoperability Root CA 2 is set to {{ stig_server_2022_254443_store_name }}
+      ansible.builtin.assert:
+        that: stig_server_2022_254443_certificate_info.certificates | length > 0
+        fail_msg: DoD Interoperability Root CA 2 (thumbprint 49CBE933151872E17C8EAE7F0ABA97FB610F6477) is not in the {{ stig_server_2022_254443_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+
+- name: 'V-254445 | MEDIUM | Accounts: Guest account status'
+  community.windows.win_security_policy:
+    section: System Access
+    key: EnableGuestAccount
+    value: 0
+  when: stig_server_2022_254445_when | bool
+
+- name: 'V-254447 | MEDIUM | Accounts: Rename administrator account'
+  when: stig_server_2022_254447_when | bool
+  block:
+    - name: Assert the organization values for V-254447 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_server_2022_254447_accounts_rename_administrator_account | default("", true) | length > 0
+        fail_msg: V-254447 needs stig_server_2022_254447_accounts_rename_administrator_account set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: 'V-254447 | MEDIUM | Accounts: Rename administrator account'
+      community.windows.win_security_policy:
+        section: System Access
+        key: NewAdministratorName
+        value: '{{ stig_server_2022_254447_accounts_rename_administrator_account }}'
+      when: stig_server_2022_254447_when | bool
+
+- name: 'V-254448 | MEDIUM | Accounts: Rename guest account'
+  when: stig_server_2022_254448_when | bool
+  block:
+    - name: Assert the organization values for V-254448 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_server_2022_254448_accounts_rename_guest_account | default("", true) | length > 0
+        fail_msg: V-254448 needs stig_server_2022_254448_accounts_rename_guest_account set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: 'V-254448 | MEDIUM | Accounts: Rename guest account'
+      community.windows.win_security_policy:
+        section: System Access
+        key: NewGuestName
+        value: '{{ stig_server_2022_254448_accounts_rename_guest_account }}'
+      when: stig_server_2022_254448_when | bool
+
+- name: V-254449 | MEDIUM | Set SCENoApplyLegacyAuditPolicy in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: SCENoApplyLegacyAuditPolicy
+    data: 1
+    type: dword
+  when: stig_server_2022_254449_when | bool
+
+- name: V-254450 | MEDIUM | Set RequireSignOrSeal in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: RequireSignOrSeal
+    data: 1
+    type: dword
+  when: stig_server_2022_254450_when | bool
+
+- name: V-254451 | MEDIUM | Set SealSecureChannel in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: SealSecureChannel
+    data: 1
+    type: dword
+  when: stig_server_2022_254451_when | bool
+
+- name: V-254452 | MEDIUM | Set SignSecureChannel in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: SignSecureChannel
+    data: 1
+    type: dword
+  when: stig_server_2022_254452_when | bool
+
+- name: V-254453 | MEDIUM | Set DisablePasswordChange in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: DisablePasswordChange
+    data: 0
+    type: dword
+  when: stig_server_2022_254453_when | bool
+
+- name: V-254454 | MEDIUM | Set MaximumPasswordAge in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: MaximumPasswordAge
+    data: '{{ stig_server_2022_254454_maximumpasswordage }}'
+    type: dword
+  when: stig_server_2022_254454_when | bool
+
+- name: V-254455 | MEDIUM | Set RequireStrongKey in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: RequireStrongKey
+    data: 1
+    type: dword
+  when: stig_server_2022_254455_when | bool
+
+- name: V-254456 | MEDIUM | Set InactivityTimeoutSecs in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: InactivityTimeoutSecs
+    data: '{{ stig_server_2022_254456_inactivitytimeoutsecs }}'
+    type: dword
+  when: stig_server_2022_254456_when | bool
+
+- name: V-254457 | MEDIUM | Set LegalNoticeText in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: LegalNoticeText
+    data: '{{ stig_server_2022_254457_legalnoticetext }}'
+    type: string
+  when: stig_server_2022_254457_when | bool
+
+- name: V-254459 | MEDIUM | Set scremoveoption in Winlogon
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon
+    name: scremoveoption
+    data: '{{ stig_server_2022_254459_scremoveoption }}'
+    type: string
+  when: stig_server_2022_254459_when | bool
+
+- name: V-254460 | MEDIUM | Set RequireSecuritySignature in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters
+    name: RequireSecuritySignature
+    data: 1
+    type: dword
+  when: stig_server_2022_254460_when | bool
+
+- name: V-254461 | MEDIUM | Set EnableSecuritySignature in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters
+    name: EnableSecuritySignature
+    data: 1
+    type: dword
+  when: stig_server_2022_254461_when | bool
+
+- name: V-254462 | MEDIUM | Set EnablePlainTextPassword in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters
+    name: EnablePlainTextPassword
+    data: 0
+    type: dword
+  when: stig_server_2022_254462_when | bool
+
+- name: V-254463 | MEDIUM | Set RequireSecuritySignature in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters
+    name: RequireSecuritySignature
+    data: 1
+    type: dword
+  when: stig_server_2022_254463_when | bool
+
+- name: V-254464 | MEDIUM | Set EnableSecuritySignature in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters
+    name: EnableSecuritySignature
+    data: 1
+    type: dword
+  when: stig_server_2022_254464_when | bool
+
+- name: V-254468 | MEDIUM | Set EveryoneIncludesAnonymous in Lsa
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+    name: EveryoneIncludesAnonymous
+    data: 0
+    type: dword
+  when: stig_server_2022_254468_when | bool
+
+- name: V-254470 | MEDIUM | Set UseMachineId in LSA
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\LSA
+    name: UseMachineId
+    data: 1
+    type: dword
+  when: stig_server_2022_254470_when | bool
+
+- name: V-254471 | MEDIUM | Set allownullsessionfallback in MSV1_0
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0
+    name: allownullsessionfallback
+    data: 0
+    type: dword
+  when: stig_server_2022_254471_when | bool
+
+- name: V-254472 | MEDIUM | Set AllowOnlineID in pku2u
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\LSA\pku2u
+    name: AllowOnlineID
+    data: 0
+    type: dword
+  when: stig_server_2022_254472_when | bool
+
+- name: V-254473 | MEDIUM | Set SupportedEncryptionTypes in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters
+    name: SupportedEncryptionTypes
+    data: 2147483640
+    type: dword
+  when: stig_server_2022_254473_when | bool
+
+- name: V-254476 | MEDIUM | Set LDAPClientIntegrity in LDAP
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\LDAP
+    name: LDAPClientIntegrity
+    data: 1
+    type: dword
+  when: stig_server_2022_254476_when | bool
+
+- name: V-254477 | MEDIUM | Set NTLMMinClientSec in MSV1_0
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0
+    name: NTLMMinClientSec
+    data: 537395200
+    type: dword
+  when: stig_server_2022_254477_when | bool
+
+- name: V-254478 | MEDIUM | Set NTLMMinServerSec in MSV1_0
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0
+    name: NTLMMinServerSec
+    data: 537395200
+    type: dword
+  when: stig_server_2022_254478_when | bool
+
+- name: V-254479 | MEDIUM | Set ForceKeyProtection in Cryptography
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Cryptography
+    name: ForceKeyProtection
+    data: 2
+    type: dword
+  when: stig_server_2022_254479_when | bool
+
+- name: V-254480 | MEDIUM | Set Enabled in FIPSAlgorithmPolicy
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy
+    name: Enabled
+    data: 1
+    type: dword
+  when: stig_server_2022_254480_when | bool
+
+- name: V-254482 | MEDIUM | Set FilterAdministratorToken in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: FilterAdministratorToken
+    data: 1
+    type: dword
+  when: stig_server_2022_254482_when | bool
+
+- name: V-254483 | MEDIUM | Set EnableUIADesktopToggle in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: EnableUIADesktopToggle
+    data: 0
+    type: dword
+  when: stig_server_2022_254483_when | bool
+
+- name: V-254484 | MEDIUM | Set ConsentPromptBehaviorAdmin in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: ConsentPromptBehaviorAdmin
+    data: '{{ stig_server_2022_254484_consentpromptbehavioradmin }}'
+    type: dword
+  when: stig_server_2022_254484_when | bool
+
+- name: V-254485 | MEDIUM | Set ConsentPromptBehaviorUser in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: ConsentPromptBehaviorUser
+    data: 0
+    type: dword
+  when: stig_server_2022_254485_when | bool
+
+- name: V-254486 | MEDIUM | Set EnableInstallerDetection in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: EnableInstallerDetection
+    data: 1
+    type: dword
+  when: stig_server_2022_254486_when | bool
+
+- name: V-254487 | MEDIUM | Set EnableSecureUIAPaths in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: EnableSecureUIAPaths
+    data: 1
+    type: dword
+  when: stig_server_2022_254487_when | bool
+
+- name: V-254488 | MEDIUM | Set EnableLUA in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: EnableLUA
+    data: 1
+    type: dword
+  when: stig_server_2022_254488_when | bool
+
+- name: V-254489 | MEDIUM | Set EnableVirtualization in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: EnableVirtualization
+    data: 1
+    type: dword
+  when: stig_server_2022_254489_when | bool
+
+- name: V-254490 | MEDIUM | Set SaveZoneInformation in Attachments
+  ansible.windows.win_regedit:
+    path: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments
+    name: SaveZoneInformation
+    data: 2
+    type: dword
+  when: stig_server_2022_254490_when | bool
+
+- name: V-254491 | MEDIUM | Ensure no one holds Access Credential Manager as a trusted caller
+  when: stig_server_2022_254491_when | bool
+  block:
+    - name: Gather the holders of Access Credential Manager as a trusted caller
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTrustedCredManAccessPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_server_2022_254491_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Access Credential Manager as a trusted caller
+      ansible.windows.win_user_right:
+        name: SeTrustedCredManAccessPrivilege
+        action: remove
+        users: '{{ stig_server_2022_254491_holders.result }}'
+      when: stig_server_2022_254491_holders.result | length > 0
+
+- name: V-254493 | MEDIUM | Allow log on locally
+  ansible.windows.win_user_right:
+    name: SeInteractiveLogonRight
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254493_when | bool
+
+- name: V-254494 | MEDIUM | Back up files and directories
+  ansible.windows.win_user_right:
+    name: SeBackupPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254494_when | bool
+
+- name: V-254495 | MEDIUM | Create a pagefile
+  ansible.windows.win_user_right:
+    name: SeCreatePagefilePrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254495_when | bool
+
+- name: V-254497 | MEDIUM | Create global objects
+  ansible.windows.win_user_right:
+    name: SeCreateGlobalPrivilege
+    action: set
+    users:
+      - Administrators
+      - Service
+      - Local Service
+      - Network Service
+  when: stig_server_2022_254497_when | bool
+
+- name: V-254498 | MEDIUM | Ensure no one holds Create permanent shared objects
+  when: stig_server_2022_254498_when | bool
+  block:
+    - name: Gather the holders of Create permanent shared objects
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreatePermanentPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_server_2022_254498_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Create permanent shared objects
+      ansible.windows.win_user_right:
+        name: SeCreatePermanentPrivilege
+        action: remove
+        users: '{{ stig_server_2022_254498_holders.result }}'
+      when: stig_server_2022_254498_holders.result | length > 0
+
+- name: V-254499 | MEDIUM | Create symbolic links
+  ansible.windows.win_user_right:
+    name: SeCreateSymbolicLinkPrivilege
+    action: set
+    users: '{{ stig_server_2022_254499_create_symbolic_links }}'
+  when: stig_server_2022_254499_when | bool
+
+- name: V-254501 | MEDIUM | Force shutdown from a remote system
+  ansible.windows.win_user_right:
+    name: SeRemoteShutdownPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254501_when | bool
+
+- name: V-254502 | MEDIUM | Generate security audits
+  ansible.windows.win_user_right:
+    name: SeAuditPrivilege
+    action: set
+    users:
+      - Local Service
+      - Network Service
+  when: stig_server_2022_254502_when | bool
+
+- name: V-254503 | MEDIUM | Impersonate a client after authentication
+  ansible.windows.win_user_right:
+    name: SeImpersonatePrivilege
+    action: set
+    users:
+      - Administrators
+      - Service
+      - Local Service
+      - Network Service
+  when: stig_server_2022_254503_when | bool
+
+- name: V-254504 | MEDIUM | Increase scheduling priority
+  ansible.windows.win_user_right:
+    name: SeIncreaseBasePriorityPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254504_when | bool
+
+- name: V-254505 | MEDIUM | Load and unload device drivers
+  ansible.windows.win_user_right:
+    name: SeLoadDriverPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254505_when | bool
+
+- name: V-254506 | MEDIUM | Ensure no one holds Lock pages in memory
+  when: stig_server_2022_254506_when | bool
+  block:
+    - name: Gather the holders of Lock pages in memory
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeLockMemoryPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_server_2022_254506_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Lock pages in memory
+      ansible.windows.win_user_right:
+        name: SeLockMemoryPrivilege
+        action: remove
+        users: '{{ stig_server_2022_254506_holders.result }}'
+      when: stig_server_2022_254506_holders.result | length > 0
+
+- name: V-254507 | MEDIUM | Manage auditing and security log
+  ansible.windows.win_user_right:
+    name: SeSecurityPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254507_when | bool
+
+- name: V-254508 | MEDIUM | Modify firmware environment values
+  ansible.windows.win_user_right:
+    name: SeSystemEnvironmentPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254508_when | bool
+
+- name: V-254509 | MEDIUM | Perform volume maintenance tasks
+  ansible.windows.win_user_right:
+    name: SeManageVolumePrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254509_when | bool
+
+- name: V-254510 | MEDIUM | Profile single process
+  ansible.windows.win_user_right:
+    name: SeProfileSingleProcessPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254510_when | bool
+
+- name: V-254511 | MEDIUM | Restore files and directories
+  ansible.windows.win_user_right:
+    name: SeRestorePrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254511_when | bool
+
+- name: V-254512 | MEDIUM | Take ownership of files or other objects
+  ansible.windows.win_user_right:
+    name: SeTakeOwnershipPrivilege
+    action: set
+    users:
+      - Administrators
+  when: stig_server_2022_254512_when | bool
+
+- name: V-271426 | MEDIUM | Set StrongCertificateBindingEnforcement in Kdc
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Kdc
+    name: StrongCertificateBindingEnforcement
+    data: '{{ stig_server_2022_271426_strongcertificatebindingenforcement }}'
+    type: dword
+  when: stig_server_2022_271426_when | bool

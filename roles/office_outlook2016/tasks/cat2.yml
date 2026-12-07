@@ -1,0 +1,501 @@
+- name: V-228419 | MEDIUM | Set outlook.exe in FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228419_when | bool
+
+- name: V-228420 | MEDIUM | Set outlook.exe in FEATURE_SAFE_BINDTOOBJECT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SAFE_BINDTOOBJECT
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228420_when | bool
+
+- name: V-228421 | MEDIUM | Set outlook.exe in FEATURE_UNC_SAVEDFILECHECK
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228421_when | bool
+
+- name: V-228422 | MEDIUM | Set outlook.exe in FEATURE_VALIDATE_NAVIGATE_URL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228422_when | bool
+
+- name: V-228423 | MEDIUM | Set outlook.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228423_when | bool
+
+- name: V-228424 | MEDIUM | Set outlook.exe in FEATURE_ADDON_MANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228424_when | bool
+
+- name: V-228425 | MEDIUM | Set outlook.exe in FEATURE_WEBOC_POPUPMANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WEBOC_POPUPMANAGEMENT
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228425_when | bool
+
+- name: V-228426 | MEDIUM | Set outlook.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228426_when | bool
+
+- name: V-228427 | MEDIUM | Set outlook.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228427_when | bool
+
+- name: V-228428 | MEDIUM | Set outlook.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: outlook.exe
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228428_when | bool
+
+- name: V-228429 | MEDIUM | Set DisableOfficeOnline in pubcal
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\pubcal
+    name: DisableOfficeOnline
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228429_when | bool
+
+- name: V-228430 | MEDIUM | Set DisableDav in pubcal
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\pubcal
+    name: DisableDav
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228430_when | bool
+
+- name: V-228431 | MEDIUM | Set PublishCalendarDetailsPolicy in pubcal
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\pubcal
+    name: PublishCalendarDetailsPolicy
+    data: 16384
+    type: dword
+  when: stig_office_outlook2016_228431_when | bool
+
+- name: V-228432 | MEDIUM | Set RestrictedAccessOnly in pubcal
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\pubcal
+    name: RestrictedAccessOnly
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228432_when | bool
+
+- name: V-228433 | MEDIUM | Set SharedFolderScript in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: SharedFolderScript
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228433_when | bool
+
+- name: V-228434 | MEDIUM | Set PublicFolderScript in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PublicFolderScript
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228434_when | bool
+
+- name: V-228435 | MEDIUM | Set AllowActiveXOneOffForms in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: AllowActiveXOneOffForms
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228435_when | bool
+
+- name: V-228436 | MEDIUM | Set AddinTrust in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: AddinTrust
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228436_when | bool
+
+- name: V-228437 | MEDIUM | Set EnableRememberPwd in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: EnableRememberPwd
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228437_when | bool
+
+- name: V-228438 | MEDIUM | Set DisallowAttachmentCustomization in outlook
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook
+    name: DisallowAttachmentCustomization
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228438_when | bool
+
+- name: V-228439 | MEDIUM | Set AdminSecurityMode in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: AdminSecurityMode
+    data: 3
+    type: dword
+  when: stig_office_outlook2016_228439_when | bool
+
+- name: V-228440 | MEDIUM | Set ShowLevel1Attach in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: ShowLevel1Attach
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228440_when | bool
+
+- name: V-228441 | MEDIUM | Remove FileExtensionsRemoveLevel1 from security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: FileExtensionsRemoveLevel1
+    state: absent
+  when: stig_office_outlook2016_228441_when | bool
+
+- name: V-228442 | MEDIUM | Remove FileExtensionsRemoveLevel2 from security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: FileExtensionsRemoveLevel2
+    state: absent
+  when: stig_office_outlook2016_228442_when | bool
+
+- name: V-228443 | MEDIUM | Set EnableOneOffFormScripts in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: EnableOneOffFormScripts
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228443_when | bool
+
+- name: V-228444 | MEDIUM | Set PromptOOMCustomAction in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMCustomAction
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228444_when | bool
+
+- name: V-228445 | MEDIUM | Set PromptOOMSend in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMSend
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228445_when | bool
+
+- name: V-228446 | MEDIUM | Set PromptOOMAddressBookAccess in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMAddressBookAccess
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228446_when | bool
+
+- name: V-228447 | MEDIUM | Set PromptOOMAddressInformationAccess in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMAddressInformationAccess
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228447_when | bool
+
+- name: V-228448 | MEDIUM | Set PromptOOMMeetingTaskRequestResponse in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMMeetingTaskRequestResponse
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228448_when | bool
+
+- name: V-228449 | MEDIUM | Set PromptOOMSaveAs in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMSaveAs
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228449_when | bool
+
+- name: V-228450 | MEDIUM | Set PromptOOMFormulaAccess in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMFormulaAccess
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228450_when | bool
+
+- name: V-228451 | MEDIUM | Set trustedaddins in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\security
+    name: trustedaddins
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228451_when | bool
+
+- name: V-228452 | MEDIUM | Set ExternalSMime in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: ExternalSMime
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228452_when | bool
+
+- name: V-228453 | MEDIUM | Set MsgFormats in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: MsgFormats
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228453_when | bool
+
+- name: V-228454 | MEDIUM | Set FIPSMode in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: FIPSMode
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228454_when | bool
+
+- name: V-228455 | MEDIUM | Set ClearSign in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: ClearSign
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228455_when | bool
+
+- name: V-228456 | MEDIUM | Set RespondToReceiptRequests in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: RespondToReceiptRequests
+    data: 2
+    type: dword
+  when: stig_office_outlook2016_228456_when | bool
+
+- name: V-228457 | MEDIUM | Set UseCRLChasing in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: UseCRLChasing
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228457_when | bool
+
+- name: V-228458 | MEDIUM | Set BlockExtContent in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: BlockExtContent
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228458_when | bool
+
+- name: V-228459 | MEDIUM | Set UnblockSpecificSenders in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: UnblockSpecificSenders
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228459_when | bool
+
+- name: V-228460 | MEDIUM | Set UnblockSafeZone in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: UnblockSafeZone
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228460_when | bool
+
+- name: V-228461 | MEDIUM | Set TrustedZone in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: TrustedZone
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228461_when | bool
+
+- name: V-228462 | MEDIUM | Set Internet in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: Internet
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228462_when | bool
+
+- name: V-228463 | MEDIUM | Set Intranet in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: Intranet
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228463_when | bool
+
+- name: V-228464 | MEDIUM | Set Level in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: Level
+    data: 3
+    type: dword
+  when: stig_office_outlook2016_228464_when | bool
+
+- name: V-228465 | MEDIUM | Set JunkMailEnableLinks in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: JunkMailEnableLinks
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228465_when | bool
+
+- name: V-228466 | MEDIUM | Set EnableRPCEncryption in rpc
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\rpc
+    name: EnableRPCEncryption
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228466_when | bool
+
+- name: V-228467 | MEDIUM | Set AuthenticationService in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: AuthenticationService
+    data: 16
+    type: dword
+  when: stig_office_outlook2016_228467_when | bool
+
+- name: V-228468 | MEDIUM | Set EnableFullTextHTML in rss
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\rss
+    name: EnableFullTextHTML
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228468_when | bool
+
+- name: V-228469 | MEDIUM | Set EnableAttachments in webcal
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\webcal
+    name: EnableAttachments
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228469_when | bool
+
+- name: V-228470 | MEDIUM | Set Disable in webcal
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\webcal
+    name: Disable
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228470_when | bool
+
+- name: V-228471 | MEDIUM | Set ServerUI in profile
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\meetings\profile
+    name: ServerUI
+    data: 2
+    type: dword
+  when: stig_office_outlook2016_228471_when | bool
+
+- name: V-228472 | MEDIUM | Set EnableAttachments in rss
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\rss
+    name: EnableAttachments
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228472_when | bool
+
+- name: V-228473 | MEDIUM | Set ForceDefaultProfile in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: ForceDefaultProfile
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_228473_when | bool
+
+- name: V-228474 | MEDIUM | Set MinEncKey in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: MinEncKey
+    data: 168
+    type: dword
+  when: stig_office_outlook2016_228474_when | bool
+
+- name: V-228475 | MEDIUM | Set NoCheckOnSessionSecurity in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: NoCheckOnSessionSecurity
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228475_when | bool
+
+- name: V-228476 | MEDIUM | Set SupressNameChecks in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: SupressNameChecks
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_228476_when | bool
+
+- name: V-251863 | MEDIUM | Set ReadAsPlain in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: ReadAsPlain
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_251863_when | bool
+
+- name: V-251865 | MEDIUM | Set ReadSignedAsPlain in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: ReadSignedAsPlain
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_251865_when | bool
+
+- name: V-251866 | MEDIUM | Set EditorPreference in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: EditorPreference
+    data: 65536
+    type: dword
+  when: stig_office_outlook2016_251866_when | bool
+
+- name: V-251867 | MEDIUM | Set Message in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: Message
+    data: 1
+    type: dword
+  when: stig_office_outlook2016_251867_when | bool
+
+- name: V-251872 | MEDIUM | Set pgrfafo_25_1 in autoformat
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\outlook\options\autoformat
+    name: pgrfafo_25_1
+    data: 0
+    type: dword
+  when: stig_office_outlook2016_251872_when | bool

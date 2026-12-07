@@ -1,0 +1,79 @@
+- name: V-213176 | LOW | Set bDisablePDFHandlerSwitching in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bDisablePDFHandlerSwitching
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213176_when | bool
+
+- name: V-213177 | LOW | Set bAdobeSendPluginToggle in cCloud
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cCloud
+    name: bAdobeSendPluginToggle
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213177_when | bool
+
+- name: V-213180 | LOW | Installer
+  when: stig_adobe_acrobatreader_213180_when | bool
+  block:
+    - name: V-213180.a | LOW | Set DisableMaintenance in Installer
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Adobe\Acrobat Reader\DC\Installer
+        name: DisableMaintenance
+        data: 1
+        type: dword
+    - name: V-213180.b | LOW | Set DisableMaintenance in Installer
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Wow6432Node\Adobe\Acrobat Reader\DC\Installer
+        name: DisableMaintenance
+        data: 1
+        type: dword
+
+- name: V-213182 | LOW | Set bAcroSuppressUpsell in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bAcroSuppressUpsell
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213182_when | bool
+
+- name: V-213183 | LOW | Set bToggleAdobeSign in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cServices
+    name: bToggleAdobeSign
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213183_when | bool
+
+- name: V-213186 | LOW | Set bShowWelcomeScreen in cWelcomeScreen
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cWelcomeScreen
+    name: bShowWelcomeScreen
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatreader_213186_when | bool
+
+- name: V-213187 | LOW | Set bUpdater in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cServices
+    name: bUpdater
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatreader_213187_when | bool
+
+- name: V-213190 | LOW | Set bLoadSettingsFromURL in cEUTLDownload
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Adobe\Acrobat Reader\DC\Security\cDigSig\cEUTLDownload
+    name: bLoadSettingsFromURL
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatreader_213190_when | bool
+
+- name: V-213191 | LOW | Set bLoadSettingsFromURL in cAdobeDownload
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Adobe\Acrobat Reader\DC\Security\cDigSig\cAdobeDownload
+    name: bLoadSettingsFromURL
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatreader_213191_when | bool

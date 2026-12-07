@@ -1,0 +1,31 @@
+- name: V-271499 | LOW | Ensure aide.conf contains "All= p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux"
+  ansible.builtin.lineinfile:
+    path: /etc/aide.conf
+    line: All= p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux
+    regexp: '#\s*All\s*=\s*p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux'
+  become: true
+  when: stig_oraclelinux_9_271499_when | bool
+
+- name: V-271577 | LOW | Ensure grub contains "GRUB_CMDLINE_LINUX="audit=1""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="audit=1"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"audit\s*=\s*1"'
+  become: true
+  when: stig_oraclelinux_9_271577_when | bool
+
+- name: V-271700 | LOW | Ensure usbguard-daemon.conf contains "AuditBackend=LinuxAudit"
+  ansible.builtin.lineinfile:
+    path: /etc/usbguard/usbguard-daemon.conf
+    line: AuditBackend=LinuxAudit
+    regexp: '#\s*AuditBackend\s*=\s*LinuxAudit'
+  become: true
+  when: stig_oraclelinux_9_271700_when | bool
+
+- name: V-271735 | LOW | Ensure grub contains "GRUB_CMDLINE_LINUX="pti=on""
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX="pti=on"
+    regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"pti\s*=\s*on"'
+  become: true
+  when: stig_oraclelinux_9_271735_when | bool

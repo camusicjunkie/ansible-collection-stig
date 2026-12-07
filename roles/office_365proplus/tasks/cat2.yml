@@ -1,0 +1,1021 @@
+- name: V-223280 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223280_when | bool
+
+- name: V-223281 | MEDIUM | Set NoTBPromptUnsignedAddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\access\security
+    name: NoTBPromptUnsignedAddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223281_when | bool
+
+- name: V-223282 | MEDIUM | Set vbawarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Access\Security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223282_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223282_when | bool
+
+- name: V-223284 | MEDIUM | Set macroruntimescanscope in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\common\security
+    name: macroruntimescanscope
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223284_when | bool
+
+- name: V-223286 | MEDIUM | Set linkpublishingdisabled in portal
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\common\portal
+    name: linkpublishingdisabled
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223286_when | bool
+
+- name: V-223287 | MEDIUM | Set noextensibilitycustomizationfromdocument in toolbars
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\common\toolbars
+    name: noextensibilitycustomizationfromdocument
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223287_when | bool
+
+- name: V-223288 | MEDIUM | Set UFIControls in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Common\Security
+    name: UFIControls
+    data: '{{ stig_office_365proplus_223288_uficontrols }}'
+    type: dword
+  when: stig_office_365proplus_223288_when | bool
+
+- name: V-223289 | MEDIUM | Set AutomationSecurity in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+    name: AutomationSecurity
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223289_when | bool
+
+- name: V-223290 | MEDIUM | Set trustbar in trustcenter
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\common\trustcenter
+    name: trustbar
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223290_when | bool
+
+- name: V-223291 | MEDIUM | Set defaultencryption12 in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Common\Security
+    name: defaultencryption12
+    data: Microsoft Enhanced RSA and AES Cryptographic Provider,AES 256,256
+    type: string
+  when: stig_office_365proplus_223291_when | bool
+
+- name: V-223292 | MEDIUM | Set OpenXMLEncryption in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Common\Security
+    name: OpenXMLEncryption
+    data: Microsoft Enhanced RSA and AES Cryptographic Provider,AES 256,256
+    type: string
+  when: stig_office_365proplus_223292_when | bool
+
+- name: V-223293 | MEDIUM | Set allow user locations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\common\security\trusted locations
+    name: allow user locations
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223293_when | bool
+
+- name: V-223294 | MEDIUM | Set for neverloadmanifests in smart tag
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\common\smart tag
+    name: for neverloadmanifests
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223294_when | bool
+
+- name: V-223295 | MEDIUM | Set LoadControlsInForms in security
+  ansible.windows.win_regedit:
+    path: HKCU:\SOFTWARE\Policies\Microsoft\vba\security
+    name: LoadControlsInForms
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223295_when | bool
+
+- name: V-223309 | MEDIUM | Set COMMENT in COM Compatibility
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Office\Common\COM Compatibility
+    name: COMMENT
+    data: Block all Flash activation
+    type: string
+  when: stig_office_365proplus_223309_when | bool
+
+- name: V-223310 | MEDIUM | Set AllowNetworkLocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\trusted locations
+    name: AllowNetworkLocations
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223310_when | bool
+
+- name: V-223311 | MEDIUM | Set vbawarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223311_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223311_when | bool
+
+- name: V-223312 | MEDIUM | Set disableddeserverlaunch in external content
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\external content
+    name: disableddeserverlaunch
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223312_when | bool
+
+- name: V-223313 | MEDIUM | Set disableddeserverlookup in external content
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\external content
+    name: disableddeserverlookup
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223313_when | bool
+
+- name: V-223314 | MEDIUM | Set DBaseFiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: DBaseFiles
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223314_when | bool
+
+- name: V-223315 | MEDIUM | Set DifandSylkFiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: DifandSylkFiles
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223315_when | bool
+
+- name: V-223316 | MEDIUM | Set XL2Macros in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL2Macros
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223316_when | bool
+
+- name: V-223317 | MEDIUM | Set XL2Worksheets in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL2Worksheets
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223317_when | bool
+
+- name: V-223318 | MEDIUM | Set XL3Macros in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL3Macros
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223318_when | bool
+
+- name: V-223319 | MEDIUM | Set XL3Worksheets in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL3Worksheets
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223319_when | bool
+
+- name: V-223320 | MEDIUM | Set XL4Macros in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL4Macros
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223320_when | bool
+
+- name: V-223321 | MEDIUM | Set XL4Workbooks in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL4Workbooks
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223321_when | bool
+
+- name: V-223322 | MEDIUM | Set XL4Worksheets in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL4Worksheets
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223322_when | bool
+
+- name: V-223323 | MEDIUM | Set xl95workbooks in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\fileblock
+    name: xl95workbooks
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223323_when | bool
+
+- name: V-223324 | MEDIUM | Set XL9597WorkbooksandTemplates in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\office\16.0\excel\security\fileblock
+    name: XL9597WorkbooksandTemplates
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223324_when | bool
+
+- name: V-223325 | MEDIUM | Set OpenInProtectedView in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: OpenInProtectedView
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223325_when | bool
+
+- name: V-223326 | MEDIUM | Set htmlandxmlssfiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\fileblock
+    name: htmlandxmlssfiles
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223326_when | bool
+
+- name: V-223327 | MEDIUM | Set extractdatadisableui in options
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\options
+    name: extractdatadisableui
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223327_when | bool
+
+- name: V-223328 | MEDIUM | Set fupdateext_78_1 in binaryoptions
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\options\binaryoptions
+    name: fupdateext_78_1
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223328_when | bool
+
+- name: V-223329 | MEDIUM | Set donotloadpictures in internet
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\internet
+    name: donotloadpictures
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223329_when | bool
+
+- name: V-223330 | MEDIUM | Set disableautorepublish in options
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\options
+    name: disableautorepublish
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223330_when | bool
+
+- name: V-223331 | MEDIUM | Set disableautorepublishwarning in Options
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Options
+    name: disableautorepublishwarning
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223331_when | bool
+
+- name: V-223332 | MEDIUM | Set extensionhardening in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security
+    name: extensionhardening
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223332_when | bool
+
+- name: V-223333 | MEDIUM | Set excelbypassencryptiedmacrosscan in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security
+    name: excelbypassencryptiedmacrosscan
+    data: '{{ stig_office_365proplus_223333_excelbypassencryptiedmacrosscan }}'
+    type: dword
+  when: stig_office_365proplus_223333_when | bool
+
+- name: V-223334 | MEDIUM | Set enableonload in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\filevalidation
+    name: enableonload
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223334_when | bool
+
+- name: V-223335 | MEDIUM | Set webservicefunctionwarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security
+    name: webservicefunctionwarnings
+    data: '{{ stig_office_365proplus_223335_webservicefunctionwarnings }}'
+    type: dword
+  when: stig_office_365proplus_223335_when | bool
+
+- name: V-223336 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223336_when | bool
+
+- name: V-223337 | MEDIUM | Set notbpromptunsignedaddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security
+    name: notbpromptunsignedaddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223337_when | bool
+
+- name: V-223338 | MEDIUM | Set enableblockunsecurequeryfiles in external content
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\external content
+    name: enableblockunsecurequeryfiles
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223338_when | bool
+
+- name: V-223339 | MEDIUM | Set enabledatabasefileprotectedview in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\protectedview
+    name: enabledatabasefileprotectedview
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223339_when | bool
+
+- name: V-223340 | MEDIUM | Set DisableInternetFilesInPV in ProtectedView
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\ProtectedView
+    name: DisableInternetFilesInPV
+    data: '{{ stig_office_365proplus_223340_disableinternetfilesinpv }}'
+    type: dword
+  when: stig_office_365proplus_223340_when | bool
+
+- name: V-223341 | MEDIUM | Set DisableUnsafeLocationsInPV in ProtectedView
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\ProtectedView
+    name: DisableUnsafeLocationsInPV
+    data: '{{ stig_office_365proplus_223341_disableunsafelocationsinpv }}'
+    type: dword
+  when: stig_office_365proplus_223341_when | bool
+
+- name: V-223342 | MEDIUM | FileValidation
+  when: stig_office_365proplus_223342_when | bool
+  block:
+    - name: V-223342.a | MEDIUM | Set openinprotectedview in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\FileValidation
+        name: openinprotectedview
+        data: '{{ stig_office_365proplus_223342_a_openinprotectedview }}'
+        type: dword
+    - name: V-223342.b | MEDIUM | Set DisableEditFromPV in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\FileValidation
+        name: DisableEditFromPV
+        data: 1
+        type: dword
+
+- name: V-223343 | MEDIUM | Set DisableAttachmentsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\excel\security\protectedview
+    name: DisableAttachmentsInPV
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223343_when | bool
+
+- name: V-223344 | MEDIUM | Set enablesiphighsecuritymode in lync
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\office\16.0\lync
+    name: enablesiphighsecuritymode
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223344_when | bool
+
+- name: V-223345 | MEDIUM | Set disablehttpconnect in lync
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\office\16.0\lync
+    name: disablehttpconnect
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223345_when | bool
+
+- name: V-223346 | MEDIUM | Set authenticationservice in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\Security
+    name: authenticationservice
+    data: '{{ stig_office_365proplus_223346_authenticationservice }}'
+    type: dword
+  when: stig_office_365proplus_223346_when | bool
+
+- name: V-223347 | MEDIUM | Set enablerpcencryption in rpc
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\rpc
+    name: enablerpcencryption
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223347_when | bool
+
+- name: V-223348 | MEDIUM | Set publicfolderscript in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: publicfolderscript
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223348_when | bool
+
+- name: V-223349 | MEDIUM | Set sharedfolderscript in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: sharedfolderscript
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223349_when | bool
+
+- name: V-223350 | MEDIUM | Set msgformat in general
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\options\general
+    name: msgformat
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223350_when | bool
+
+- name: V-223351 | MEDIUM | Set junkmailprotection in Mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\Options\Mail
+    name: junkmailprotection
+    data: 3
+    type: string
+  when: stig_office_365proplus_223351_when | bool
+
+- name: V-223352 | MEDIUM | Set allowactivexoneoffforms in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: allowactivexoneoffforms
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223352_when | bool
+
+- name: V-223353 | MEDIUM | Set disallowattachmentcustomization in outlook
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook
+    name: disallowattachmentcustomization
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223353_when | bool
+
+- name: V-223354 | MEDIUM | Set Internet in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\options\mail
+    name: Internet
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223354_when | bool
+
+- name: V-223355 | MEDIUM | Set publishtogaldisabled in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\security
+    name: publishtogaldisabled
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223355_when | bool
+
+- name: V-223356 | MEDIUM | Set minenckey in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\Security
+    name: minenckey
+    data: '{{ stig_office_365proplus_223356_minenckey }}'
+    type: dword
+  when: stig_office_365proplus_223356_when | bool
+
+- name: V-223357 | MEDIUM | Set warnaboutinvalid in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: warnaboutinvalid
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223357_when | bool
+
+- name: V-223358 | MEDIUM | Set usecrlchasing in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\security
+    name: usecrlchasing
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223358_when | bool
+
+- name: V-223359 | MEDIUM | Set adminsecuritymode in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\security
+    name: adminsecuritymode
+    data: 3
+    type: dword
+  when: stig_office_365proplus_223359_when | bool
+
+- name: V-223360 | MEDIUM | Set allowuserstolowerattachments in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: allowuserstolowerattachments
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223360_when | bool
+
+- name: V-223361 | MEDIUM | Set ShowLevel1Attach in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: ShowLevel1Attach
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223361_when | bool
+
+- name: V-223362 | MEDIUM | Remove FileExtensionsRemoveLevel1 from Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\Security
+    name: FileExtensionsRemoveLevel1
+    state: absent
+  when: stig_office_365proplus_223362_when | bool
+
+- name: V-223363 | MEDIUM | Remove FileExtensionsRemoveLevel2 from Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\Security
+    name: FileExtensionsRemoveLevel2
+    state: absent
+  when: stig_office_365proplus_223363_when | bool
+
+- name: V-223364 | MEDIUM | Set EnableOneOffFormScripts in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: EnableOneOffFormScripts
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223364_when | bool
+
+- name: V-223365 | MEDIUM | Set promptoomcustomaction in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: promptoomcustomaction
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223365_when | bool
+
+- name: V-223366 | MEDIUM | Set promptoomaddressbookaccess in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: promptoomaddressbookaccess
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223366_when | bool
+
+- name: V-223367 | MEDIUM | Set PromptOOMFormulaAccess in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\security
+    name: PromptOOMFormulaAccess
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223367_when | bool
+
+- name: V-223368 | MEDIUM | Set promptoomsaveas in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: promptoomsaveas
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223368_when | bool
+
+- name: V-223369 | MEDIUM | Set promptoomaddressinformationaccess in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: promptoomaddressinformationaccess
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223369_when | bool
+
+- name: V-223370 | MEDIUM | Set promptoommeetingtaskrequestresponse in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: promptoommeetingtaskrequestresponse
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223370_when | bool
+
+- name: V-223371 | MEDIUM | Set promptoomsend in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: promptoomsend
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223371_when | bool
+
+- name: V-223372 | MEDIUM | Set JunkMailEnableLinks in mail
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\outlook\options\mail
+    name: JunkMailEnableLinks
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223372_when | bool
+
+- name: V-223373 | MEDIUM | Set level in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\outlook\security
+    name: level
+    data: 3
+    type: dword
+  when: stig_office_365proplus_223373_when | bool
+
+- name: V-223374 | MEDIUM | Set allownetworklocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\ms project\security\trusted locations
+    name: allownetworklocations
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223374_when | bool
+
+- name: V-223375 | MEDIUM | Set notbpromptunsignedaddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\ms project\security
+    name: notbpromptunsignedaddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223375_when | bool
+
+- name: V-223376 | MEDIUM | Set vbawarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Project\Security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223376_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223376_when | bool
+
+- name: V-223377 | MEDIUM | Set vbawarnings in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\powerpoint\security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223377_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223377_when | bool
+
+- name: V-223378 | MEDIUM | Set runprograms in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Outlook\Security
+    name: runprograms
+    data: '{{ stig_office_365proplus_223378_runprograms }}'
+    type: dword
+  when: stig_office_365proplus_223378_when | bool
+
+- name: V-223379 | MEDIUM | Set binaryfiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\powerpoint\security\fileblock
+    name: binaryfiles
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223379_when | bool
+
+- name: V-223380 | MEDIUM | Set OpenInProtectedView in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\security\fileblock
+    name: OpenInProtectedView
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223380_when | bool
+
+- name: V-223381 | MEDIUM | Set PowerPointBypassEncryptedMacroScan in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security
+    name: PowerPointBypassEncryptedMacroScan
+    data: '{{ stig_office_365proplus_223381_powerpointbypassencryptedmacroscan }}'
+    type: dword
+  when: stig_office_365proplus_223381_when | bool
+
+- name: V-223382 | MEDIUM | Set EnableOnLoad in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\security\filevalidation
+    name: EnableOnLoad
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223382_when | bool
+
+- name: V-223383 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\powerpoint\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223383_when | bool
+
+- name: V-223384 | MEDIUM | Set notbpromptunsignedaddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\powerpoint\security
+    name: notbpromptunsignedaddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223384_when | bool
+
+- name: V-223385 | MEDIUM | Set DisableInternetFilesInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\security\protectedview
+    name: DisableInternetFilesInPV
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223385_when | bool
+
+- name: V-223386 | MEDIUM | Set DisableAttachmentsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\security\protectedview
+    name: DisableAttachmentsInPV
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223386_when | bool
+
+- name: V-223387 | MEDIUM | Set DisableUnsafeLocationsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\security\protectedview
+    name: DisableUnsafeLocationsInPV
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223387_when | bool
+
+- name: V-223388 | MEDIUM | FileValidation
+  when: stig_office_365proplus_223388_when | bool
+  block:
+    - name: V-223388.a | MEDIUM | Set openinprotectedview in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security\FileValidation
+        name: openinprotectedview
+        data: '{{ stig_office_365proplus_223388_a_openinprotectedview }}'
+        type: dword
+    - name: V-223388.b | MEDIUM | Set DisableEditFromPV in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security\FileValidation
+        name: DisableEditFromPV
+        data: 1
+        type: dword
+
+- name: V-223389 | MEDIUM | Set AllowNetworkLocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\security\trusted locations
+    name: AllowNetworkLocations
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223389_when | bool
+
+- name: V-223390 | MEDIUM | Set automationsecuritypublisher in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\common\security
+    name: automationsecuritypublisher
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223390_when | bool
+
+- name: V-223391 | MEDIUM | Set notbpromptunsignedaddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\publisher\security
+    name: notbpromptunsignedaddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223391_when | bool
+
+- name: V-223392 | MEDIUM | Set vbawarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Publisher\Security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223392_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223392_when | bool
+
+- name: V-223393 | MEDIUM | Set vbawarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Visio\Security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223393_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223393_when | bool
+
+- name: V-223394 | MEDIUM | Set allownetworklocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\visio\security\trusted locations
+    name: allownetworklocations
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223394_when | bool
+
+- name: V-223395 | MEDIUM | Set notbpromptunsignedaddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\visio\security
+    name: notbpromptunsignedaddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223395_when | bool
+
+- name: V-223396 | MEDIUM | Set visio2000files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\visio\security\fileblock
+    name: visio2000files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223396_when | bool
+
+- name: V-223397 | MEDIUM | Set visio2003files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\visio\security\fileblock
+    name: visio2003files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223397_when | bool
+
+- name: V-223398 | MEDIUM | Set visio50andearlierfiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\visio\security\fileblock
+    name: visio50andearlierfiles
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223398_when | bool
+
+- name: V-223399 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\visio\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223399_when | bool
+
+- name: V-223400 | MEDIUM | Set notbpromptunsignedaddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\word\security
+    name: notbpromptunsignedaddin
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223400_when | bool
+
+- name: V-223401 | MEDIUM | Set WordBypassEncryptedMacroScan in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security
+    name: WordBypassEncryptedMacroScan
+    data: '{{ stig_office_365proplus_223401_wordbypassencryptedmacroscan }}'
+    type: dword
+  when: stig_office_365proplus_223401_when | bool
+
+- name: V-223402 | MEDIUM | Set DisableInternetFilesInPV in ProtectedView
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\ProtectedView
+    name: DisableInternetFilesInPV
+    data: '{{ stig_office_365proplus_223402_disableinternetfilesinpv }}'
+    type: dword
+  when: stig_office_365proplus_223402_when | bool
+
+- name: V-223403 | MEDIUM | Set DisableUnsafeLocationsInPV in ProtectedView
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\ProtectedView
+    name: DisableUnsafeLocationsInPV
+    data: '{{ stig_office_365proplus_223403_disableunsafelocationsinpv }}'
+    type: dword
+  when: stig_office_365proplus_223403_when | bool
+
+- name: V-223404 | MEDIUM | FileValidation
+  when: stig_office_365proplus_223404_when | bool
+  block:
+    - name: V-223404.a | MEDIUM | Set openinprotectedview in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\FileValidation
+        name: openinprotectedview
+        data: 1
+        type: dword
+    - name: V-223404.b | MEDIUM | Set DisableEditFromPV in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\FileValidation
+        name: DisableEditFromPV
+        data: 1
+        type: dword
+
+- name: V-223405 | MEDIUM | Set disableattachmentsinpv in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\word\security\protectedview
+    name: disableattachmentsinpv
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223405_when | bool
+
+- name: V-223406 | MEDIUM | Set OpenInProtectedView in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: OpenInProtectedView
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223406_when | bool
+
+- name: V-223407 | MEDIUM | Set Word2Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word2Files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223407_when | bool
+
+- name: V-223408 | MEDIUM | Set Word2000Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word2000Files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223408_when | bool
+
+- name: V-223409 | MEDIUM | Set word2003files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: word2003files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223409_when | bool
+
+- name: V-223410 | MEDIUM | Set word2007files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: word2007files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223410_when | bool
+
+- name: V-223411 | MEDIUM | Set word60files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: word60files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223411_when | bool
+
+- name: V-223412 | MEDIUM | Set word95files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: word95files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223412_when | bool
+
+- name: V-223413 | MEDIUM | Set word97files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: word97files
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223413_when | bool
+
+- name: V-223414 | MEDIUM | Set wordxpfiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: wordxpfiles
+    data: 2
+    type: dword
+  when: stig_office_365proplus_223414_when | bool
+
+- name: V-223415 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223415_when | bool
+
+- name: V-223416 | MEDIUM | Set allownetworklocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\word\security\trusted locations
+    name: allownetworklocations
+    data: 0
+    type: dword
+  when: stig_office_365proplus_223416_when | bool
+
+- name: V-223417 | MEDIUM | Set vbawarnings in Security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security
+    name: vbawarnings
+    data: '{{ stig_office_365proplus_223417_vbawarnings }}'
+    type: dword
+  when: stig_office_365proplus_223417_when | bool
+
+- name: V-223418 | MEDIUM | Set enableonload in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\microsoft\office\16.0\word\security\filevalidation
+    name: enableonload
+    data: 1
+    type: dword
+  when: stig_office_365proplus_223418_when | bool
+
+- name: V-278355 | MEDIUM | Set SendTelemetry is REG_DWORD = 3, this is not a finding. If the registry key does not exist or in clienttelemetry
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\common\clienttelemetry
+    name: SendTelemetry is REG_DWORD = 3, this is not a finding. If the registry key does not exist or
+    data: 3
+    type: dword
+  when: stig_office_365proplus_278355_when | bool

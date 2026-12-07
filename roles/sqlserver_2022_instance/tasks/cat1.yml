@@ -1,0 +1,74 @@
+- name: Assert stig_sqlserver_2022_instance_instances names something
+  ansible.builtin.assert:
+    that:
+      - stig_sqlserver_2022_instance_instances | length > 0
+    fail_msg: stig_sqlserver_2022_instance_instances is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
+
+- name: V-271310 | HIGH | TLS 1.2, TLS 1.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys, TLS 1.1 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys, SSL 2.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys, SSL 3.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+  when: stig_sqlserver_2022_instance_271310_when | bool
+  block:
+    - name: V-271310.a | HIGH | Set DisabledByDefault and a value of 1 for Enabled for both Client and Server. in TLS 1.2
+      block:
+        - name: Assert the organization values for V-271310.a have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_sqlserver_2022_instance_271310_a_disabledbydefault_and_a_value_of_1_for_enabled_for_both_client_and_server | default("", true) | length > 0
+            fail_msg: V-271310.a needs stig_sqlserver_2022_instance_271310_a_disabledbydefault_and_a_value_of_1_for_enabled_for_both_client_and_server set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: V-271310.a | HIGH | Set DisabledByDefault and a value of 1 for Enabled for both Client and Server. in TLS 1.2
+          ansible.windows.win_regedit:
+            path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2
+            name: DisabledByDefault and a value of 1 for Enabled for both Client and Server.
+            data: '{{ stig_sqlserver_2022_instance_271310_a_disabledbydefault_and_a_value_of_1_for_enabled_for_both_client_and_server }}'
+            type: dword
+    - name: V-271310.b | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in TLS 1.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+      block:
+        - name: Assert the organization values for V-271310.b have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_sqlserver_2022_instance_271310_b_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys | default("", true) | length > 0
+            fail_msg: V-271310.b needs stig_sqlserver_2022_instance_271310_b_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: V-271310.b | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in TLS 1.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+          ansible.windows.win_regedit:
+            path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+            name: DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys.
+            data: '{{ stig_sqlserver_2022_instance_271310_b_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys }}'
+            type: dword
+    - name: V-271310.c | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in TLS 1.1 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+      block:
+        - name: Assert the organization values for V-271310.c have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_sqlserver_2022_instance_271310_c_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys | default("", true) | length > 0
+            fail_msg: V-271310.c needs stig_sqlserver_2022_instance_271310_c_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: V-271310.c | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in TLS 1.1 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+          ansible.windows.win_regedit:
+            path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+            name: DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys.
+            data: '{{ stig_sqlserver_2022_instance_271310_c_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys }}'
+            type: dword
+    - name: V-271310.d | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in SSL 2.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+      block:
+        - name: Assert the organization values for V-271310.d have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_sqlserver_2022_instance_271310_d_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys | default("", true) | length > 0
+            fail_msg: V-271310.d needs stig_sqlserver_2022_instance_271310_d_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: V-271310.d | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in SSL 2.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+          ansible.windows.win_regedit:
+            path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+            name: DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys.
+            data: '{{ stig_sqlserver_2022_instance_271310_d_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys }}'
+            type: dword
+    - name: V-271310.e | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in SSL 3.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+      block:
+        - name: Assert the organization values for V-271310.e have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_sqlserver_2022_instance_271310_e_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys | default("", true) | length > 0
+            fail_msg: V-271310.e needs stig_sqlserver_2022_instance_271310_e_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: V-271310.e | HIGH | Set DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys. in SSL 3.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+          ansible.windows.win_regedit:
+            path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0 Under each key, verify a REG_DWORD value of "1" for "DisabledByDefault" and a value of "0" for "Enabled" for both Client and Server subkeys
+            name: DisabledByDefault and a value of 0 for Enabled for both Client and Server subkeys.
+            data: '{{ stig_sqlserver_2022_instance_271310_e_disabledbydefault_and_a_value_of_0_for_enabled_for_both_client_and_server_subkeys }}'
+            type: dword

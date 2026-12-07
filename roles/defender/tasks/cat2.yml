@@ -1,0 +1,501 @@
+- name: V-213427 | MEDIUM | Set DisableRoutinelyTakingAction in Windows Defender
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender
+    name: DisableRoutinelyTakingAction
+    data: 0
+    type: dword
+  when: stig_defender_213427_when | bool
+
+- name: V-213429 | MEDIUM | Remove Exclusions_Paths from Exclusions
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Exclusions
+    name: Exclusions_Paths
+    state: absent
+  when: stig_defender_213429_when | bool
+
+- name: V-213430 | MEDIUM | Remove Exclusions_Processes from Exclusions
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Exclusions
+    name: Exclusions_Processes
+    state: absent
+  when: stig_defender_213430_when | bool
+
+- name: V-213431 | MEDIUM | Set DisableAutoExclusions in Exclusions
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Exclusions
+    name: DisableAutoExclusions
+    data: 0
+    type: dword
+  when: stig_defender_213431_when | bool
+
+- name: V-213432 | MEDIUM | Set LocalSettingOverrideSpynetReporting in Spynet
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Spynet
+    name: LocalSettingOverrideSpynetReporting
+    data: 0
+    type: dword
+  when: stig_defender_213432_when | bool
+
+- name: V-213433 | MEDIUM | Set DisableBlockAtFirstSeen in Spynet
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Spynet
+    name: DisableBlockAtFirstSeen
+    data: 0
+    type: dword
+  when: stig_defender_213433_when | bool
+
+- name: V-213434 | MEDIUM | Set SpynetReporting in Spynet
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Spynet
+    name: SpynetReporting
+    data: 2
+    type: dword
+  when: stig_defender_213434_when | bool
+
+- name: V-213435 | MEDIUM | Set SubmitSamplesConsent in Spynet
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Spynet
+    name: SubmitSamplesConsent
+    data: 1
+    type: dword
+  when: stig_defender_213435_when | bool
+
+- name: V-213436 | MEDIUM | Set DisableProtocolRecognition in NIS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\NIS
+    name: DisableProtocolRecognition
+    data: 0
+    type: dword
+  when: stig_defender_213436_when | bool
+
+- name: V-213437 | MEDIUM | Set LocalSettingOverrideDisableOnAccessProtection in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: LocalSettingOverrideDisableOnAccessProtection
+    data: 0
+    type: dword
+  when: stig_defender_213437_when | bool
+
+- name: V-213438 | MEDIUM | Set LocalSettingOverrideRealtimeScanDirection in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: LocalSettingOverrideRealtimeScanDirection
+    data: 0
+    type: dword
+  when: stig_defender_213438_when | bool
+
+- name: V-213439 | MEDIUM | Set LocalSettingOverrideDisableIOAVProtection in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: LocalSettingOverrideDisableIOAVProtection
+    data: 0
+    type: dword
+  when: stig_defender_213439_when | bool
+
+- name: V-213440 | MEDIUM | Set LocalSettingOverrideDisableBehaviorMonitoring in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: LocalSettingOverrideDisableBehaviorMonitoring
+    data: 0
+    type: dword
+  when: stig_defender_213440_when | bool
+
+- name: V-213441 | MEDIUM | Set LocalSettingOverrideDisableRealtimeMonitoring in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: LocalSettingOverrideDisableRealtimeMonitoring
+    data: 0
+    type: dword
+  when: stig_defender_213441_when | bool
+
+- name: V-213442 | MEDIUM | Set RealtimeScanDirection in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: RealtimeScanDirection
+    data: 0
+    type: dword
+  when: stig_defender_213442_when | bool
+
+- name: V-213443 | MEDIUM | Set DisableOnAccessProtection in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: DisableOnAccessProtection
+    data: 0
+    type: dword
+  when: stig_defender_213443_when | bool
+
+- name: V-213444 | MEDIUM | Set DisableIOAVProtection in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: DisableIOAVProtection
+    data: 0
+    type: dword
+  when: stig_defender_213444_when | bool
+
+- name: V-213445 | MEDIUM | Set DisableRealtimeMonitoring in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: DisableRealtimeMonitoring
+    data: 0
+    type: dword
+  when: stig_defender_213445_when | bool
+
+- name: V-213446 | MEDIUM | Set DisableBehaviorMonitoring in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: DisableBehaviorMonitoring
+    data: 0
+    type: dword
+  when: stig_defender_213446_when | bool
+
+- name: V-213447 | MEDIUM | Set DisableScanOnRealtimeEnable in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: DisableScanOnRealtimeEnable
+    data: 0
+    type: dword
+  when: stig_defender_213447_when | bool
+
+- name: V-213448 | MEDIUM | Set DisableArchiveScanning in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: DisableArchiveScanning
+    data: 0
+    type: dword
+  when: stig_defender_213448_when | bool
+
+- name: V-213449 | MEDIUM | Set DisableRemovableDriveScanning in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: DisableRemovableDriveScanning
+    data: 0
+    type: dword
+  when: stig_defender_213449_when | bool
+
+- name: V-213450 | MEDIUM | Set ScheduleDay in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: ScheduleDay
+    data: '{{ stig_defender_213450_scheduleday }}'
+    type: dword
+  when: stig_defender_213450_when | bool
+
+- name: V-213451 | MEDIUM | Set DisableEmailScanning in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: DisableEmailScanning
+    data: 0
+    type: dword
+  when: stig_defender_213451_when | bool
+
+- name: V-213454 | MEDIUM | Set ScheduleDay in Signature Updates
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Signature Updates
+    name: ScheduleDay
+    data: 0
+    type: dword
+  when: stig_defender_213454_when | bool
+
+- name: V-213455 | MEDIUM | Set 5 in ThreatSeverityDefaultAction
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction
+    name: "5"
+    data: '{{ stig_defender_213455_5 }}'
+    type: string
+  when: stig_defender_213455_when | bool
+
+- name: V-213456 | MEDIUM | Set BE9BA2D9-53EA-4CDC-84E5-9B1EEEE46550 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: BE9BA2D9-53EA-4CDC-84E5-9B1EEEE46550
+    data: 1
+    type: string
+  when: stig_defender_213456_when | bool
+
+- name: V-213457 | MEDIUM | Set D4F940AB-401B-4EFC-AADC-AD5F3C50688A in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: D4F940AB-401B-4EFC-AADC-AD5F3C50688A
+    data: 1
+    type: string
+  when: stig_defender_213457_when | bool
+
+- name: V-213458 | MEDIUM | Set 3B576869-A4EC-4529-8536-B80A7769E899 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 3B576869-A4EC-4529-8536-B80A7769E899
+    data: 1
+    type: string
+  when: stig_defender_213458_when | bool
+
+- name: V-213459 | MEDIUM | Set 75668C1F-73B5-4CF0-BB93-3ECF5CB7CC84 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 75668C1F-73B5-4CF0-BB93-3ECF5CB7CC84
+    data: 1
+    type: string
+  when: stig_defender_213459_when | bool
+
+- name: V-213460 | MEDIUM | Set D3E037E1-3EB8-44C8-A917-57927947596D in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: D3E037E1-3EB8-44C8-A917-57927947596D
+    data: 1
+    type: string
+  when: stig_defender_213460_when | bool
+
+- name: V-213461 | MEDIUM | Set 5BEB7EFE-FD9A-4556-801D-275E5FFC04CC in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 5BEB7EFE-FD9A-4556-801D-275E5FFC04CC
+    data: 1
+    type: string
+  when: stig_defender_213461_when | bool
+
+- name: V-213462 | MEDIUM | Set 92E97FA1-2EDF-4476-BDD6-9DD0B4DDDC7B in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 92E97FA1-2EDF-4476-BDD6-9DD0B4DDDC7B
+    data: 1
+    type: string
+  when: stig_defender_213462_when | bool
+
+- name: V-213463 | MEDIUM | Set EnableNetworkProtection in Network Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection
+    name: EnableNetworkProtection
+    data: 1
+    type: dword
+  when: stig_defender_213463_when | bool
+
+- name: V-213464 | MEDIUM | Set 4 in ThreatSeverityDefaultAction
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction
+    name: "4"
+    data: '{{ stig_defender_213464_4 }}'
+    type: string
+  when: stig_defender_213464_when | bool
+
+- name: V-213465 | MEDIUM | Set 2 in ThreatSeverityDefaultAction
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction
+    name: "2"
+    data: '{{ stig_defender_213465_2 }}'
+    type: string
+  when: stig_defender_213465_when | bool
+
+- name: V-213466 | MEDIUM | Set 1 in ThreatSeverityDefaultAction
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction
+    name: "1"
+    data: '{{ stig_defender_213466_1 }}'
+    type: string
+  when: stig_defender_213466_when | bool
+
+- name: V-278647 | MEDIUM | Set 7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c
+    data: 1
+    type: string
+  when: stig_defender_278647_when | bool
+
+- name: V-278648 | MEDIUM | Set 9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2
+    data: 1
+    type: string
+  when: stig_defender_278648_when | bool
+
+- name: V-278649 | MEDIUM | Set b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4
+    data: 1
+    type: string
+  when: stig_defender_278649_when | bool
+
+- name: V-278650 | MEDIUM | Set c1db55ab-c21a-4637-bb3f-a12568109d35 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: c1db55ab-c21a-4637-bb3f-a12568109d35
+    data: 1
+    type: string
+  when: stig_defender_278650_when | bool
+
+- name: V-278651 | MEDIUM | Set d1e49aac-8f56-4280-b9ba-993a6d77406c in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: d1e49aac-8f56-4280-b9ba-993a6d77406c
+    data: 2
+    type: string
+  when: stig_defender_278651_when | bool
+
+- name: V-278652 | MEDIUM | Set e6db77e5-3df2-4cf1-b95a-636979351e5b in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: e6db77e5-3df2-4cf1-b95a-636979351e5b
+    data: 2
+    type: string
+  when: stig_defender_278652_when | bool
+
+- name: V-278653 | MEDIUM | Set 01443614-cd74-433a-b99e-2ecdc07bfc25 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 01443614-cd74-433a-b99e-2ecdc07bfc25
+    data: 2
+    type: string
+  when: stig_defender_278653_when | bool
+
+- name: V-278654 | MEDIUM | Set 26190899-1602-49e8-8b27-eb1d0a1ce869 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 26190899-1602-49e8-8b27-eb1d0a1ce869
+    data: 1
+    type: string
+  when: stig_defender_278654_when | bool
+
+- name: V-278655 | MEDIUM | Set 56a863a9-875e-4185-98a7-b882c64b5ce5 in Rules
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules
+    name: 56a863a9-875e-4185-98a7-b882c64b5ce5
+    data: 1
+    type: string
+  when: stig_defender_278655_when | bool
+
+- name: V-278656 | MEDIUM | Set DisableLocalAdminMerge in Windows Defender
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender
+    name: DisableLocalAdminMerge
+    data: 1
+    type: dword
+  when: stig_defender_278656_when | bool
+
+- name: V-278658 | MEDIUM | Set HideExclusionsFromLocalAdmins in Windows Defender
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender
+    name: HideExclusionsFromLocalAdmins
+    data: 1
+    type: dword
+  when: stig_defender_278658_when | bool
+
+- name: V-278659 | MEDIUM | Set RandomizeScheduleTaskTimes in Windows Defender
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender
+    name: RandomizeScheduleTaskTimes
+    data: 1
+    type: dword
+  when: stig_defender_278659_when | bool
+
+- name: V-278660 | MEDIUM | Set UILockdown in Family options
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Family options
+    name: UILockdown
+    data: 1
+    type: dword
+  when: stig_defender_278660_when | bool
+
+- name: V-278661 | MEDIUM | Set EnableFileHashComputation in MpEngine
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\MpEngine
+    name: EnableFileHashComputation
+    data: 1
+    type: dword
+  when: stig_defender_278661_when | bool
+
+- name: V-278662 | MEDIUM | Set MpBafsExtendedTimeout in MpEngine
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\MpEngine
+    name: MpBafsExtendedTimeout
+    data: 50
+    type: dword
+  when: stig_defender_278662_when | bool
+
+- name: V-278668 | MEDIUM | Set DisableScriptScanning in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: DisableScriptScanning
+    data: 0
+    type: dword
+  when: stig_defender_278668_when | bool
+
+- name: V-278669 | MEDIUM | Set OobeEnableRtpAndSigUpdate in Real-Time Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Real-Time Protection
+    name: OobeEnableRtpAndSigUpdate
+    data: 1
+    type: dword
+  when: stig_defender_278669_when | bool
+
+- name: V-278672 | MEDIUM | Set AllowNetworkProtectionOnWinServer in Network Protection
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection
+    name: AllowNetworkProtectionOnWinServer
+    data: 1
+    type: dword
+  when: stig_defender_278672_when | bool
+
+- name: V-278674 | MEDIUM | Set PassiveRemediation in Features
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Features
+    name: PassiveRemediation
+    data: 1
+    type: dword
+  when: stig_defender_278674_when | bool
+
+- name: V-278675 | MEDIUM | Set EnableDynamicSignatureDroppedEventReporting in Reporting
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Reporting
+    name: EnableDynamicSignatureDroppedEventReporting
+    data: 1
+    type: dword
+  when: stig_defender_278675_when | bool
+
+- name: V-278676 | MEDIUM | Set QuickScanIncludeExclusions in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: QuickScanIncludeExclusions
+    data: 1
+    type: dword
+  when: stig_defender_278676_when | bool
+
+- name: V-278677 | MEDIUM | Set EnableConvertWarnToBlock in NIS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\NIS
+    name: EnableConvertWarnToBlock
+    data: 1
+    type: dword
+  when: stig_defender_278677_when | bool
+
+- name: V-278678 | MEDIUM | Set AllowSwitchToAsyncInspection in NIS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\NIS
+    name: AllowSwitchToAsyncInspection
+    data: 1
+    type: dword
+  when: stig_defender_278678_when | bool
+
+- name: V-278679 | MEDIUM | Set DisablePackedExeScanning in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: DisablePackedExeScanning
+    data: 0
+    type: dword
+  when: stig_defender_278679_when | bool
+
+- name: V-278680 | MEDIUM | Set DisableHeuristics in Scan
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Scan
+    name: DisableHeuristics
+    data: 0
+    type: dword
+  when: stig_defender_278680_when | bool
+
+- name: V-278863 | MEDIUM | Set MpCloudBlockLevel in MpEngine
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\MpEngine
+    name: MpCloudBlockLevel
+    data: 2
+    type: dword
+  when: stig_defender_278863_when | bool

@@ -1,0 +1,127 @@
+- name: V-213168 | MEDIUM | Set bEnhancedSecurityStandalone in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bEnhancedSecurityStandalone
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213168_when | bool
+
+- name: V-213169 | MEDIUM | Set bEnhancedSecurityInBrowser in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bEnhancedSecurityInBrowser
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213169_when | bool
+
+- name: V-213170 | MEDIUM | Set bProtectedMode in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bProtectedMode
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213170_when | bool
+
+- name: V-213171 | MEDIUM | Set iProtectedView in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: iProtectedView
+    data: 2
+    type: dword
+  when: stig_adobe_acrobatreader_213171_when | bool
+
+- name: V-213172 | MEDIUM | Set iURLPerms in cDefaultLaunchURLPerms
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cDefaultLaunchURLPerms
+    name: iURLPerms
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213172_when | bool
+
+- name: V-213173 | MEDIUM | Set iUnknownURLPerms in cDefaultLaunchURLPerms
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cDefaultLaunchURLPerms
+    name: iUnknownURLPerms
+    data: 3
+    type: dword
+  when: stig_adobe_acrobatreader_213173_when | bool
+
+- name: V-213174 | MEDIUM | Set iFileAttachmentPerms in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: iFileAttachmentPerms
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213174_when | bool
+
+- name: V-213175 | MEDIUM | Set bEnableFlash in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bEnableFlash
+    data: 0
+    type: dword
+  when: stig_adobe_acrobatreader_213175_when | bool
+
+- name: V-213178 | MEDIUM | Set bToggleAdobeDocumentServices in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cServices
+    name: bToggleAdobeDocumentServices
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213178_when | bool
+
+- name: V-213179 | MEDIUM | Set bTogglePrefsSync in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cServices
+    name: bTogglePrefsSync
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213179_when | bool
+
+- name: V-213181 | MEDIUM | Set bToggleWebConnectors in cServices
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cServices
+    name: bToggleWebConnectors
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213181_when | bool
+
+- name: V-213184 | MEDIUM | Set bDisableWebmail in cWebmailProfiles
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cWebmailProfiles
+    name: bDisableWebmail
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213184_when | bool
+
+- name: V-213185 | MEDIUM | Set bDisableSharePointFeatures in cSharePoint
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown\cSharePoint
+    name: bDisableSharePointFeatures
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213185_when | bool
+
+- name: V-213188 | MEDIUM | Set bDisableTrustedFolders in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bDisableTrustedFolders
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213188_when | bool
+
+- name: V-213189 | MEDIUM | Set bDisableTrustedSites in FeatureLockDown
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown
+    name: bDisableTrustedSites
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213189_when | bool
+
+- name: V-213193 | MEDIUM | Set bFIPSMode in AVGeneral
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Adobe\Acrobat Reader\DC\AVGeneral
+    name: bFIPSMode
+    data: 1
+    type: dword
+  when: stig_adobe_acrobatreader_213193_when | bool

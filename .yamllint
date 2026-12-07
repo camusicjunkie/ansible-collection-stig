@@ -1,0 +1,16 @@
+---
+# ansible-lint's own yamllint settings, which it requires, with line length switched off: the
+# generated tasks carry DISA's text, regexes and SQL verbatim, and wrapping them would change them.
+extends: default
+rules:
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: false
+  document-start: disable
+  line-length: disable
+  braces:
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true

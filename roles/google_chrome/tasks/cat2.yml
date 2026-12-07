@@ -1,0 +1,358 @@
+- name: V-221558 | MEDIUM | Set RemoteAccessHostFirewallTraversal in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: RemoteAccessHostFirewallTraversal
+    data: 0
+    type: dword
+  when: stig_google_chrome_221558_when | bool
+
+- name: V-221559 | MEDIUM | Set DefaultGeolocationSetting in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DefaultGeolocationSetting
+    data: 2
+    type: dword
+  when: stig_google_chrome_221559_when | bool
+
+- name: V-221561 | MEDIUM | Set DefaultPopupsSetting in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DefaultPopupsSetting
+    data: 2
+    type: dword
+  when: stig_google_chrome_221561_when | bool
+
+- name: V-221562 | MEDIUM | Set 1 in ExtensionInstallBlocklist
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome\ExtensionInstallBlocklist
+    name: "1"
+    data: '*'
+    type: multistring
+  when: stig_google_chrome_221562_when | bool
+
+- name: V-221564 | MEDIUM | Set DefaultSearchProviderName in Chrome
+  when: stig_google_chrome_221564_when | bool
+  block:
+    - name: Assert the organization values for V-221564 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_google_chrome_221564_defaultsearchprovidername | default("", true) | length > 0
+        fail_msg: V-221564 needs stig_google_chrome_221564_defaultsearchprovidername set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-221564 | MEDIUM | Set DefaultSearchProviderName in Chrome
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Policies\Google\Chrome
+        name: DefaultSearchProviderName
+        data: '{{ stig_google_chrome_221564_defaultsearchprovidername }}'
+        type: string
+      when: stig_google_chrome_221564_when | bool
+
+- name: V-221565 | MEDIUM | Set DefaultSearchProviderSearchURL in Chrome
+  when: stig_google_chrome_221565_when | bool
+  block:
+    - name: Assert the organization values for V-221565 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_google_chrome_221565_defaultsearchprovidersearchurl | default("", true) | length > 0
+        fail_msg: V-221565 needs stig_google_chrome_221565_defaultsearchprovidersearchurl set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-221565 | MEDIUM | Set DefaultSearchProviderSearchURL in Chrome
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Policies\Google\Chrome
+        name: DefaultSearchProviderSearchURL
+        data: '{{ stig_google_chrome_221565_defaultsearchprovidersearchurl }}'
+        type: string
+      when: stig_google_chrome_221565_when | bool
+
+- name: V-221566 | MEDIUM | Set DefaultSearchProviderEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DefaultSearchProviderEnabled
+    data: 1
+    type: dword
+  when: stig_google_chrome_221566_when | bool
+
+- name: V-221567 | MEDIUM | Set PasswordManagerEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: PasswordManagerEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221567_when | bool
+
+- name: V-221570 | MEDIUM | Set BackgroundModeEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: BackgroundModeEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221570_when | bool
+
+- name: V-221571 | MEDIUM | Set SyncDisabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: SyncDisabled
+    data: 1
+    type: dword
+  when: stig_google_chrome_221571_when | bool
+
+- name: V-221572 | MEDIUM | Set 1 in URLBlocklist
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome\URLBlocklist
+    name: "1"
+    data: javascript://*
+    type: string
+  when: stig_google_chrome_221572_when | bool
+
+- name: V-221573 | MEDIUM | Set CloudPrintProxyEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: CloudPrintProxyEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221573_when | bool
+
+- name: V-221574 | MEDIUM | Set NetworkPredictionOptions in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: NetworkPredictionOptions
+    data: 2
+    type: dword
+  when: stig_google_chrome_221574_when | bool
+
+- name: V-221575 | MEDIUM | Set MetricsReportingEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: MetricsReportingEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221575_when | bool
+
+- name: V-221576 | MEDIUM | Set SearchSuggestEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: SearchSuggestEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221576_when | bool
+
+- name: V-221577 | MEDIUM | Set ImportSavedPasswords in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: ImportSavedPasswords
+    data: 0
+    type: dword
+  when: stig_google_chrome_221577_when | bool
+
+- name: V-221578 | MEDIUM | Set IncognitoModeAvailability in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: IncognitoModeAvailability
+    data: 1
+    type: dword
+  when: stig_google_chrome_221578_when | bool
+
+- name: V-221579 | MEDIUM | Set EnableOnlineRevocationChecks in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: EnableOnlineRevocationChecks
+    data: 1
+    type: dword
+  when: stig_google_chrome_221579_when | bool
+
+- name: V-221580 | MEDIUM | Set SafeBrowsingProtectionLevel in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: SafeBrowsingProtectionLevel
+    data: 1
+    type: dword
+  when: stig_google_chrome_221580_when | bool
+
+- name: V-221581 | MEDIUM | Set SavingBrowserHistoryDisabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: SavingBrowserHistoryDisabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221581_when | bool
+
+- name: V-221586 | MEDIUM | Set AllowDeletingBrowserHistory in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: AllowDeletingBrowserHistory
+    data: 0
+    type: dword
+  when: stig_google_chrome_221586_when | bool
+
+- name: V-221587 | MEDIUM | Set PromptForDownloadLocation in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: PromptForDownloadLocation
+    data: 1
+    type: dword
+  when: stig_google_chrome_221587_when | bool
+
+- name: V-221588 | MEDIUM | Set DownloadRestrictions in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DownloadRestrictions
+    data: '{{ stig_google_chrome_221588_downloadrestrictions }}'
+    type: dword
+  when: stig_google_chrome_221588_when | bool
+
+- name: V-221590 | MEDIUM | Set SafeBrowsingExtendedReportingEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: SafeBrowsingExtendedReportingEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221590_when | bool
+
+- name: V-221591 | MEDIUM | Set DefaultWebUsbGuardSetting in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DefaultWebUsbGuardSetting
+    data: 2
+    type: dword
+  when: stig_google_chrome_221591_when | bool
+
+- name: V-221594 | MEDIUM | Set EnableMediaRouter in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: EnableMediaRouter
+    data: 0
+    type: dword
+  when: stig_google_chrome_221594_when | bool
+
+- name: V-221595 | MEDIUM | Set AutoplayAllowed in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: AutoplayAllowed
+    data: 0
+    type: dword
+  when: stig_google_chrome_221595_when | bool
+
+- name: V-221596 | MEDIUM | Set 1 in AutoplayAllowlist
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome\AutoplayAllowlist
+    name: "1"
+    data: '{{ stig_google_chrome_221596_1 }}'
+    type: string
+  when: stig_google_chrome_221596_when | bool
+
+- name: V-221597 | MEDIUM | Set UrlKeyedAnonymizedDataCollectionEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: UrlKeyedAnonymizedDataCollectionEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_221597_when | bool
+
+- name: V-221598 | MEDIUM | Set WebRtcEventLogCollectionAllowed in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: WebRtcEventLogCollectionAllowed
+    data: 0
+    type: dword
+  when: stig_google_chrome_221598_when | bool
+
+- name: V-226401 | MEDIUM | Set BrowserGuestModeEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: BrowserGuestModeEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_226401_when | bool
+
+- name: V-226402 | MEDIUM | Set AutofillCreditCardEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: AutofillCreditCardEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_226402_when | bool
+
+- name: V-226403 | MEDIUM | Set AutofillAddressEnabled in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: AutofillAddressEnabled
+    data: 0
+    type: dword
+  when: stig_google_chrome_226403_when | bool
+
+- name: V-226404 | MEDIUM | Set ImportAutofillFormData in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: ImportAutofillFormData
+    data: 0
+    type: dword
+  when: stig_google_chrome_226404_when | bool
+
+- name: V-241787 | MEDIUM | Set DefaultWebBluetoothGuardSetting in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DefaultWebBluetoothGuardSetting
+    data: 2
+    type: dword
+  when: stig_google_chrome_241787_when | bool
+
+- name: V-245538 | MEDIUM | Set QuicAllowed in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: QuicAllowed
+    data: 0
+    type: dword
+  when: stig_google_chrome_245538_when | bool
+
+- name: V-245539 | MEDIUM | Remove CookiesSessionOnlyForUrls from Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: CookiesSessionOnlyForUrls
+    state: absent
+  when: stig_google_chrome_245539_when | bool
+
+- name: V-275780 | MEDIUM | Set CreateThemesSettings in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: CreateThemesSettings
+    data: 2
+    type: dword
+  when: stig_google_chrome_275780_when | bool
+
+- name: V-275781 | MEDIUM | Set DevToolsGenAiSettings in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: DevToolsGenAiSettings
+    data: 2
+    type: dword
+  when: stig_google_chrome_275781_when | bool
+
+- name: V-275782 | MEDIUM | Set GenAILocalFoundationalModelSettings in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: GenAILocalFoundationalModelSettings
+    data: 1
+    type: dword
+  when: stig_google_chrome_275782_when | bool
+
+- name: V-275783 | MEDIUM | Set HelpMeWriteSettings in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: HelpMeWriteSettings
+    data: 2
+    type: dword
+  when: stig_google_chrome_275783_when | bool
+
+- name: V-275784 | MEDIUM | Set HistorySearchSettings in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: HistorySearchSettings
+    data: 2
+    type: dword
+  when: stig_google_chrome_275784_when | bool
+
+- name: V-275785 | MEDIUM | Set TabCompareSettings in Chrome
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Google\Chrome
+    name: TabCompareSettings
+    data: 2
+    type: dword
+  when: stig_google_chrome_275785_when | bool

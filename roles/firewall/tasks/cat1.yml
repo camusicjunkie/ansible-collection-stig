@@ -1,0 +1,47 @@
+- name: V-241992 | HIGH | DomainProfile
+  when: stig_firewall_241992_when | bool
+  block:
+    - name: V-241992.a | HIGH | Set DefaultInboundAction in DomainProfile
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile
+        name: DefaultInboundAction
+        data: 1
+        type: dword
+    - name: V-241992.b | HIGH | Set DefaultInboundAction in DomainProfile
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\DomainProfile
+        name: DefaultInboundAction
+        data: 1
+        type: dword
+
+- name: V-241997 | HIGH | DefaultInboundAction
+  when: stig_firewall_241997_when | bool
+  block:
+    - name: V-241997.a | HIGH | Set DefaultInboundAction in PrivateProfile
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile
+        name: DefaultInboundAction
+        data: 1
+        type: dword
+    - name: V-241997.b | HIGH | Set DefaultInboundAction in StandardProfile
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfile
+        name: DefaultInboundAction
+        data: 1
+        type: dword
+
+- name: V-242002 | HIGH | PublicProfile
+  when: stig_firewall_242002_when | bool
+  block:
+    - name: V-242002.a | HIGH | Set DefaultInboundAction in PublicProfile
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile
+        name: DefaultInboundAction
+        data: 1
+        type: dword
+    - name: V-242002.b | HIGH | Set DefaultInboundAction in PublicProfile
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile
+        name: DefaultInboundAction
+        data: 1
+        type: dword

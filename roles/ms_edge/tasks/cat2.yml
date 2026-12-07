@@ -1,0 +1,399 @@
+- name: V-235720 | MEDIUM | Set PreventSmartScreenPromptOverride in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: PreventSmartScreenPromptOverride
+    data: 1
+    type: dword
+  when: stig_ms_edge_235720_when | bool
+
+- name: V-235721 | MEDIUM | Set PreventSmartScreenPromptOverrideForFiles in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: PreventSmartScreenPromptOverrideForFiles
+    data: 1
+    type: dword
+  when: stig_ms_edge_235721_when | bool
+
+- name: V-235723 | MEDIUM | Set InPrivateModeAvailability in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: InPrivateModeAvailability
+    data: 1
+    type: dword
+  when: stig_ms_edge_235723_when | bool
+
+- name: V-235724 | MEDIUM | Set BackgroundModeEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: BackgroundModeEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235724_when | bool
+
+- name: V-235725 | MEDIUM | Set DefaultPopupsSetting in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: DefaultPopupsSetting
+    data: 2
+    type: dword
+  when: stig_ms_edge_235725_when | bool
+
+- name: V-235726 | MEDIUM | Set ManagedSearchEngines in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ManagedSearchEngines
+    data: '{{ stig_ms_edge_235726_managedsearchengines }}'
+    type: string
+  when: stig_ms_edge_235726_when | bool
+
+- name: V-235728 | MEDIUM | Set NetworkPredictionOptions in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: NetworkPredictionOptions
+    data: 2
+    type: dword
+  when: stig_ms_edge_235728_when | bool
+
+- name: V-235729 | MEDIUM | Set SearchSuggestEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: SearchSuggestEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235729_when | bool
+
+- name: V-235730 | MEDIUM | Set ImportAutofillFormData in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportAutofillFormData
+    data: 0
+    type: dword
+  when: stig_ms_edge_235730_when | bool
+
+- name: V-235732 | MEDIUM | Set ImportCookies in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportCookies
+    data: 0
+    type: dword
+  when: stig_ms_edge_235732_when | bool
+
+- name: V-235733 | MEDIUM | Set ImportExtensions in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportExtensions
+    data: 0
+    type: dword
+  when: stig_ms_edge_235733_when | bool
+
+- name: V-235734 | MEDIUM | Set ImportHistory in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportHistory
+    data: 0
+    type: dword
+  when: stig_ms_edge_235734_when | bool
+
+- name: V-235735 | MEDIUM | Set ImportHomepage in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportHomepage
+    data: 0
+    type: dword
+  when: stig_ms_edge_235735_when | bool
+
+- name: V-235736 | MEDIUM | Set ImportOpenTabs in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportOpenTabs
+    data: 0
+    type: dword
+  when: stig_ms_edge_235736_when | bool
+
+- name: V-235737 | MEDIUM | Set ImportPaymentInfo in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportPaymentInfo
+    data: 0
+    type: dword
+  when: stig_ms_edge_235737_when | bool
+
+- name: V-235738 | MEDIUM | Set ImportSavedPasswords in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportSavedPasswords
+    data: 0
+    type: dword
+  when: stig_ms_edge_235738_when | bool
+
+- name: V-235739 | MEDIUM | Set ImportSearchEngine in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportSearchEngine
+    data: 0
+    type: dword
+  when: stig_ms_edge_235739_when | bool
+
+- name: V-235740 | MEDIUM | Set ImportShortcuts in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ImportShortcuts
+    data: 0
+    type: dword
+  when: stig_ms_edge_235740_when | bool
+
+- name: V-235741 | MEDIUM | Set AutoplayAllowed in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: AutoplayAllowed
+    data: 0
+    type: dword
+  when: stig_ms_edge_235741_when | bool
+
+- name: V-235742 | MEDIUM | Set DefaultWebUsbGuardSetting in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: DefaultWebUsbGuardSetting
+    data: 2
+    type: dword
+  when: stig_ms_edge_235742_when | bool
+
+- name: V-235743 | MEDIUM | Set EnableMediaRouter in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: EnableMediaRouter
+    data: 0
+    type: dword
+  when: stig_ms_edge_235743_when | bool
+
+- name: V-235744 | MEDIUM | Set DefaultWebBluetoothGuardSetting in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: DefaultWebBluetoothGuardSetting
+    data: 2
+    type: dword
+  when: stig_ms_edge_235744_when | bool
+
+- name: V-235745 | MEDIUM | Set AutofillCreditCardEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: AutofillCreditCardEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235745_when | bool
+
+- name: V-235746 | MEDIUM | Set AutofillAddressEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: AutofillAddressEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235746_when | bool
+
+- name: V-235747 | MEDIUM | Set EnableOnlineRevocationChecks in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: EnableOnlineRevocationChecks
+    data: 1
+    type: dword
+  when: stig_ms_edge_235747_when | bool
+
+- name: V-235748 | MEDIUM | Set PersonalizationReportingEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: PersonalizationReportingEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235748_when | bool
+
+- name: V-235749 | MEDIUM | Set DefaultGeolocationSetting in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: DefaultGeolocationSetting
+    data: 2
+    type: dword
+  when: stig_ms_edge_235749_when | bool
+
+- name: V-235750 | MEDIUM | Set AllowDeletingBrowserHistory in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: AllowDeletingBrowserHistory
+    data: 0
+    type: dword
+  when: stig_ms_edge_235750_when | bool
+
+- name: V-235754 | MEDIUM | Set 1 in ExtensionInstallBlocklist
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist
+    name: "1"
+    data: '*'
+    type: string
+  when: stig_ms_edge_235754_when | bool
+
+- name: V-235756 | MEDIUM | Set PasswordManagerEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: PasswordManagerEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235756_when | bool
+
+- name: V-235760 | MEDIUM | Set SitePerProcess in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: SitePerProcess
+    data: 1
+    type: dword
+  when: stig_ms_edge_235760_when | bool
+
+- name: V-235761 | MEDIUM | Set AuthSchemes in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: AuthSchemes
+    data: ntlm,negotiate
+    type: string
+  when: stig_ms_edge_235761_when | bool
+
+- name: V-235763 | MEDIUM | Set SmartScreenEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: SmartScreenEnabled
+    data: 1
+    type: dword
+  when: stig_ms_edge_235763_when | bool
+
+- name: V-235764 | MEDIUM | Set SmartScreenPuaEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: SmartScreenPuaEnabled
+    data: 1
+    type: dword
+  when: stig_ms_edge_235764_when | bool
+
+- name: V-235766 | MEDIUM | Set TrackingPrevention in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: TrackingPrevention
+    data: '{{ stig_ms_edge_235766_trackingprevention }}'
+    type: dword
+  when: stig_ms_edge_235766_when | bool
+
+- name: V-235767 | MEDIUM | Set PaymentMethodQueryEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: PaymentMethodQueryEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235767_when | bool
+
+- name: V-235768 | MEDIUM | Set AlternateErrorPagesEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: AlternateErrorPagesEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235768_when | bool
+
+- name: V-235769 | MEDIUM | Set UserFeedbackAllowed in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: UserFeedbackAllowed
+    data: 0
+    type: dword
+  when: stig_ms_edge_235769_when | bool
+
+- name: V-235770 | MEDIUM | Set EdgeCollectionsEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: EdgeCollectionsEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235770_when | bool
+
+- name: V-235771 | MEDIUM | Set ConfigureShare in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ConfigureShare
+    data: 1
+    type: dword
+  when: stig_ms_edge_235771_when | bool
+
+- name: V-235772 | MEDIUM | Set BrowserGuestModeEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: BrowserGuestModeEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235772_when | bool
+
+- name: V-235773 | MEDIUM | Set RelaunchNotification in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: RelaunchNotification
+    data: 2
+    type: dword
+  when: stig_ms_edge_235773_when | bool
+
+- name: V-235774 | MEDIUM | Set BuiltInDnsClientEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: BuiltInDnsClientEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_235774_when | bool
+
+- name: V-246736 | MEDIUM | Set QuicAllowed in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: QuicAllowed
+    data: 0
+    type: dword
+  when: stig_ms_edge_246736_when | bool
+
+- name: V-260465 | MEDIUM | Set VisualSearchEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: VisualSearchEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_260465_when | bool
+
+- name: V-260466 | MEDIUM | Set HubsSidebarEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: HubsSidebarEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_260466_when | bool
+
+- name: V-260467 | MEDIUM | Set DefaultCookieSetting in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: DefaultCookieSetting
+    data: 4
+    type: dword
+  when: stig_ms_edge_260467_when | bool
+
+- name: V-266981 | MEDIUM | Set ConfigureFriendlyURLFormat in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ConfigureFriendlyURLFormat
+    data: 1
+    type: dword
+  when: stig_ms_edge_266981_when | bool
+
+- name: V-279940 | MEDIUM | Set ComposeInlineEnabled in Edge
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: ComposeInlineEnabled
+    data: 0
+    type: dword
+  when: stig_ms_edge_279940_when | bool
+
+- name: 'V-283439 | MEDIUM | Set Computer Configuration/Administrative Templates/Microsoft Edge/Spell checking provided by Microsoft Editor must be set to Disabled. Use the Windows Registry Editor to navigate to the following key: HKLM\SOFTWARE\Policies\Microsoft\Edge If the value for MicrosoftEditorProofingEnabled is not set to REG_DWORD = 0, this is a finding. in Edge'
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+    name: 'Computer Configuration/Administrative Templates/Microsoft Edge/Spell checking provided by Microsoft Editor must be set to Disabled. Use the Windows Registry Editor to navigate to the following key: HKLM\SOFTWARE\Policies\Microsoft\Edge If the value for MicrosoftEditorProofingEnabled is not set to REG_DWORD = 0, this is a finding.'
+    data: 0
+    type: dword
+  when: stig_ms_edge_283439_when | bool

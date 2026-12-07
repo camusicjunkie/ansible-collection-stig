@@ -1,0 +1,23 @@
+- name: V-248524 | HIGH | Ensure fips_enabled contains "1"
+  ansible.builtin.lineinfile:
+    path: /proc/sys/crypto/fips_enabled
+    line: "1"
+    regexp: '#\s*1'
+  become: true
+  when: stig_oraclelinux_8_248524_when | bool
+
+- name: V-248575 | HIGH | Ensure dnf.conf contains "localpkg_gpgcheck =True"
+  ansible.builtin.lineinfile:
+    path: /etc/dnf/dnf.conf
+    line: localpkg_gpgcheck =True
+    regexp: '#\s*localpkg_gpgcheck\s*=\s*True'
+  become: true
+  when: stig_oraclelinux_8_248575_when | bool
+
+- name: V-248649 | HIGH | Ensure custom.conf contains "AutomaticLoginEnable=false"
+  ansible.builtin.lineinfile:
+    path: /etc/gdm/custom.conf
+    line: AutomaticLoginEnable=false
+    regexp: '#\s*AutomaticLoginEnable\s*=\s*false'
+  become: true
+  when: stig_oraclelinux_8_248649_when | bool

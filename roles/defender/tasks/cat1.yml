@@ -1,0 +1,30 @@
+- name: V-213426 | HIGH | Set PUAProtection in Windows Defender
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender
+    name: PUAProtection
+    data: 1
+    type: dword
+  when: stig_defender_213426_when | bool
+
+- name: V-213428 | HIGH | Remove DisableAntiSpyware from Windows Defender
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender
+    name: DisableAntiSpyware
+    state: absent
+  when: stig_defender_213428_when | bool
+
+- name: V-213452 | HIGH | Set ASSignatureDue in Signature Updates
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Signature Updates
+    name: ASSignatureDue
+    data: '{{ stig_defender_213452_assignaturedue }}'
+    type: dword
+  when: stig_defender_213452_when | bool
+
+- name: V-213453 | HIGH | Set AVSignatureDue in Signature Updates
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Policies\Microsoft\Windows Defender\Signature Updates
+    name: AVSignatureDue
+    data: '{{ stig_defender_213453_avsignaturedue }}'
+    type: dword
+  when: stig_defender_213453_when | bool

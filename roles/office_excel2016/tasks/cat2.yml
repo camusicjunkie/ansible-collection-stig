@@ -1,0 +1,327 @@
+- name: V-238155 | MEDIUM | Set excel.exe in FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238155_when | bool
+
+- name: V-238156 | MEDIUM | Set XL4Macros in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL4Macros
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238156_when | bool
+
+- name: V-238157 | MEDIUM | Set XL4Workbooks in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL4Workbooks
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238157_when | bool
+
+- name: V-238158 | MEDIUM | Set XL4Worksheets in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL4Worksheets
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238158_when | bool
+
+- name: V-238159 | MEDIUM | Set XL95Workbooks in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL95Workbooks
+    data: 5
+    type: dword
+  when: stig_office_excel2016_238159_when | bool
+
+- name: V-238160 | MEDIUM | Set XL9597WorkbooksandTemplates in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\office\16.0\excel\security\fileblock
+    name: XL9597WorkbooksandTemplates
+    data: 5
+    type: dword
+  when: stig_office_excel2016_238160_when | bool
+
+- name: V-238161 | MEDIUM | Set OpenInProtectedView in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: OpenInProtectedView
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238161_when | bool
+
+- name: V-238162 | MEDIUM | Set excel.exe in FEATURE_SAFE_BINDTOOBJECT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SAFE_BINDTOOBJECT
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238162_when | bool
+
+- name: V-238163 | MEDIUM | Set DifandSylkFiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: DifandSylkFiles
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238163_when | bool
+
+- name: V-238164 | MEDIUM | Set XL2Macros in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL2Macros
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238164_when | bool
+
+- name: V-238165 | MEDIUM | Set XL2Worksheets in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL2Worksheets
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238165_when | bool
+
+- name: V-238166 | MEDIUM | Set XL3Macros in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL3Macros
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238166_when | bool
+
+- name: V-238167 | MEDIUM | Set XL3Worksheets in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: XL3Worksheets
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238167_when | bool
+
+- name: V-238168 | MEDIUM | Set excel.exe in FEATURE_UNC_SAVEDFILECHECK
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238168_when | bool
+
+- name: V-238169 | MEDIUM | Set EnableOnLoad in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\filevalidation
+    name: EnableOnLoad
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238169_when | bool
+
+- name: V-238170 | MEDIUM | Set HtmlandXmlssFiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: HtmlandXmlssFiles
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238170_when | bool
+
+- name: V-238171 | MEDIUM | Set DisableInternetFilesInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\protectedview
+    name: DisableInternetFilesInPV
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238171_when | bool
+
+- name: V-238172 | MEDIUM | Set DBaseFiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\fileblock
+    name: DBaseFiles
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238172_when | bool
+
+- name: V-238173 | MEDIUM | Set excel.exe in FEATURE_VALIDATE_NAVIGATE_URL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238173_when | bool
+
+- name: V-238174 | MEDIUM | Set excel.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238174_when | bool
+
+- name: V-238175 | MEDIUM | Set excel.exe in FEATURE_ADDON_MANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238175_when | bool
+
+- name: V-238176 | MEDIUM | Set RequireAddinSig in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security
+    name: RequireAddinSig
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238176_when | bool
+
+- name: V-238177 | MEDIUM | Set excel.exe in FEATURE_WEBOC_POPUPMANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WEBOC_POPUPMANAGEMENT
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238177_when | bool
+
+- name: V-238178 | MEDIUM | Set NoTBPromptUnsignedAddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security
+    name: NoTBPromptUnsignedAddin
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238178_when | bool
+
+- name: V-238179 | MEDIUM | Set excel.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238179_when | bool
+
+- name: V-238180 | MEDIUM | Set AllLocationsDisabled in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\trusted locations
+    name: AllLocationsDisabled
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238180_when | bool
+
+- name: V-238181 | MEDIUM | Set AllowNetworkLocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\trusted locations
+    name: AllowNetworkLocations
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238181_when | bool
+
+- name: V-238182 | MEDIUM | Set DefaultFormat in options
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\options
+    name: DefaultFormat
+    data: '{{ stig_office_excel2016_238182_defaultformat }}'
+    type: dword
+  when: stig_office_excel2016_238182_when | bool
+
+- name: V-238183 | MEDIUM | Set ExcelBypassEncryptedMacroScan in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security
+    name: ExcelBypassEncryptedMacroScan
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238183_when | bool
+
+- name: V-238184 | MEDIUM | Set fGlobalSheet_37_1 in binaryoptions
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\options\binaryoptions
+    name: fGlobalSheet_37_1
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238184_when | bool
+
+- name: V-238185 | MEDIUM | Set AccessVBOM in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security
+    name: AccessVBOM
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238185_when | bool
+
+- name: V-238186 | MEDIUM | Set excel.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238186_when | bool
+
+- name: V-238187 | MEDIUM | Set excel.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: excel.exe
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238187_when | bool
+
+- name: V-238188 | MEDIUM | Set DisableUnsafeLocationsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\protectedview
+    name: DisableUnsafeLocationsInPV
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238188_when | bool
+
+- name: V-238189 | MEDIUM | Set openinprotectedview in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\filevalidation
+    name: openinprotectedview
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238189_when | bool
+
+- name: V-238190 | MEDIUM | Set DisableAttachmentsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\security\protectedview
+    name: DisableAttachmentsInPV
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238190_when | bool
+
+- name: V-238191 | MEDIUM | Set vbawarnings is REG_DWORD = 2, this is not a finding. Values of REG_DWORD = 3 or REG_DWORD = 4 are also acceptable. If the registry key does not exist or the value in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\excel\security
+    name: vbawarnings is REG_DWORD = 2, this is not a finding. Values of REG_DWORD = 3 or REG_DWORD = 4 are also acceptable. If the registry key does not exist or the value
+    data: 2
+    type: dword
+  when: stig_office_excel2016_238191_when | bool
+
+- name: V-238192 | MEDIUM | Set webservicefunctionwarnings in security
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\excel\security
+    name: webservicefunctionwarnings
+    data: '{{ stig_office_excel2016_238192_webservicefunctionwarnings }}'
+    type: dword
+  when: stig_office_excel2016_238192_when | bool
+
+- name: V-238193 | MEDIUM | Set extractdatadisableui in options
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\excel\options
+    name: extractdatadisableui
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238193_when | bool
+
+- name: V-238194 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_excel2016_238194_when | bool
+
+- name: V-238195 | MEDIUM | Set DisableIntranetCheck in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\excel\security\protectedview
+    name: DisableIntranetCheck
+    data: 0
+    type: dword
+  when: stig_office_excel2016_238195_when | bool

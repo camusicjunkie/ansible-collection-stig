@@ -1,0 +1,271 @@
+- name: V-238121 | MEDIUM | Set winword.exe in FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238121_when | bool
+
+- name: V-238122 | MEDIUM | Set OpenInProtectedView in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: OpenInProtectedView
+    data: 0
+    type: dword
+  when: stig_office_word2016_238122_when | bool
+
+- name: V-238123 | MEDIUM | Set winword.exe in FEATURE_SAFE_BINDTOOBJECT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_SAFE_BINDTOOBJECT
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238123_when | bool
+
+- name: V-238124 | MEDIUM | Set winword.exe in FEATURE_UNC_SAVEDFILECHECK
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238124_when | bool
+
+- name: V-238125 | MEDIUM | Set EnableOnLoad in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\filevalidation
+    name: EnableOnLoad
+    data: 1
+    type: dword
+  when: stig_office_word2016_238125_when | bool
+
+- name: V-238126 | MEDIUM | Set DisableInternetFilesInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\protectedview
+    name: DisableInternetFilesInPV
+    data: 0
+    type: dword
+  when: stig_office_word2016_238126_when | bool
+
+- name: V-238127 | MEDIUM | Set winword.exe in FEATURE_VALIDATE_NAVIGATE_URL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238127_when | bool
+
+- name: V-238128 | MEDIUM | Set winword.exe in FEATURE_WINDOW_RESTRICTIONS
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238128_when | bool
+
+- name: V-238129 | MEDIUM | Set winword.exe in FEATURE_ADDON_MANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238129_when | bool
+
+- name: V-238130 | MEDIUM | Set RequireAddinSig in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: RequireAddinSig
+    data: 1
+    type: dword
+  when: stig_office_word2016_238130_when | bool
+
+- name: V-238131 | MEDIUM | Set winword.exe in FEATURE_WEBOC_POPUPMANAGEMENT
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WEBOC_POPUPMANAGEMENT
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238131_when | bool
+
+- name: V-238132 | MEDIUM | Set NoTBPromptUnsignedAddin in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: NoTBPromptUnsignedAddin
+    data: 1
+    type: dword
+  when: stig_office_word2016_238132_when | bool
+
+- name: V-238133 | MEDIUM | Set winword.exe in FEATURE_RESTRICT_FILEDOWNLOAD
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238133_when | bool
+
+- name: V-238134 | MEDIUM | Set AllLocationsDisabled in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\trusted locations
+    name: AllLocationsDisabled
+    data: 1
+    type: dword
+  when: stig_office_word2016_238134_when | bool
+
+- name: V-238135 | MEDIUM | Set AllowNetworkLocations in trusted locations
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\trusted locations
+    name: AllowNetworkLocations
+    data: 0
+    type: dword
+  when: stig_office_word2016_238135_when | bool
+
+- name: V-238136 | MEDIUM | Set DefaultFormat in options
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\options
+    name: DefaultFormat
+    data: 1
+    type: dword
+  when: stig_office_word2016_238136_when | bool
+
+- name: V-238137 | MEDIUM | Set WordBypassEncryptedMacroScan in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: WordBypassEncryptedMacroScan
+    data: 0
+    type: dword
+  when: stig_office_word2016_238137_when | bool
+
+- name: V-238138 | MEDIUM | Set AccessVBOM in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: AccessVBOM
+    data: 0
+    type: dword
+  when: stig_office_word2016_238138_when | bool
+
+- name: V-238139 | MEDIUM | Set winword.exe in FEATURE_ZONE_ELEVATION
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238139_when | bool
+
+- name: V-238140 | MEDIUM | Set winword.exe in FEATURE_RESTRICT_ACTIVEXINSTALL
+  ansible.windows.win_regedit:
+    path: HKLM:\Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL
+    name: winword.exe
+    data: 1
+    type: dword
+  when: stig_office_word2016_238140_when | bool
+
+- name: V-238141 | MEDIUM | Set DisableUnsafeLocationsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\protectedview
+    name: DisableUnsafeLocationsInPV
+    data: 0
+    type: dword
+  when: stig_office_word2016_238141_when | bool
+
+- name: V-238142 | MEDIUM | Set openinprotectedview in filevalidation
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\security\filevalidation
+    name: openinprotectedview
+    data: 1
+    type: dword
+  when: stig_office_word2016_238142_when | bool
+
+- name: V-238143 | MEDIUM | Set DisableAttachmentsInPV in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\protectedview
+    name: DisableAttachmentsInPV
+    data: 0
+    type: dword
+  when: stig_office_word2016_238143_when | bool
+
+- name: V-238144 | MEDIUM | Set DontUpdateLinks in options
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\options
+    name: DontUpdateLinks
+    data: 1
+    type: dword
+  when: stig_office_word2016_238144_when | bool
+
+- name: V-238145 | MEDIUM | Set VBAWarnings in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: VBAWarnings
+    data: '{{ stig_office_word2016_238145_vbawarnings }}'
+    type: dword
+  when: stig_office_word2016_238145_when | bool
+
+- name: V-238146 | MEDIUM | Set useonline in translation
+  ansible.windows.win_regedit:
+    path: HKCU:\software\policies\Microsoft\office\16.0\common\research\translation
+    name: useonline
+    data: 0
+    type: dword
+  when: stig_office_word2016_238146_when | bool
+
+- name: V-238147 | MEDIUM | Set Word2Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word2Files
+    data: 2
+    type: dword
+  when: stig_office_word2016_238147_when | bool
+
+- name: V-238148 | MEDIUM | Set Word2000Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word2000Files
+    data: 5
+    type: dword
+  when: stig_office_word2016_238148_when | bool
+
+- name: V-238149 | MEDIUM | Set Word60Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word60Files
+    data: 2
+    type: dword
+  when: stig_office_word2016_238149_when | bool
+
+- name: V-238150 | MEDIUM | Set Word95Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word95Files
+    data: 5
+    type: dword
+  when: stig_office_word2016_238150_when | bool
+
+- name: V-238151 | MEDIUM | Set Word97Files in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: Word97Files
+    data: 5
+    type: dword
+  when: stig_office_word2016_238151_when | bool
+
+- name: V-238152 | MEDIUM | Set WordXPFiles in fileblock
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security\fileblock
+    name: WordXPFiles
+    data: 5
+    type: dword
+  when: stig_office_word2016_238152_when | bool
+
+- name: V-238153 | MEDIUM | Set blockcontentexecutionfrominternet in security
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\word\security
+    name: blockcontentexecutionfrominternet
+    data: 1
+    type: dword
+  when: stig_office_word2016_238153_when | bool
+
+- name: V-238154 | MEDIUM | Set DisableIntranetCheck in protectedview
+  ansible.windows.win_regedit:
+    path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\security\protectedview
+    name: DisableIntranetCheck
+    data: 0
+    type: dword
+  when: stig_office_word2016_238154_when | bool

@@ -1,0 +1,119 @@
+- name: V-253355 | LOW | Set EnableICMPRedirect in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+    name: EnableICMPRedirect
+    data: 0
+    type: dword
+  when: stig_client_11_253355_when | bool
+
+- name: V-253356 | LOW | Set NoNameReleaseOnDemand in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netbt\Parameters
+    name: NoNameReleaseOnDemand
+    data: 1
+    type: dword
+  when: stig_client_11_253356_when | bool
+
+- name: V-253384 | LOW | Set MSAOptional in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: MSAOptional
+    data: 1
+    type: dword
+  when: stig_client_11_253384_when | bool
+
+- name: V-253385 | LOW | Set DisableInventory in AppCompat
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat
+    name: DisableInventory
+    data: 1
+    type: dword
+  when: stig_client_11_253385_when | bool
+
+- name: V-253390 | LOW | Set DisableWindowsConsumerFeatures in CloudContent
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent
+    name: DisableWindowsConsumerFeatures
+    data: 1
+    type: dword
+  when: stig_client_11_253390_when | bool
+
+- name: V-253394 | LOW | DODownloadMode
+  when: stig_client_11_253394_when | bool
+  block:
+    - name: V-253394.a | LOW | Set DODownloadMode in DeliveryOptimization
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization
+        name: DODownloadMode
+        data: 0
+        type: dword
+    - name: V-253394.b | LOW | Set DODownloadMode in Config
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config
+        name: DODownloadMode
+        data: 0
+        type: dword
+
+- name: V-253397 | LOW | Set NoHeapTerminationOnCorruption in Explorer
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer
+    name: NoHeapTerminationOnCorruption
+    data: '{{ stig_client_11_253397_noheapterminationoncorruption }}'
+    type: dword
+  when: stig_client_11_253397_when | bool
+
+- name: V-253425 | LOW | Set DisableThirdPartySuggestions in CloudContent
+  ansible.windows.win_regedit:
+    path: HKCU:\SOFTWARE\Policies\Microsoft\Windows\CloudContent
+    name: DisableThirdPartySuggestions
+    data: 1
+    type: dword
+  when: stig_client_11_253425_when | bool
+
+- name: V-253441 | LOW | Set DisablePasswordChange in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: DisablePasswordChange
+    data: 0
+    type: dword
+  when: stig_client_11_253441_when | bool
+
+- name: V-253442 | LOW | Set MaximumPasswordAge in Parameters
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters
+    name: MaximumPasswordAge
+    data: '{{ stig_client_11_253442_maximumpasswordage }}'
+    type: dword
+  when: stig_client_11_253442_when | bool
+
+- name: V-253446 | LOW | Set LegalNoticeCaption in System
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: LegalNoticeCaption
+    data: '{{ stig_client_11_253446_legalnoticecaption }}'
+    type: string
+  when: stig_client_11_253446_when | bool
+
+- name: V-253447 | LOW | Set CachedLogonsCount in Winlogon
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon
+    name: CachedLogonsCount
+    data: '{{ stig_client_11_253447_cachedlogonscount }}'
+    type: string
+  when: stig_client_11_253447_when | bool
+
+- name: V-253467 | LOW | Set ProtectionMode in Session Manager
+  ansible.windows.win_regedit:
+    path: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager
+    name: ProtectionMode
+    data: 1
+    type: dword
+  when: stig_client_11_253467_when | bool
+
+- name: V-253477 | LOW | Set NoToastApplicationNotificationOnLockScreen in PushNotifications
+  ansible.windows.win_regedit:
+    path: HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications
+    name: NoToastApplicationNotificationOnLockScreen
+    data: 1
+    type: dword
+  when: stig_client_11_253477_when | bool
