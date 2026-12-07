@@ -154,8 +154,9 @@ revisions it was generated from.
 
 `pins.yml` names the converter and PowerStig revisions, and `stigs.yml` the STIGs to convert and
 their role names. A pull request that changes either regenerates `roles/` on a Windows runner and
-commits the result to the PR. A weekly job, which can also be run by hand, opens that PR when a
-newer converter or PowerStig release is out. Merging and tagging stay manual.
+commits the result to the PR. A weekly job, which can also be run by hand, moves the pins when a
+newer converter or PowerStig release is out, pushes the regenerated roles to `regenerate/pins` and
+opens an issue linking the PR to open from it. Opening the PR, merging and tagging stay manual.
 
 To regenerate locally on Windows with PowerShell 7 and git:
 
