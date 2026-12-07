@@ -31,6 +31,8 @@ $conversion = Get-Content -Path (Join-Path $root 'conversion.json') -Raw | Conve
     '| --- | --- | --- |'
     foreach ($roleName in $conversion.roles.Keys) {
         $role = $conversion.roles[$roleName]
-        '| `{0}` | {1} | {2} |' -f $roleName, $role.stig, $role.stig_version
+        # PowerStig names a revision 2.8; DISA calls it V2R8.
+        $major, $release = $role.stig_version -split '\.', 2
+        '| `{0}` | {1} | V{2}R{3} |' -f $roleName, $role.stig, $major, $release
     }
 ) -join "`n"
