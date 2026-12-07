@@ -60,13 +60,9 @@ Get-PinnedRepository -Pin $pins.powerstig -Path $powerStigPath -SparsePath 'sour
 
 $rolesPath = Join-Path $root 'roles'
 
-# A role whose STIG left stigs.yml goes with it, so roles/ never ships one nothing regenerates.
-foreach ($stale in Get-ChildItem -Path $rolesPath -Directory -ErrorAction Ignore) {
-    if ($stale.Name -notin $stigs.Values) {
-        Write-Warning "Removing roles/$($stale.Name): stigs.yml no longer lists it."
-        Remove-Item -Path $stale.FullName -Recurse -Force
-    }
-}
+# Nothing here is edited by hand, so every role is rebuilt whole: the converter writes its
+# scaffolding only into a role that does not exist yet, and a fix to it would never arrive.
+if (Test-Path -Path $rolesPath) { Remove-Item -Path $rolesPath -Recurse -Force }
 
 $roles = [ordered] @{}
 foreach ($stigName in $stigs.Keys) {
