@@ -1,7 +1,9 @@
 name: Regenerate
 
 # A PR that changes the pins or the STIG list gets the regenerated roles committed to it. The weekly
-# run and a manual run move the pins themselves and open that PR. Merging stays manual.
+# run and a manual run move the pins themselves, push the result to regenerate/pins and open an
+# issue linking the PR to open from it; the default token may not open a PR itself unless the repo
+# lets Actions create and approve PRs. Opening and merging the PR stay manual.
 on:
   pull_request:
     paths: [pins.yml, stigs.yml]
@@ -18,7 +20,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 concurrency:
   group: regenerate-${{ github.head_ref || github.ref }}
@@ -29,13 +31,14 @@ jobs:
     # A fork's PR gets no token that can push to it.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     outputs:
-      sha: ${{ steps.commit.outputs.sha || steps.pr.outputs.pull-request-head-sha }}
+      sha: ${{ steps.commit.outputs.sha }}
+      body: ${{ steps.pins.outputs.body }}
     defaults:
       run:
         shell: pwsh
     steps:
       # Commits made with the default token start no workflows, so CI is called below instead.
-      # A REGEN_TOKEN secret (a PAT with contents and pull-requests write) makes them start too.
+      # A REGEN_TOKEN secret (a PAT with contents write) makes them start too.
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.ref }}
@@ -53,29 +56,26 @@ jobs:
         if: github.event_name == 'pull_request' || steps.pins.outputs.changed == 'true'
         run: ./tools/Update-Collection.ps1
 
-      - name: Commit to the PR
+      # To the PR's own branch, or to regenerate/pins when the pins moved here.
+      - name: Commit
         id: commit
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || steps.pins.outputs.changed == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { 'Nothing changed.'; exit 0 }
-          git commit -m 'Regenerate the roles'
-          git push
-          "sha=$(git rev-parse HEAD)" >> $env:GITHUB_OUTPUT
 
-      - name: Open the PR
-        id: pr
-        if: steps.pins.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.REGEN_TOKEN || github.token }}
-          branch: regenerate/pins
-          commit-message: Move the pins and regenerate the roles
-          title: Move the pins and regenerate the roles
-          body: ${{ steps.pins.outputs.body }}
+          if ('${{ github.event_name }}' -eq 'pull_request') {
+              git commit -m 'Regenerate the roles'
+              git push
+          }
+          else {
+              git commit -m 'Move the pins and regenerate the roles'
+              git push --force origin HEAD:refs/heads/regenerate/pins
+          }
+          "sha=$(git rev-parse HEAD)" >> $env:GITHUB_OUTPUT
 
   check:
     needs: regenerate
@@ -83,3 +83,33 @@ jobs:
     uses: ./.github/workflows/ci.yml
     with:
       ref: ${{ needs.regenerate.outputs.sha }}
+
+  announce:
+    needs: [regenerate, check]
+    if: always() && github.event_name != 'pull_request' && needs.regenerate.outputs.sha != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the pin issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BODY: ${{ needs.regenerate.outputs.body }}
+          CHECK: ${{ needs.check.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMPARE: ${{ github.server_url }}/${{ github.repository }}/compare/main...regenerate/pins?expand=1
+        run: |
+          title='The pins moved: open the PR from regenerate/pins'
+          {
+            echo "$BODY"
+            echo
+            echo "CI on the regenerated roles: **$CHECK** ([run]($RUN))."
+            echo
+            echo "[Open the pull request]($COMPARE). Close this issue once it is merged."
+          } > "$RUNNER_TEMP/body.md"
+
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
