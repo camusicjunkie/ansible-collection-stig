@@ -39,7 +39,7 @@ $changes = [System.Collections.Generic.List[string]]::new()
 $lines = foreach ($line in Get-Content -Path $pinsPath) {
     if ($line -match '^(\w+):\s*$') { $section = $matches[1] }
 
-    $new = $wanted[$section]
+    $new = if ($section) { $wanted[$section] }
     if ($line -match '^(\s+ref:\s*)(\S+)\s*$' -and $new -and $new -ne $matches[2]) {
         $changes.Add(('- {0}: `{1}` to `{2}`' -f $section, $matches[2], $new))
         $line = $matches[1] + $new
