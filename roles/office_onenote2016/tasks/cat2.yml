@@ -77,4 +77,3 @@
     data: 1
     type: dword
   when: stig_office_onenote2016_238053_when | bool
-

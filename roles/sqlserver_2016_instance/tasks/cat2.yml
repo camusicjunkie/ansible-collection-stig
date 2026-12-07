@@ -1,7 +1,7 @@
 - name: Assert stig_sqlserver_2016_instance_instances names something
   ansible.builtin.assert:
     that:
-    - stig_sqlserver_2016_instance_instances | length > 0
+      - stig_sqlserver_2016_instance_instances | length > 0
     fail_msg: stig_sqlserver_2016_instance_instances is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
 
 - name: V-213939 | MEDIUM | Ensure the SQL script requirement is met
@@ -49,36 +49,36 @@
   when: stig_sqlserver_2016_instance_213943_when | bool
 
 - name: V-213954 | MEDIUM | Ensure the databases are absent
-  block:
-  - name: V-213954.a | MEDIUM | Ensure Pubs is absent
-    ansible.windows.win_dsc:
-      resource_name: SqlDatabase
-      InstanceName: '{{ item }}'
-      Name: Pubs
-      Ensure: Absent
-    loop: '{{ stig_sqlserver_2016_instance_instances }}'
-  - name: V-213954.b | MEDIUM | Ensure Northwind is absent
-    ansible.windows.win_dsc:
-      resource_name: SqlDatabase
-      InstanceName: '{{ item }}'
-      Name: Northwind
-      Ensure: Absent
-    loop: '{{ stig_sqlserver_2016_instance_instances }}'
-  - name: V-213954.c | MEDIUM | Ensure AdventureWorks is absent
-    ansible.windows.win_dsc:
-      resource_name: SqlDatabase
-      InstanceName: '{{ item }}'
-      Name: AdventureWorks
-      Ensure: Absent
-    loop: '{{ stig_sqlserver_2016_instance_instances }}'
-  - name: V-213954.d | MEDIUM | Ensure WorldwideImporters is absent
-    ansible.windows.win_dsc:
-      resource_name: SqlDatabase
-      InstanceName: '{{ item }}'
-      Name: WorldwideImporters
-      Ensure: Absent
-    loop: '{{ stig_sqlserver_2016_instance_instances }}'
   when: stig_sqlserver_2016_instance_213954_when | bool
+  block:
+    - name: V-213954.a | MEDIUM | Ensure Pubs is absent
+      ansible.windows.win_dsc:
+        resource_name: SqlDatabase
+        InstanceName: '{{ item }}'
+        Name: Pubs
+        Ensure: Absent
+      loop: '{{ stig_sqlserver_2016_instance_instances }}'
+    - name: V-213954.b | MEDIUM | Ensure Northwind is absent
+      ansible.windows.win_dsc:
+        resource_name: SqlDatabase
+        InstanceName: '{{ item }}'
+        Name: Northwind
+        Ensure: Absent
+      loop: '{{ stig_sqlserver_2016_instance_instances }}'
+    - name: V-213954.c | MEDIUM | Ensure AdventureWorks is absent
+      ansible.windows.win_dsc:
+        resource_name: SqlDatabase
+        InstanceName: '{{ item }}'
+        Name: AdventureWorks
+        Ensure: Absent
+      loop: '{{ stig_sqlserver_2016_instance_instances }}'
+    - name: V-213954.d | MEDIUM | Ensure WorldwideImporters is absent
+      ansible.windows.win_dsc:
+        resource_name: SqlDatabase
+        InstanceName: '{{ item }}'
+        Name: WorldwideImporters
+        Ensure: Absent
+      loop: '{{ stig_sqlserver_2016_instance_instances }}'
 
 - name: V-213957 | MEDIUM | Set xp_cmdshell to 0
   ansible.windows.win_dsc:
@@ -164,25 +164,25 @@
   when: stig_sqlserver_2016_instance_214014_when | bool
 
 - name: V-214029 | MEDIUM | Ensure the SQL script requirement is met
-  block:
-  - name: Assert the organization values for V-214029 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_sqlserver_2016_instance_214029_variablevalue | default("", true) | length > 0
-      fail_msg: V-214029 needs stig_sqlserver_2016_instance_214029_variablevalue set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-214029 | MEDIUM | Ensure the SQL script requirement is met
-    ansible.windows.win_dsc:
-      resource_name: SqlScriptQuery
-      Id: V-214029
-      InstanceName: '{{ item }}'
-      GetQuery: SELECT name FROM sys.server_principals WHERE TYPE = 'S' and name not like '%##%'
-      TestQuery: SELECT name FROM sys.server_principals WHERE TYPE = 'S' and name = 'sa'
-      SetQuery: alter login sa with name = [$(saAccountName)]
-      Variable:
-      - saAccountName={{ stig_sqlserver_2016_instance_214029_variablevalue }}
-    loop: '{{ stig_sqlserver_2016_instance_instances }}'
-    when: stig_sqlserver_2016_instance_214029_when | bool
   when: stig_sqlserver_2016_instance_214029_when | bool
+  block:
+    - name: Assert the organization values for V-214029 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_sqlserver_2016_instance_214029_variablevalue | default("", true) | length > 0
+        fail_msg: V-214029 needs stig_sqlserver_2016_instance_214029_variablevalue set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-214029 | MEDIUM | Ensure the SQL script requirement is met
+      ansible.windows.win_dsc:
+        resource_name: SqlScriptQuery
+        Id: V-214029
+        InstanceName: '{{ item }}'
+        GetQuery: SELECT name FROM sys.server_principals WHERE TYPE = 'S' and name not like '%##%'
+        TestQuery: SELECT name FROM sys.server_principals WHERE TYPE = 'S' and name = 'sa'
+        SetQuery: alter login sa with name = [$(saAccountName)]
+        Variable:
+          - saAccountName={{ stig_sqlserver_2016_instance_214029_variablevalue }}
+      loop: '{{ stig_sqlserver_2016_instance_instances }}'
+      when: stig_sqlserver_2016_instance_214029_when | bool
 
 - name: V-214034 | MEDIUM | Set filestream access level to 0
   ansible.windows.win_dsc:
@@ -273,4 +273,3 @@
     RestartService: true
   loop: '{{ stig_sqlserver_2016_instance_instances }}'
   when: stig_sqlserver_2016_instance_214043_when | bool
-

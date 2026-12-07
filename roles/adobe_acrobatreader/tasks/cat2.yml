@@ -125,4 +125,3 @@
     data: 1
     type: dword
   when: stig_adobe_acrobatreader_213193_when | bool
-

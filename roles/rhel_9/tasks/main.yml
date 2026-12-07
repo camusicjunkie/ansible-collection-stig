@@ -2,9 +2,9 @@
 - name: Check OS family and major version
   ansible.builtin.assert:
     that:
-    - ansible_facts['os_family'] == 'RedHat'
-    - ansible_facts['distribution'] is search('RedHat')
-    - ansible_facts['distribution_major_version'] == '9'
+      - ansible_facts['os_family'] == 'RedHat'
+      - ansible_facts['distribution'] is search('RedHat')
+      - ansible_facts['distribution_major_version'] == '9'
     success_msg: "{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_major_version'] }} is the detected operating system."
     fail_msg: |
       This role can only be run against RHEL 9.
@@ -25,4 +25,3 @@
   ansible.builtin.import_tasks: cat3.yml
   when: stig_rhel_9_cat3 | bool
   tags: cat3
-

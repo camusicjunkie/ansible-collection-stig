@@ -11,4 +11,3 @@
 # Declared here so tasks guarded on it also evaluate on Desktop Experience installs,
 # where the set_fact never runs and the variable would otherwise be undefined.
 stig_office_skype2016_server_core: false
-

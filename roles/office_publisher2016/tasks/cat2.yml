@@ -117,4 +117,3 @@
     data: 3
     type: dword
   when: stig_office_publisher2016_238496_when | bool
-

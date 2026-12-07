@@ -21,4 +21,3 @@
     data: 1
     type: dword
   when: stig_internetexplorer_11_223078_when | bool
-

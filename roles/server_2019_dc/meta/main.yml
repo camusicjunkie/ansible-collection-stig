@@ -5,6 +5,8 @@
 galaxy_info:
   role_name: server_2019_dc
   description: STIG hardening role for Windows Server 2019
+  author: PowerStigConverter
+  license: MIT
   min_ansible_version: "2.16"
   platforms:
     - name: Windows
@@ -14,4 +16,3 @@ galaxy_info:
 collections:
   - ansible.windows
   - community.windows
-

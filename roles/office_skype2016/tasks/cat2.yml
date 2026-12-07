@@ -21,4 +21,3 @@
     data: 1
     type: dword
   when: stig_office_skype2016_238107_when | bool
-

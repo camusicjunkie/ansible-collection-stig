@@ -1,7 +1,7 @@
 - name: Assert stig_sqlserver_2022_instance_instances names something
   ansible.builtin.assert:
     that:
-    - stig_sqlserver_2022_instance_instances | length > 0
+      - stig_sqlserver_2022_instance_instances | length > 0
     fail_msg: stig_sqlserver_2022_instance_instances is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
 
 - name: V-271272 | MEDIUM | Ensure the SQL script requirement is met
@@ -70,24 +70,24 @@
   when: stig_sqlserver_2022_instance_271375_when | bool
 
 - name: V-271400 | MEDIUM | Ensure the SqlLogin logins enforce the password policy
-  block:
-  - name: Assert the organization values for V-271400 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_sqlserver_2022_instance_271400_logins | default("", true) | length > 0
-      fail_msg: V-271400 needs stig_sqlserver_2022_instance_271400_logins set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-271400 | MEDIUM | Ensure the SqlLogin logins enforce the password policy
-    ansible.windows.win_dsc:
-      resource_name: SqlLogin
-      InstanceName: '{{ item.0 }}'
-      Name: '{{ item.1 }}'
-      LoginType: SqlLogin
-      LoginPasswordPolicyEnforced: true
-      LoginPasswordExpirationEnabled: true
-      LoginMustChangePassword: false
-    loop: '{{ stig_sqlserver_2022_instance_instances | product(stig_sqlserver_2022_instance_271400_logins) | list }}'
-    when: stig_sqlserver_2022_instance_271400_when | bool
   when: stig_sqlserver_2022_instance_271400_when | bool
+  block:
+    - name: Assert the organization values for V-271400 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_sqlserver_2022_instance_271400_logins | default("", true) | length > 0
+        fail_msg: V-271400 needs stig_sqlserver_2022_instance_271400_logins set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-271400 | MEDIUM | Ensure the SqlLogin logins enforce the password policy
+      ansible.windows.win_dsc:
+        resource_name: SqlLogin
+        InstanceName: '{{ item.0 }}'
+        Name: '{{ item.1 }}'
+        LoginType: SqlLogin
+        LoginPasswordPolicyEnforced: true
+        LoginPasswordExpirationEnabled: true
+        LoginMustChangePassword: false
+      loop: '{{ stig_sqlserver_2022_instance_instances | product(stig_sqlserver_2022_instance_271400_logins) | list }}'
+      when: stig_sqlserver_2022_instance_271400_when | bool
 
 - name: V-274444 | MEDIUM | Ensure the SQL script requirement is met
   ansible.windows.win_dsc:
@@ -140,4 +140,3 @@
     RestartService: true
   loop: '{{ stig_sqlserver_2022_instance_instances }}'
   when: stig_sqlserver_2022_instance_274452_when | bool
-

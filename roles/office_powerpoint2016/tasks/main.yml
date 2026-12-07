@@ -2,8 +2,8 @@
 - name: Check OS version and family
   ansible.builtin.assert:
     that:
-    - ansible_facts['os_family'] == 'Windows'
-    - ansible_facts['distribution'] is search('Microsoft Windows')
+      - ansible_facts['os_family'] == 'Windows'
+      - ansible_facts['distribution'] is search('Microsoft Windows')
     success_msg: "{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_major_version'] }} is the detected operating system."
     fail_msg: |
       This role can only be run against Windows editions.
@@ -36,4 +36,3 @@
   ansible.builtin.import_tasks: cat3.yml
   when: stig_office_powerpoint2016_cat3 | bool
   tags: cat3
-

@@ -5,4 +5,3 @@
     data: tls1.2
     type: string
   when: stig_firefox_251546_when | bool
-

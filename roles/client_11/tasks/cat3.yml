@@ -39,20 +39,20 @@
   when: stig_client_11_253390_when | bool
 
 - name: V-253394 | LOW | DODownloadMode
-  block:
-  - name: V-253394.a | LOW | Set DODownloadMode in DeliveryOptimization
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization
-      name: DODownloadMode
-      data: 0
-      type: dword
-  - name: V-253394.b | LOW | Set DODownloadMode in Config
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config
-      name: DODownloadMode
-      data: 0
-      type: dword
   when: stig_client_11_253394_when | bool
+  block:
+    - name: V-253394.a | LOW | Set DODownloadMode in DeliveryOptimization
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization
+        name: DODownloadMode
+        data: 0
+        type: dword
+    - name: V-253394.b | LOW | Set DODownloadMode in Config
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config
+        name: DODownloadMode
+        data: 0
+        type: dword
 
 - name: V-253397 | LOW | Set NoHeapTerminationOnCorruption in Explorer
   ansible.windows.win_regedit:
@@ -117,4 +117,3 @@
     data: 1
     type: dword
   when: stig_client_11_253477_when | bool
-

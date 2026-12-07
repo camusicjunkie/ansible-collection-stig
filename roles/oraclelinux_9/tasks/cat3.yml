@@ -29,4 +29,3 @@
     regexp: '#\s*GRUB_CMDLINE_LINUX\s*=\s*"pti\s*=\s*on"'
   become: true
   when: stig_oraclelinux_9_271735_when | bool
-

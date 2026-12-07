@@ -5,4 +5,3 @@
     data: 1
     type: dword
   when: stig_office_365proplus_223285_when | bool
-

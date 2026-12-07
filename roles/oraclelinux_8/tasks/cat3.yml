@@ -55,34 +55,34 @@
   when: stig_oraclelinux_8_248826_when | bool
 
 - name: V-248832 | LOW | false
-  block:
-  - name: V-248832.a | LOW | Ensure false contains "install tipc /bin/false"
-    ansible.builtin.lineinfile:
-      path: /bin/false
-      line: install tipc /bin/false
-      regexp: '#\s*install\s*tipc\s*/bin/false'
-    become: true
   when: stig_oraclelinux_8_248832_when | bool
+  block:
+    - name: V-248832.a | LOW | Ensure false contains "install tipc /bin/false"
+      ansible.builtin.lineinfile:
+        path: /bin/false
+        line: install tipc /bin/false
+        regexp: '#\s*install\s*tipc\s*/bin/false'
+      become: true
 
 - name: V-248833 | LOW | false
-  block:
-  - name: V-248833.a | LOW | Ensure false contains "install cramfs /bin/false"
-    ansible.builtin.lineinfile:
-      path: /bin/false
-      line: install cramfs /bin/false
-      regexp: '#\s*install\s*cramfs\s*/bin/false'
-    become: true
   when: stig_oraclelinux_8_248833_when | bool
+  block:
+    - name: V-248833.a | LOW | Ensure false contains "install cramfs /bin/false"
+      ansible.builtin.lineinfile:
+        path: /bin/false
+        line: install cramfs /bin/false
+        regexp: '#\s*install\s*cramfs\s*/bin/false'
+      become: true
 
 - name: V-248834 | LOW | false
-  block:
-  - name: V-248834.a | LOW | Ensure false contains "install firewire-core /bin/false"
-    ansible.builtin.lineinfile:
-      path: /bin/false
-      line: install firewire-core /bin/false
-      regexp: '#\s*install\s*firewire-core\s*/bin/false'
-    become: true
   when: stig_oraclelinux_8_248834_when | bool
+  block:
+    - name: V-248834.a | LOW | Ensure false contains "install firewire-core /bin/false"
+      ansible.builtin.lineinfile:
+        path: /bin/false
+        line: install firewire-core /bin/false
+        regexp: '#\s*install\s*firewire-core\s*/bin/false'
+      become: true
 
 - name: V-248897 | LOW | Ensure aide.conf contains "VarFile = OwnerMode+n+l+X+acl"
   ansible.builtin.lineinfile:
@@ -91,4 +91,3 @@
     regexp: '#\s*VarFile\s*=\s*OwnerMode+n+l+X+acl'
   become: true
   when: stig_oraclelinux_8_248897_when | bool
-

@@ -16,24 +16,24 @@ stig_server_2025_278118_allowbasicauthinclear: 0
 stig_server_2025_278122_safeforscripting: 0
 stig_server_2025_278181_cachedlogonscount: 4
 stig_server_2025_278184_deny_access_to_this_computer_from_the_network: [Enterprise Admins, Domain Admins, Local account and member of Administrators group, Guests]
-stig_server_2025_278192_a_store_location: 
-stig_server_2025_278192_a_store_name: 
-stig_server_2025_278192_b_store_location: 
-stig_server_2025_278192_b_store_name: 
-stig_server_2025_278192_c_store_location: 
-stig_server_2025_278192_c_store_name: 
-stig_server_2025_278192_d_store_location: 
-stig_server_2025_278192_d_store_name: 
-stig_server_2025_278193_a_store_location: 
-stig_server_2025_278193_a_store_name: 
-stig_server_2025_278193_b_store_location: 
-stig_server_2025_278193_b_store_name: 
-stig_server_2025_278194_a_store_location: 
-stig_server_2025_278194_a_store_name: 
-stig_server_2025_278194_b_store_location: 
-stig_server_2025_278194_b_store_name: 
-stig_server_2025_278197_accounts_rename_administrator_account: 
-stig_server_2025_278198_accounts_rename_guest_account: 
+stig_server_2025_278192_a_store_location:
+stig_server_2025_278192_a_store_name:
+stig_server_2025_278192_b_store_location:
+stig_server_2025_278192_b_store_name:
+stig_server_2025_278192_c_store_location:
+stig_server_2025_278192_c_store_name:
+stig_server_2025_278192_d_store_location:
+stig_server_2025_278192_d_store_name:
+stig_server_2025_278193_a_store_location:
+stig_server_2025_278193_a_store_name:
+stig_server_2025_278193_b_store_location:
+stig_server_2025_278193_b_store_name:
+stig_server_2025_278194_a_store_location:
+stig_server_2025_278194_a_store_name:
+stig_server_2025_278194_b_store_location:
+stig_server_2025_278194_b_store_name:
+stig_server_2025_278197_accounts_rename_administrator_account:
+stig_server_2025_278198_accounts_rename_guest_account:
 stig_server_2025_278204_maximumpasswordage: 15
 stig_server_2025_278206_inactivitytimeoutsecs: 900
 stig_server_2025_278207_legalnoticetext: 'You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.  By using this IS (which includes any device attached to this IS), you consent to the following conditions:  -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.  -At any time, the USG may inspect and seize data stored on this IS.  -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.  -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.  -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.'

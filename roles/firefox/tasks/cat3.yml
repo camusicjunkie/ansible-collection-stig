@@ -13,4 +13,3 @@
     data: block-audio-video
     type: string
   when: stig_firefox_251565_when | bool
-

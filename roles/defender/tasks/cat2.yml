@@ -499,4 +499,3 @@
     data: 2
     type: dword
   when: stig_defender_278863_when | bool
-

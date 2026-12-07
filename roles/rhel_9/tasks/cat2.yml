@@ -15,6 +15,7 @@
       -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
 
       -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+    mode: "0644"
   become: true
   when: stig_rhel_9_257779_when | bool
 
@@ -43,71 +44,71 @@
   when: stig_rhel_9_257794_when | bool
 
 - name: V-257939 | MEDIUM | firewalld.conf
-  block:
-  - name: V-257939.a | MEDIUM | Ensure firewalld.conf contains "# FirewallBackend"
-    ansible.builtin.lineinfile:
-      path: /etc/firewalld/firewalld.conf
-      line: '# FirewallBackend'
-      regexp: '#\s*#\s*FirewallBackend'
-    become: true
-  - name: V-257939.b | MEDIUM | Ensure firewalld.conf contains "FirewallBackend=nftables"
-    ansible.builtin.lineinfile:
-      path: /etc/firewalld/firewalld.conf
-      line: FirewallBackend=nftables
-      regexp: '#\s*FirewallBackend\s*=\s*nftables'
-    become: true
   when: stig_rhel_9_257939_when | bool
+  block:
+    - name: V-257939.a | MEDIUM | Ensure firewalld.conf contains "# FirewallBackend"
+      ansible.builtin.lineinfile:
+        path: /etc/firewalld/firewalld.conf
+        line: '# FirewallBackend'
+        regexp: '#\s*#\s*FirewallBackend'
+      become: true
+    - name: V-257939.b | MEDIUM | Ensure firewalld.conf contains "FirewallBackend=nftables"
+      ansible.builtin.lineinfile:
+        path: /etc/firewalld/firewalld.conf
+        line: FirewallBackend=nftables
+        regexp: '#\s*FirewallBackend\s*=\s*nftables'
+      become: true
 
 - name: V-257945 | MEDIUM | chrony.conf
+  when: stig_rhel_9_257945_when | bool
   block:
-  - name: V-257945.a | MEDIUM | Ensure chrony.conf contains "{{ stig_rhel_9_257945_a_containsline }}"
-    block:
-    - name: Assert the organization values for V-257945.a have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_rhel_9_257945_a_containsline | default("", true) | length > 0
-        - stig_rhel_9_257945_a_doesnotcontainpattern | default("", true) | length > 0
-        fail_msg: V-257945.a needs stig_rhel_9_257945_a_containsline, stig_rhel_9_257945_a_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
     - name: V-257945.a | MEDIUM | Ensure chrony.conf contains "{{ stig_rhel_9_257945_a_containsline }}"
+      block:
+        - name: Assert the organization values for V-257945.a have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_rhel_9_257945_a_containsline | default("", true) | length > 0
+              - stig_rhel_9_257945_a_doesnotcontainpattern | default("", true) | length > 0
+            fail_msg: V-257945.a needs stig_rhel_9_257945_a_containsline, stig_rhel_9_257945_a_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: V-257945.a | MEDIUM | Ensure chrony.conf contains "{{ stig_rhel_9_257945_a_containsline }}"
+          ansible.builtin.lineinfile:
+            path: /etc/chrony.conf
+            line: '{{ stig_rhel_9_257945_a_containsline }}'
+            regexp: '{{ stig_rhel_9_257945_a_doesnotcontainpattern }}'
+          become: true
+    - name: V-257945.b | MEDIUM | Ensure chrony.conf contains "server 0.us.pool.ntp.mil"
       ansible.builtin.lineinfile:
         path: /etc/chrony.conf
-        line: '{{ stig_rhel_9_257945_a_containsline }}'
-        regexp: '{{ stig_rhel_9_257945_a_doesnotcontainpattern }}'
+        line: server 0.us.pool.ntp.mil
+        regexp: '#\s*server\s*0.us.pool.ntp.mil'
       become: true
-  - name: V-257945.b | MEDIUM | Ensure chrony.conf contains "server 0.us.pool.ntp.mil"
-    ansible.builtin.lineinfile:
-      path: /etc/chrony.conf
-      line: server 0.us.pool.ntp.mil
-      regexp: '#\s*server\s*0.us.pool.ntp.mil'
-    become: true
-  when: stig_rhel_9_257945_when | bool
 
 - name: V-258039 | MEDIUM | false
-  block:
-  - name: V-258039.a | MEDIUM | Ensure false contains "install bluetooth /bin/false"
-    ansible.builtin.lineinfile:
-      path: /bin/false
-      line: install bluetooth /bin/false
-      regexp: '#\s*install\s*bluetooth\s*/bin/false'
-    become: true
   when: stig_rhel_9_258039_when | bool
+  block:
+    - name: V-258039.a | MEDIUM | Ensure false contains "install bluetooth /bin/false"
+      ansible.builtin.lineinfile:
+        path: /bin/false
+        line: install bluetooth /bin/false
+        regexp: '#\s*install\s*bluetooth\s*/bin/false'
+      become: true
 
 - name: V-258049 | MEDIUM | Ensure useradd contains "{{ stig_rhel_9_258049_containsline }}"
-  block:
-  - name: Assert the organization values for V-258049 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_rhel_9_258049_containsline | default("", true) | length > 0
-      - stig_rhel_9_258049_doesnotcontainpattern | default("", true) | length > 0
-      fail_msg: V-258049 needs stig_rhel_9_258049_containsline, stig_rhel_9_258049_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-258049 | MEDIUM | Ensure useradd contains "{{ stig_rhel_9_258049_containsline }}"
-    ansible.builtin.lineinfile:
-      path: /etc/default/useradd
-      line: '{{ stig_rhel_9_258049_containsline }}'
-      regexp: '{{ stig_rhel_9_258049_doesnotcontainpattern }}'
-    become: true
-    when: stig_rhel_9_258049_when | bool
   when: stig_rhel_9_258049_when | bool
+  block:
+    - name: Assert the organization values for V-258049 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_rhel_9_258049_containsline | default("", true) | length > 0
+          - stig_rhel_9_258049_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-258049 needs stig_rhel_9_258049_containsline, stig_rhel_9_258049_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-258049 | MEDIUM | Ensure useradd contains "{{ stig_rhel_9_258049_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/default/useradd
+        line: '{{ stig_rhel_9_258049_containsline }}'
+        regexp: '{{ stig_rhel_9_258049_doesnotcontainpattern }}'
+      become: true
+      when: stig_rhel_9_258049_when | bool
 
 - name: V-258055 | MEDIUM | Ensure faillock.conf contains "even_deny_root"
   ansible.builtin.lineinfile:
@@ -118,21 +119,21 @@
   when: stig_rhel_9_258055_when | bool
 
 - name: V-258056 | MEDIUM | Ensure faillock.conf contains "{{ stig_rhel_9_258056_containsline }}"
-  block:
-  - name: Assert the organization values for V-258056 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_rhel_9_258056_containsline | default("", true) | length > 0
-      - stig_rhel_9_258056_doesnotcontainpattern | default("", true) | length > 0
-      fail_msg: V-258056 needs stig_rhel_9_258056_containsline, stig_rhel_9_258056_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-258056 | MEDIUM | Ensure faillock.conf contains "{{ stig_rhel_9_258056_containsline }}"
-    ansible.builtin.lineinfile:
-      path: /etc/security/faillock.conf
-      line: '{{ stig_rhel_9_258056_containsline }}'
-      regexp: '{{ stig_rhel_9_258056_doesnotcontainpattern }}'
-    become: true
-    when: stig_rhel_9_258056_when | bool
   when: stig_rhel_9_258056_when | bool
+  block:
+    - name: Assert the organization values for V-258056 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_rhel_9_258056_containsline | default("", true) | length > 0
+          - stig_rhel_9_258056_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-258056 needs stig_rhel_9_258056_containsline, stig_rhel_9_258056_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-258056 | MEDIUM | Ensure faillock.conf contains "{{ stig_rhel_9_258056_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/security/faillock.conf
+        line: '{{ stig_rhel_9_258056_containsline }}'
+        regexp: '{{ stig_rhel_9_258056_doesnotcontainpattern }}'
+      become: true
+      when: stig_rhel_9_258056_when | bool
 
 - name: V-258057 | MEDIUM | Ensure faillock.conf contains "unlock_time = 0"
   ansible.builtin.lineinfile:
@@ -151,21 +152,21 @@
   when: stig_rhel_9_258060_when | bool
 
 - name: V-258068 | MEDIUM | Ensure tmout.sh contains "{{ stig_rhel_9_258068_containsline }}"
-  block:
-  - name: Assert the organization values for V-258068 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_rhel_9_258068_containsline | default("", true) | length > 0
-      - stig_rhel_9_258068_doesnotcontainpattern | default("", true) | length > 0
-      fail_msg: V-258068 needs stig_rhel_9_258068_containsline, stig_rhel_9_258068_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-258068 | MEDIUM | Ensure tmout.sh contains "{{ stig_rhel_9_258068_containsline }}"
-    ansible.builtin.lineinfile:
-      path: /etc/profile.d/tmout.sh
-      line: '{{ stig_rhel_9_258068_containsline }}'
-      regexp: '{{ stig_rhel_9_258068_doesnotcontainpattern }}'
-    become: true
-    when: stig_rhel_9_258068_when | bool
   when: stig_rhel_9_258068_when | bool
+  block:
+    - name: Assert the organization values for V-258068 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_rhel_9_258068_containsline | default("", true) | length > 0
+          - stig_rhel_9_258068_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-258068 needs stig_rhel_9_258068_containsline, stig_rhel_9_258068_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-258068 | MEDIUM | Ensure tmout.sh contains "{{ stig_rhel_9_258068_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/profile.d/tmout.sh
+        line: '{{ stig_rhel_9_258068_containsline }}'
+        regexp: '{{ stig_rhel_9_258068_doesnotcontainpattern }}'
+      become: true
+      when: stig_rhel_9_258068_when | bool
 
 - name: V-258070 | MEDIUM | Ensure faillock.conf contains "audit"
   ansible.builtin.lineinfile:
@@ -184,20 +185,20 @@
   when: stig_rhel_9_258074_when | bool
 
 - name: V-258080 | MEDIUM | faillock
-  block:
-  - name: V-258080.c | MEDIUM | Ensure faillock contains "$ ls -Zd /var/log/faillock"
-    ansible.builtin.lineinfile:
-      path: /var/log/faillock
-      line: $ ls -Zd /var/log/faillock
-      regexp: '#\s*$\s*ls\s*-Zd\s*/var/log/faillock'
-    become: true
-  - name: V-258080.d | MEDIUM | Ensure faillock contains "unconfined_u:object_r:faillog_t:s0 /var/log/faillock"
-    ansible.builtin.lineinfile:
-      path: /var/log/faillock
-      line: unconfined_u:object_r:faillog_t:s0 /var/log/faillock
-      regexp: '#\s*unconfined_u:object_r:faillog_t:s0\s*/var/log/faillock'
-    become: true
   when: stig_rhel_9_258080_when | bool
+  block:
+    - name: V-258080.c | MEDIUM | Ensure faillock contains "$ ls -Zd /var/log/faillock"
+      ansible.builtin.lineinfile:
+        path: /var/log/faillock
+        line: $ ls -Zd /var/log/faillock
+        regexp: '#\s*$\s*ls\s*-Zd\s*/var/log/faillock'
+      become: true
+    - name: V-258080.d | MEDIUM | Ensure faillock contains "unconfined_u:object_r:faillog_t:s0 /var/log/faillock"
+      ansible.builtin.lineinfile:
+        path: /var/log/faillock
+        line: unconfined_u:object_r:faillog_t:s0 /var/log/faillock
+        regexp: '#\s*unconfined_u:object_r:faillog_t:s0\s*/var/log/faillock'
+      become: true
 
 - name: V-258088 | MEDIUM | Ensure su contains "auth required pam_wheel.so use_uid"
   ansible.builtin.lineinfile:
@@ -240,21 +241,21 @@
   when: stig_rhel_9_258154_when | bool
 
 - name: V-258156 | MEDIUM | Ensure auditd.conf contains "{{ stig_rhel_9_258156_containsline }}"
-  block:
-  - name: Assert the organization values for V-258156 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_rhel_9_258156_containsline | default("", true) | length > 0
-      - stig_rhel_9_258156_doesnotcontainpattern | default("", true) | length > 0
-      fail_msg: V-258156 needs stig_rhel_9_258156_containsline, stig_rhel_9_258156_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-258156 | MEDIUM | Ensure auditd.conf contains "{{ stig_rhel_9_258156_containsline }}"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/auditd.conf
-      line: '{{ stig_rhel_9_258156_containsline }}'
-      regexp: '{{ stig_rhel_9_258156_doesnotcontainpattern }}'
-    become: true
-    when: stig_rhel_9_258156_when | bool
   when: stig_rhel_9_258156_when | bool
+  block:
+    - name: Assert the organization values for V-258156 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_rhel_9_258156_containsline | default("", true) | length > 0
+          - stig_rhel_9_258156_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-258156 needs stig_rhel_9_258156_containsline, stig_rhel_9_258156_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-258156 | MEDIUM | Ensure auditd.conf contains "{{ stig_rhel_9_258156_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/auditd.conf
+        line: '{{ stig_rhel_9_258156_containsline }}'
+        regexp: '{{ stig_rhel_9_258156_doesnotcontainpattern }}'
+      become: true
+      when: stig_rhel_9_258156_when | bool
 
 - name: V-258158 | MEDIUM | Ensure auditd.conf contains "admin_space_left = 5%"
   ansible.builtin.lineinfile:
@@ -289,21 +290,21 @@
   when: stig_rhel_9_258162_when | bool
 
 - name: V-258163 | MEDIUM | Ensure auditd.conf contains "{{ stig_rhel_9_258163_containsline }}"
-  block:
-  - name: Assert the organization values for V-258163 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_rhel_9_258163_containsline | default("", true) | length > 0
-      - stig_rhel_9_258163_doesnotcontainpattern | default("", true) | length > 0
-      fail_msg: V-258163 needs stig_rhel_9_258163_containsline, stig_rhel_9_258163_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-258163 | MEDIUM | Ensure auditd.conf contains "{{ stig_rhel_9_258163_containsline }}"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/auditd.conf
-      line: '{{ stig_rhel_9_258163_containsline }}'
-      regexp: '{{ stig_rhel_9_258163_doesnotcontainpattern }}'
-    become: true
-    when: stig_rhel_9_258163_when | bool
   when: stig_rhel_9_258163_when | bool
+  block:
+    - name: Assert the organization values for V-258163 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_rhel_9_258163_containsline | default("", true) | length > 0
+          - stig_rhel_9_258163_doesnotcontainpattern | default("", true) | length > 0
+        fail_msg: V-258163 needs stig_rhel_9_258163_containsline, stig_rhel_9_258163_doesnotcontainpattern set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-258163 | MEDIUM | Ensure auditd.conf contains "{{ stig_rhel_9_258163_containsline }}"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/auditd.conf
+        line: '{{ stig_rhel_9_258163_containsline }}'
+        regexp: '{{ stig_rhel_9_258163_doesnotcontainpattern }}'
+      become: true
+      when: stig_rhel_9_258163_when | bool
 
 - name: V-258164 | MEDIUM | Ensure auditd.conf contains "local_events = yes"
   ansible.builtin.lineinfile:
@@ -314,40 +315,40 @@
   when: stig_rhel_9_258164_when | bool
 
 - name: V-258165 | MEDIUM | audit.log
-  block:
-  - name: V-258165.b | MEDIUM | Ensure audit.log contains "log_file = /var/log/audit/audit.log"
-    ansible.builtin.lineinfile:
-      path: /var/log/audit/audit.log
-      line: log_file = /var/log/audit/audit.log
-      regexp: '#\s*log_file\s*=\s*/var/log/audit/audit.log'
-    become: true
-  - name: V-258165.e | MEDIUM | Ensure audit.log contains "root /var/log/audit/audit.log"
-    ansible.builtin.lineinfile:
-      path: /var/log/audit/audit.log
-      line: root /var/log/audit/audit.log
-      regexp: '#\s*root\s*/var/log/audit/audit.log'
-    become: true
   when: stig_rhel_9_258165_when | bool
+  block:
+    - name: V-258165.b | MEDIUM | Ensure audit.log contains "log_file = /var/log/audit/audit.log"
+      ansible.builtin.lineinfile:
+        path: /var/log/audit/audit.log
+        line: log_file = /var/log/audit/audit.log
+        regexp: '#\s*log_file\s*=\s*/var/log/audit/audit.log'
+      become: true
+    - name: V-258165.e | MEDIUM | Ensure audit.log contains "root /var/log/audit/audit.log"
+      ansible.builtin.lineinfile:
+        path: /var/log/audit/audit.log
+        line: root /var/log/audit/audit.log
+        regexp: '#\s*root\s*/var/log/audit/audit.log'
+      become: true
 
 - name: V-258166 | MEDIUM | audit
-  block:
-  - name: V-258166.d | MEDIUM | Ensure audit contains "root /var/log/audit"
-    ansible.builtin.lineinfile:
-      path: /var/log/audit
-      line: root /var/log/audit
-      regexp: '#\s*root\s*/var/log/audit'
-    become: true
   when: stig_rhel_9_258166_when | bool
+  block:
+    - name: V-258166.d | MEDIUM | Ensure audit contains "root /var/log/audit"
+      ansible.builtin.lineinfile:
+        path: /var/log/audit
+        line: root /var/log/audit
+        regexp: '#\s*root\s*/var/log/audit'
+      become: true
 
 - name: V-258167 | MEDIUM | audit.log
-  block:
-  - name: V-258167.d | MEDIUM | Ensure audit.log contains "600 /var/log/audit/audit.log"
-    ansible.builtin.lineinfile:
-      path: /var/log/audit/audit.log
-      line: 600 /var/log/audit/audit.log
-      regexp: '#\s*600\s*/var/log/audit/audit.log'
-    become: true
   when: stig_rhel_9_258167_when | bool
+  block:
+    - name: V-258167.d | MEDIUM | Ensure audit.log contains "600 /var/log/audit/audit.log"
+      ansible.builtin.lineinfile:
+        path: /var/log/audit/audit.log
+        line: 600 /var/log/audit/audit.log
+        regexp: '#\s*600\s*/var/log/audit/audit.log'
+      become: true
 
 - name: V-258168 | MEDIUM | Ensure auditd.conf contains "freq = 100"
   ansible.builtin.lineinfile:
@@ -374,92 +375,92 @@
   when: stig_rhel_9_258170_when | bool
 
 - name: V-258176 | MEDIUM | audit.rules
-  block:
-  - name: V-258176.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*execve\s*-C\s*uid!\s*=\s*euid\s*-F\s*euid\s*=\s*0\s*-k\s*execpriv'
-    become: true
-  - name: V-258176.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*execve\s*-C\s*uid!\s*=\s*euid\s*-F\s*euid\s*=\s*0\s*-k\s*execpriv'
-    become: true
-  - name: V-258176.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*execve\s*-C\s*gid!\s*=\s*egid\s*-F\s*egid\s*=\s*0\s*-k\s*execpriv'
-    become: true
-  - name: V-258176.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*execve\s*-C\s*gid!\s*=\s*egid\s*-F\s*egid\s*=\s*0\s*-k\s*execpriv'
-    become: true
   when: stig_rhel_9_258176_when | bool
+  block:
+    - name: V-258176.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*execve\s*-C\s*uid!\s*=\s*euid\s*-F\s*euid\s*=\s*0\s*-k\s*execpriv'
+      become: true
+    - name: V-258176.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*execve\s*-C\s*uid!\s*=\s*euid\s*-F\s*euid\s*=\s*0\s*-k\s*execpriv'
+      become: true
+    - name: V-258176.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*execve\s*-C\s*gid!\s*=\s*egid\s*-F\s*egid\s*=\s*0\s*-k\s*execpriv'
+      become: true
+    - name: V-258176.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*execve\s*-C\s*gid!\s*=\s*egid\s*-F\s*egid\s*=\s*0\s*-k\s*execpriv'
+      become: true
 
 - name: V-258177 | MEDIUM | audit.rules
-  block:
-  - name: V-258177.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*chmod,fchmod,fchmodat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
-    become: true
-  - name: V-258177.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*chmod,fchmod,fchmodat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
-    become: true
   when: stig_rhel_9_258177_when | bool
+  block:
+    - name: V-258177.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*chmod,fchmod,fchmodat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
+      become: true
+    - name: V-258177.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*chmod,fchmod,fchmodat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
+      become: true
 
 - name: V-258178 | MEDIUM | audit.rules
-  block:
-  - name: V-258178.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*lchown,fchown,chown,fchownat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
-    become: true
-  - name: V-258178.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*chown,fchown,lchown,fchownat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
-    become: true
   when: stig_rhel_9_258178_when | bool
+  block:
+    - name: V-258178.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*lchown,fchown,chown,fchownat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
+      become: true
+    - name: V-258178.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*chown,fchown,lchown,fchownat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
+      become: true
 
 - name: V-258179 | MEDIUM | audit.rules
-  block:
-  - name: V-258179.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
-    become: true
-  - name: V-258179.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
-    become: true
-  - name: V-258179.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid\s*=\s*0\s*-F\s*key\s*=\s*perm_mod'
-    become: true
-  - name: V-258179.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid\s*=\s*0\s*-F\s*key\s*=\s*perm_mod'
-    become: true
   when: stig_rhel_9_258179_when | bool
+  block:
+    - name: V-258179.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
+      become: true
+    - name: V-258179.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_mod'
+      become: true
+    - name: V-258179.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid\s*=\s*0\s*-F\s*key\s*=\s*perm_mod'
+      become: true
+    - name: V-258179.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr\s*-F\s*auid\s*=\s*0\s*-F\s*key\s*=\s*perm_mod'
+      become: true
 
 - name: V-258180 | MEDIUM | Ensure audit.rules contains "-a always,exit -S all -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-mount"
   ansible.builtin.lineinfile:
@@ -518,80 +519,80 @@
   when: stig_rhel_9_258186_when | bool
 
 - name: V-258187 | MEDIUM | audit.rules
-  block:
-  - name: V-258187.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*unlink,rename,rmdir,unlinkat,renameat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*delete'
-    become: true
-  - name: V-258187.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*rename,rmdir,unlink,unlinkat,renameat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*delete'
-    become: true
   when: stig_rhel_9_258187_when | bool
+  block:
+    - name: V-258187.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*unlink,rename,rmdir,unlinkat,renameat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*delete'
+      become: true
+    - name: V-258187.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*rename,rmdir,unlink,unlinkat,renameat\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*delete'
+      become: true
 
 - name: V-258188 | MEDIUM | audit.rules
-  block:
-  - name: V-258188.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*open,creat,truncate,ftruncate,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EPERM\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
-    become: true
-  - name: V-258188.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*open,truncate,ftruncate,creat,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EPERM\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
-    become: true
-  - name: V-258188.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*open,creat,truncate,ftruncate,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EACCES\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
-    become: true
-  - name: V-258188.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*open,truncate,ftruncate,creat,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EACCES\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
-    become: true
   when: stig_rhel_9_258188_when | bool
+  block:
+    - name: V-258188.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*open,creat,truncate,ftruncate,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EPERM\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
+      become: true
+    - name: V-258188.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*open,truncate,ftruncate,creat,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EPERM\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
+      become: true
+    - name: V-258188.c | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*open,creat,truncate,ftruncate,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EACCES\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
+      become: true
+    - name: V-258188.d | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*open,truncate,ftruncate,creat,openat,open_by_handle_at\s*-F\s*exit\s*=\s*-EACCES\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*perm_access'
+      become: true
 
 - name: V-258189 | MEDIUM | audit.rules
-  block:
-  - name: V-258189.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*delete_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
-    become: true
-  - name: V-258189.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*delete_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
-    become: true
   when: stig_rhel_9_258189_when | bool
+  block:
+    - name: V-258189.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*delete_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
+      become: true
+    - name: V-258189.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*delete_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
+      become: true
 
 - name: V-258190 | MEDIUM | audit.rules
-  block:
-  - name: V-258190.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*init_module,finit_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
-    become: true
-  - name: V-258190.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*init_module,finit_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
-    become: true
   when: stig_rhel_9_258190_when | bool
+  block:
+    - name: V-258190.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*init_module,finit_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
+      become: true
+    - name: V-258190.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*init_module,finit_module\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*module_chng'
+      become: true
 
 - name: V-258191 | MEDIUM | Ensure audit.rules contains "-a always,exit -S all -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-chage"
   ansible.builtin.lineinfile:
@@ -786,20 +787,20 @@
   when: stig_rhel_9_258215_when | bool
 
 - name: V-258216 | MEDIUM | audit.rules
-  block:
-  - name: V-258216.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*umount2\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*privileged-umount'
-    become: true
-  - name: V-258216.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount
-      regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*umount2\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*privileged-umount'
-    become: true
   when: stig_rhel_9_258216_when | bool
+  block:
+    - name: V-258216.a | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b64\s*-S\s*umount2\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*privileged-umount'
+      become: true
+    - name: V-258216.b | MEDIUM | Ensure audit.rules contains "-a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount
+        regexp: '#\s*-a\s*always,exit\s*-F\s*arch\s*=\s*b32\s*-S\s*umount2\s*-F\s*auid>\s*=\s*1000\s*-F\s*auid!\s*=\s*-1\s*-F\s*key\s*=\s*privileged-umount'
+      become: true
 
 - name: V-258217 | MEDIUM | Ensure audit.rules contains "-w /etc/sudoers -p wa -k identity"
   ansible.builtin.lineinfile:
@@ -898,18 +899,17 @@
   when: stig_rhel_9_272496_when | bool
 
 - name: V-279936 | MEDIUM | audit.rules
-  block:
-  - name: V-279936.a | MEDIUM | Ensure audit.rules contains "-w /etc/cron.d -p wa -k cronjobs"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -w /etc/cron.d -p wa -k cronjobs
-      regexp: '#\s*-w\s*/etc/cron.d\s*-p\s*wa\s*-k\s*cronjobs'
-    become: true
-  - name: V-279936.b | MEDIUM | Ensure audit.rules contains "-w /var/spool/cron -p wa -k cronjobs"
-    ansible.builtin.lineinfile:
-      path: /etc/audit/rules.d/audit.rules
-      line: -w /var/spool/cron -p wa -k cronjobs
-      regexp: '#\s*-w\s*/var/spool/cron\s*-p\s*wa\s*-k\s*cronjobs'
-    become: true
   when: stig_rhel_9_279936_when | bool
-
+  block:
+    - name: V-279936.a | MEDIUM | Ensure audit.rules contains "-w /etc/cron.d -p wa -k cronjobs"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -w /etc/cron.d -p wa -k cronjobs
+        regexp: '#\s*-w\s*/etc/cron.d\s*-p\s*wa\s*-k\s*cronjobs'
+      become: true
+    - name: V-279936.b | MEDIUM | Ensure audit.rules contains "-w /var/spool/cron -p wa -k cronjobs"
+      ansible.builtin.lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: -w /var/spool/cron -p wa -k cronjobs
+        regexp: '#\s*-w\s*/var/spool/cron\s*-p\s*wa\s*-k\s*cronjobs'
+      become: true

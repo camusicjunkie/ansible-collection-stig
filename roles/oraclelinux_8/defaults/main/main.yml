@@ -8,4 +8,3 @@
 # Only values that cannot be derived from the STIG data belong here.
 #
 # Linux has no Server Core concept, so unlike the Windows template this declares nothing else.
-

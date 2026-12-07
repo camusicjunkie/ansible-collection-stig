@@ -29,4 +29,3 @@
     regexp: "#\\s*include\\s*\"/etc/crypto-policies/back-ends/bind.config\";'"
   become: true
   when: stig_rhel_9_258242_when | bool
-

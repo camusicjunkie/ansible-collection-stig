@@ -125,4 +125,3 @@
     data: '{{ stig_office_access2016_238023_vbawarnings }}'
     type: dword
   when: stig_office_access2016_238023_when | bool
-

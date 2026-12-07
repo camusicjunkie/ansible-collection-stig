@@ -499,4 +499,3 @@
     data: 0
     type: dword
   when: stig_office_outlook2016_251872_when | bool
-

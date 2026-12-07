@@ -1,19 +1,19 @@
 - name: Assert stig_iisserver_10_0_218786_logpath names something
   ansible.builtin.assert:
     that:
-    - stig_iisserver_10_0_218786_logpath | length > 0
+      - stig_iisserver_10_0_218786_logpath | length > 0
     fail_msg: stig_iisserver_10_0_218786_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
 
 - name: Assert stig_iisserver_10_0_218788_logpath names something
   ansible.builtin.assert:
     that:
-    - stig_iisserver_10_0_218788_logpath | length > 0
+      - stig_iisserver_10_0_218788_logpath | length > 0
     fail_msg: stig_iisserver_10_0_218788_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
 
 - name: Assert stig_iisserver_10_0_218789_logpath names something
   ansible.builtin.assert:
     that:
-    - stig_iisserver_10_0_218789_logpath | length > 0
+      - stig_iisserver_10_0_218789_logpath | length > 0
     fail_msg: stig_iisserver_10_0_218789_logpath is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
 
 - name: V-218786 | MEDIUM | IIS Logging on {{ stig_iisserver_10_0_218786_logpath }}
@@ -21,8 +21,8 @@
     resource_name: IISLogging
     LogPath: '{{ stig_iisserver_10_0_218786_logpath }}'
     LogTargetW3C:
-    - File
-    - ETW
+      - File
+      - ETW
   when: stig_iisserver_10_0_218786_when | bool
 
 - name: V-218788 | MEDIUM | IIS Logging on {{ stig_iisserver_10_0_218788_logpath }}
@@ -31,14 +31,14 @@
     LogPath: '{{ stig_iisserver_10_0_218788_logpath }}'
     LogFormat: W3C
     LogCustomFields:
-    - DSC_LogCustomField:
-        LogFieldName: RequestHeader-Connection.
-        SourceName: Connection.
-        SourceType: RequestHeader
-    - DSC_LogCustomField:
-        LogFieldName: RequestHeader-Warning.
-        SourceName: Warning.
-        SourceType: RequestHeader
+      - DSC_LogCustomField:
+          LogFieldName: RequestHeader-Connection.
+          SourceName: Connection.
+          SourceType: RequestHeader
+      - DSC_LogCustomField:
+          LogFieldName: RequestHeader-Warning.
+          SourceName: Warning.
+          SourceType: RequestHeader
   when: stig_iisserver_10_0_218788_when | bool
 
 - name: V-218789 | MEDIUM | IIS Logging on {{ stig_iisserver_10_0_218789_logpath }}
@@ -46,59 +46,59 @@
     resource_name: IISLogging
     LogPath: '{{ stig_iisserver_10_0_218789_logpath }}'
     LogFlags:
-    - UserAgent
-    - UserName
-    - Referer
+      - UserAgent
+      - UserName
+      - Referer
     LogFormat: W3C
     LogCustomFields:
-    - DSC_LogCustomField:
-        LogFieldName: RequestHeader-Authorization.
-        SourceName: Authorization.
-        SourceType: RequestHeader
-    - DSC_LogCustomField:
-        LogFieldName: ResponseHeader-Content-Type.
-        SourceName: Content-Type.
-        SourceType: ResponseHeader
+      - DSC_LogCustomField:
+          LogFieldName: RequestHeader-Authorization.
+          SourceName: Authorization.
+          SourceType: RequestHeader
+      - DSC_LogCustomField:
+          LogFieldName: ResponseHeader-Content-Type.
+          SourceName: Content-Type.
+          SourceType: ResponseHeader
   when: stig_iisserver_10_0_218789_when | bool
 
 - name: V-218798 | MEDIUM | Ensure octet-stream MIME types are set, Ensure x-msdownload MIME types are set, Ensure x-bat MIME types are set, Ensure x-csh MIME types are set
-  block:
-  - name: V-218798.a | MEDIUM | Ensure .exe for application/octet-stream is Absent
-    ansible.windows.win_dsc:
-      resource_name: IISMimeTypeMapping
-      ConfigurationPath: MACHINE/WEBROOT/APPHOST
-      Extension: .exe
-      MimeType: application/octet-stream
-      Ensure: Absent
-  - name: V-218798.b | MEDIUM | Ensure .dll for application/x-msdownload is Absent
-    ansible.windows.win_dsc:
-      resource_name: IISMimeTypeMapping
-      ConfigurationPath: MACHINE/WEBROOT/APPHOST
-      Extension: .dll
-      MimeType: application/x-msdownload
-      Ensure: Absent
-  - name: V-218798.c | MEDIUM | Ensure .com for application/octet-stream is Absent
-    ansible.windows.win_dsc:
-      resource_name: IISMimeTypeMapping
-      ConfigurationPath: MACHINE/WEBROOT/APPHOST
-      Extension: .com
-      MimeType: application/octet-stream
-      Ensure: Absent
-  - name: V-218798.d | MEDIUM | Ensure .bat for application/x-bat is Absent
-    ansible.windows.win_dsc:
-      resource_name: IISMimeTypeMapping
-      ConfigurationPath: MACHINE/WEBROOT/APPHOST
-      Extension: .bat
-      MimeType: application/x-bat
-      Ensure: Absent
-  - name: V-218798.e | MEDIUM | Ensure .csh for application/x-csh is Absent
-    ansible.windows.win_dsc:
-      resource_name: IISMimeTypeMapping
-      ConfigurationPath: MACHINE/WEBROOT/APPHOST
-      Extension: .csh
-      MimeType: application/x-csh
-      Ensure: Absent
   when: stig_iisserver_10_0_218798_when | bool
+  block:
+    - name: V-218798.a | MEDIUM | Ensure .exe for application/octet-stream is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: MACHINE/WEBROOT/APPHOST
+        Extension: .exe
+        MimeType: application/octet-stream
+        Ensure: Absent
+    - name: V-218798.b | MEDIUM | Ensure .dll for application/x-msdownload is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: MACHINE/WEBROOT/APPHOST
+        Extension: .dll
+        MimeType: application/x-msdownload
+        Ensure: Absent
+    - name: V-218798.c | MEDIUM | Ensure .com for application/octet-stream is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: MACHINE/WEBROOT/APPHOST
+        Extension: .com
+        MimeType: application/octet-stream
+        Ensure: Absent
+    - name: V-218798.d | MEDIUM | Ensure .bat for application/x-bat is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: MACHINE/WEBROOT/APPHOST
+        Extension: .bat
+        MimeType: application/x-bat
+        Ensure: Absent
+    - name: V-218798.e | MEDIUM | Ensure .csh for application/x-csh is Absent
+      ansible.windows.win_dsc:
+        resource_name: IISMimeTypeMapping
+        ConfigurationPath: MACHINE/WEBROOT/APPHOST
+        Extension: .csh
+        MimeType: application/x-csh
+        Ensure: Absent
 
 - name: V-218799 | MEDIUM | Set Web-DAV-Publishing to absent
   ansible.windows.win_feature:
@@ -118,22 +118,22 @@
   when: stig_iisserver_10_0_218804_when | bool
 
 - name: V-218807 | MEDIUM | Ensure section machineKey is configured
-  block:
-  - name: V-218807.a | MEDIUM | Ensure HMACSHA256 is set to validation on section machineKey
-    ansible.windows.win_dsc:
-      resource_name: WebConfigProperty
-      WebsitePath: MACHINE/WEBROOT
-      Filter: /system.web/machineKey
-      PropertyName: validation
-      Value: HMACSHA256
-  - name: V-218807.b | MEDIUM | Ensure Auto is set to decryption on section machineKey
-    ansible.windows.win_dsc:
-      resource_name: WebConfigProperty
-      WebsitePath: MACHINE/WEBROOT
-      Filter: /system.web/machineKey
-      PropertyName: decryption
-      Value: Auto
   when: stig_iisserver_10_0_218807_when | bool
+  block:
+    - name: V-218807.a | MEDIUM | Ensure HMACSHA256 is set to validation on section machineKey
+      ansible.windows.win_dsc:
+        resource_name: WebConfigProperty
+        WebsitePath: MACHINE/WEBROOT
+        Filter: /system.web/machineKey
+        PropertyName: validation
+        Value: HMACSHA256
+    - name: V-218807.b | MEDIUM | Ensure Auto is set to decryption on section machineKey
+      ansible.windows.win_dsc:
+        resource_name: WebConfigProperty
+        WebsitePath: MACHINE/WEBROOT
+        Filter: /system.web/machineKey
+        PropertyName: decryption
+        Value: Auto
 
 - name: V-218808 | MEDIUM | Ensure false is set to enabled on section /system.webServer/directoryBrowse
   ansible.windows.win_dsc:
@@ -154,64 +154,64 @@
   when: stig_iisserver_10_0_218810_when | bool
 
 - name: V-218814 | MEDIUM | Set permissions on %SystemDrive%\inetpub
-  block:
-  - name: V-218814 | MEDIUM | Set FullControl permissions for System on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: System
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-218814 | MEDIUM | Set FullControl permissions for Administrators on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-218814 | MEDIUM | Set FullControl permissions for TrustedInstaller on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: NT SERVICE\TrustedInstaller
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-218814 | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: ALL APPLICATION PACKAGES
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-218814 | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: ALL RESTRICTED APPLICATION PACKAGES
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-218814 | MEDIUM | Set ReadAndExecute,ListDirectory permissions for Users on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: Users
-      rights: ReadAndExecute,ListDirectory
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-218814 | MEDIUM | Set FullControl permissions for CREATOR OWNER on %SystemDrive%\inetpub
-    ansible.windows.win_acl:
-      path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
-      user: CREATOR OWNER
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
   when: stig_iisserver_10_0_218814_when | bool
+  block:
+    - name: V-218814 | MEDIUM | Set FullControl permissions for System on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: System
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-218814 | MEDIUM | Set FullControl permissions for Administrators on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-218814 | MEDIUM | Set FullControl permissions for TrustedInstaller on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-218814 | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-218814 | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-218814 | MEDIUM | Set ReadAndExecute,ListDirectory permissions for Users on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: Users
+        rights: ReadAndExecute,ListDirectory
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-218814 | MEDIUM | Set FullControl permissions for CREATOR OWNER on %SystemDrive%\inetpub
+      ansible.windows.win_acl:
+        path: "{{ stig_iisserver_10_0_env['systemdrive'] }}\\inetpub"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
 
 - name: V-218820 | MEDIUM | Ensure True is set to keepSessionIdSecure on section /system.webServer/asp/session
   ansible.windows.win_dsc:
@@ -223,20 +223,19 @@
   when: stig_iisserver_10_0_218820_when | bool
 
 - name: V-218824 | MEDIUM | Ensure section isapiCgiRestriction is configured
-  block:
-  - name: V-218824.a | MEDIUM | Ensure false is set to notListedCgisAllowed on section isapiCgiRestriction
-    ansible.windows.win_dsc:
-      resource_name: WebConfigProperty
-      WebsitePath: MACHINE/WEBROOT/APPHOST
-      Filter: /system.webServer/security/isapiCgiRestriction
-      PropertyName: notListedCgisAllowed
-      Value: "false"
-  - name: V-218824.b | MEDIUM | Ensure false is set to notListedIsapisAllowed on section isapiCgiRestriction
-    ansible.windows.win_dsc:
-      resource_name: WebConfigProperty
-      WebsitePath: MACHINE/WEBROOT/APPHOST
-      Filter: /system.webServer/security/isapiCgiRestriction
-      PropertyName: notListedIsapisAllowed
-      Value: "false"
   when: stig_iisserver_10_0_218824_when | bool
-
+  block:
+    - name: V-218824.a | MEDIUM | Ensure false is set to notListedCgisAllowed on section isapiCgiRestriction
+      ansible.windows.win_dsc:
+        resource_name: WebConfigProperty
+        WebsitePath: MACHINE/WEBROOT/APPHOST
+        Filter: /system.webServer/security/isapiCgiRestriction
+        PropertyName: notListedCgisAllowed
+        Value: "false"
+    - name: V-218824.b | MEDIUM | Ensure false is set to notListedIsapisAllowed on section isapiCgiRestriction
+      ansible.windows.win_dsc:
+        resource_name: WebConfigProperty
+        WebsitePath: MACHINE/WEBROOT/APPHOST
+        Filter: /system.webServer/security/isapiCgiRestriction
+        PropertyName: notListedIsapisAllowed
+        Value: "false"

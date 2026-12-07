@@ -375,20 +375,20 @@
   when: stig_office_365proplus_223341_when | bool
 
 - name: V-223342 | MEDIUM | FileValidation
-  block:
-  - name: V-223342.a | MEDIUM | Set openinprotectedview in FileValidation
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\FileValidation
-      name: openinprotectedview
-      data: '{{ stig_office_365proplus_223342_a_openinprotectedview }}'
-      type: dword
-  - name: V-223342.b | MEDIUM | Set DisableEditFromPV in FileValidation
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\FileValidation
-      name: DisableEditFromPV
-      data: 1
-      type: dword
   when: stig_office_365proplus_223342_when | bool
+  block:
+    - name: V-223342.a | MEDIUM | Set openinprotectedview in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\FileValidation
+        name: openinprotectedview
+        data: '{{ stig_office_365proplus_223342_a_openinprotectedview }}'
+        type: dword
+    - name: V-223342.b | MEDIUM | Set DisableEditFromPV in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Excel\Security\FileValidation
+        name: DisableEditFromPV
+        data: 1
+        type: dword
 
 - name: V-223343 | MEDIUM | Set DisableAttachmentsInPV in protectedview
   ansible.windows.win_regedit:
@@ -749,20 +749,20 @@
   when: stig_office_365proplus_223387_when | bool
 
 - name: V-223388 | MEDIUM | FileValidation
-  block:
-  - name: V-223388.a | MEDIUM | Set openinprotectedview in FileValidation
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security\FileValidation
-      name: openinprotectedview
-      data: '{{ stig_office_365proplus_223388_a_openinprotectedview }}'
-      type: dword
-  - name: V-223388.b | MEDIUM | Set DisableEditFromPV in FileValidation
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security\FileValidation
-      name: DisableEditFromPV
-      data: 1
-      type: dword
   when: stig_office_365proplus_223388_when | bool
+  block:
+    - name: V-223388.a | MEDIUM | Set openinprotectedview in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security\FileValidation
+        name: openinprotectedview
+        data: '{{ stig_office_365proplus_223388_a_openinprotectedview }}'
+        type: dword
+    - name: V-223388.b | MEDIUM | Set DisableEditFromPV in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\PowerPoint\Security\FileValidation
+        name: DisableEditFromPV
+        data: 1
+        type: dword
 
 - name: V-223389 | MEDIUM | Set AllowNetworkLocations in trusted locations
   ansible.windows.win_regedit:
@@ -885,20 +885,20 @@
   when: stig_office_365proplus_223403_when | bool
 
 - name: V-223404 | MEDIUM | FileValidation
-  block:
-  - name: V-223404.a | MEDIUM | Set openinprotectedview in FileValidation
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\FileValidation
-      name: openinprotectedview
-      data: 1
-      type: dword
-  - name: V-223404.b | MEDIUM | Set DisableEditFromPV in FileValidation
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\FileValidation
-      name: DisableEditFromPV
-      data: 1
-      type: dword
   when: stig_office_365proplus_223404_when | bool
+  block:
+    - name: V-223404.a | MEDIUM | Set openinprotectedview in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\FileValidation
+        name: openinprotectedview
+        data: 1
+        type: dword
+    - name: V-223404.b | MEDIUM | Set DisableEditFromPV in FileValidation
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\16.0\Word\Security\FileValidation
+        name: DisableEditFromPV
+        data: 1
+        type: dword
 
 - name: V-223405 | MEDIUM | Set disableattachmentsinpv in protectedview
   ansible.windows.win_regedit:
@@ -1019,4 +1019,3 @@
     data: 3
     type: dword
   when: stig_office_365proplus_278355_when | bool
-

@@ -21,4 +21,3 @@
     regexp: '#\s*AutomaticLoginEnable\s*=\s*false'
   become: true
   when: stig_oraclelinux_8_248649_when | bool
-

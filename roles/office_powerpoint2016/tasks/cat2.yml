@@ -293,4 +293,3 @@
     data: 0
     type: dword
   when: stig_office_powerpoint2016_238090_when | bool
-

@@ -269,4 +269,3 @@
     data: 0
     type: dword
   when: stig_office_word2016_238154_when | bool
-

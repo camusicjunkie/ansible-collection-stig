@@ -28,4 +28,3 @@
     data: '{{ stig_defender_213453_avsignaturedue }}'
     type: dword
   when: stig_defender_213453_when | bool
-

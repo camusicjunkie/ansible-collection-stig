@@ -397,4 +397,3 @@
     data: 0
     type: dword
   when: stig_ms_edge_283439_when | bool
-

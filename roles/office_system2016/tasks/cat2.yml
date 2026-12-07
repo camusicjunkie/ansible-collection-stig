@@ -47,34 +47,34 @@
   when: stig_office_system2016_238029_when | bool
 
 - name: V-238030 | MEDIUM | Security
-  block:
-  - name: V-238030.a | MEDIUM | Set **del.uficontrols in Security
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
-      name: '**del.uficontrols'
-      data: ""
-      type: string
-  - name: V-238030.b | MEDIUM | Remove uficontrols from Security
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
-      name: uficontrols
-      state: absent
   when: stig_office_system2016_238030_when | bool
+  block:
+    - name: V-238030.a | MEDIUM | Set **del.uficontrols in Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+        name: '**del.uficontrols'
+        data: ""
+        type: string
+    - name: V-238030.b | MEDIUM | Remove uficontrols from Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\Office\Common\Security
+        name: uficontrols
+        state: absent
 
 - name: V-238031 | MEDIUM | Security
-  block:
-  - name: V-238031.a | MEDIUM | Set **del.loadcontrolsinforms in Security
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\VBA\Security
-      name: '**del.loadcontrolsinforms'
-      data: ""
-      type: string
-  - name: V-238031.b | MEDIUM | Remove loadcontrolsinforms from Security
-    ansible.windows.win_regedit:
-      path: HKCU:\Software\Policies\Microsoft\VBA\Security
-      name: loadcontrolsinforms
-      state: absent
   when: stig_office_system2016_238031_when | bool
+  block:
+    - name: V-238031.a | MEDIUM | Set **del.loadcontrolsinforms in Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\VBA\Security
+        name: '**del.loadcontrolsinforms'
+        data: ""
+        type: string
+    - name: V-238031.b | MEDIUM | Remove loadcontrolsinforms from Security
+      ansible.windows.win_regedit:
+        path: HKCU:\Software\Policies\Microsoft\VBA\Security
+        name: loadcontrolsinforms
+        state: absent
 
 - name: V-238032 | MEDIUM | Set AutomationSecurity in Security
   ansible.windows.win_regedit:
@@ -171,4 +171,3 @@
     data: 0
     type: dword
   when: stig_office_system2016_238043_when | bool
-

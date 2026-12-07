@@ -13,4 +13,3 @@
     regexp: '#\s*All\s*=\s*p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux'
   become: true
   when: stig_rhel_9_258138_when | bool
-

@@ -4,212 +4,212 @@
     key: LockoutBadCount
     value: '{{ stig_client_11_253298_account_lockout_threshold }}'
   when:
-  - stig_client_11_253298_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253298_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253261 | MEDIUM | Set MinimumPIN in FVE
-  block:
-  - name: Assert the organization values for V-253261 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_client_11_253261_minimumpin | default("", true) | length > 0
-      fail_msg: V-253261 needs stig_client_11_253261_minimumpin set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-253261 | MEDIUM | Set MinimumPIN in FVE
-    ansible.windows.win_regedit:
-      path: HKLM:\Software\Policies\Microsoft\FVE
-      name: MinimumPIN
-      data: '{{ stig_client_11_253261_minimumpin }}'
-      type: dword
-    when: stig_client_11_253261_when | bool
   when: stig_client_11_253261_when | bool
+  block:
+    - name: Assert the organization values for V-253261 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_client_11_253261_minimumpin | default("", true) | length > 0
+        fail_msg: V-253261 needs stig_client_11_253261_minimumpin set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-253261 | MEDIUM | Set MinimumPIN in FVE
+      ansible.windows.win_regedit:
+        path: HKLM:\Software\Policies\Microsoft\FVE
+        name: MinimumPIN
+        data: '{{ stig_client_11_253261_minimumpin }}'
+        type: dword
+      when: stig_client_11_253261_when | bool
 
 - name: V-253274 | MEDIUM | Set permissions on %SystemDrive%\, Set permissions on %ProgramFiles%, Set permissions on %Windir%
-  block:
-  - name: V-253274.a | MEDIUM | Set FullControl permissions for Administrators on %SystemDrive%\
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['systemdrive'] }}\\"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.a | MEDIUM | Set FullControl permissions for SYSTEM on %SystemDrive%\
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['systemdrive'] }}\\"
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.a | MEDIUM | Set ReadAndExecute permissions for Users on %SystemDrive%\
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['systemdrive'] }}\\"
-      user: Users
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.a | MEDIUM | Set Modify permissions for Authenticated Users on %SystemDrive%\
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['systemdrive'] }}\\"
-      user: Authenticated Users
-      rights: Modify
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.a | MEDIUM | Set CreateDirectories,AppendData permissions for Authenticated Users on %SystemDrive%\
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['systemdrive'] }}\\"
-      user: Authenticated Users
-      rights: CreateDirectories,AppendData
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253274.b | MEDIUM | Set FullControl permissions for TrustedInstaller on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: NT SERVICE\TrustedInstaller
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253274.b | MEDIUM | Set Modify permissions for SYSTEM on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: SYSTEM
-      rights: Modify
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253274.b | MEDIUM | Set FullControl permissions for SYSTEM on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.b | MEDIUM | Set Modify permissions for Administrators on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: Administrators
-      rights: Modify
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253274.b | MEDIUM | Set FullControl permissions for Administrators on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.b | MEDIUM | Set ReadAndExecute permissions for Users on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: Users
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.b | MEDIUM | Set FullControl permissions for CREATOR OWNER on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: CREATOR OWNER
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.b | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: ALL APPLICATION PACKAGES
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.b | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %ProgramFiles%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['programfiles'] }}"
-      user: ALL RESTRICTED APPLICATION PACKAGES
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.c | MEDIUM | Set FullControl permissions for TrustedInstaller on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: NT SERVICE\TrustedInstaller
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253274.c | MEDIUM | Set Modify permissions for SYSTEM on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: SYSTEM
-      rights: Modify
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253274.c | MEDIUM | Set FullControl permissions for SYSTEM on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.c | MEDIUM | Set Modify permissions for Administrators on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: Administrators
-      rights: Modify
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253274.c | MEDIUM | Set FullControl permissions for Administrators on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.c | MEDIUM | Set ReadAndExecute permissions for Users on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: Users
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.c | MEDIUM | Set FullControl permissions for CREATOR OWNER on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: CREATOR OWNER
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: InheritOnly
-  - name: V-253274.c | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: ALL APPLICATION PACKAGES
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
-  - name: V-253274.c | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %Windir%
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}"
-      user: ALL RESTRICTED APPLICATION PACKAGES
-      rights: ReadAndExecute
-      type: Allow
-      inherit: ContainerInherit, ObjectInherit
-      propagation: None
   when: stig_client_11_253274_when | bool
+  block:
+    - name: V-253274.a | MEDIUM | Set FullControl permissions for Administrators on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['systemdrive'] }}\\"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.a | MEDIUM | Set FullControl permissions for SYSTEM on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['systemdrive'] }}\\"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.a | MEDIUM | Set ReadAndExecute permissions for Users on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['systemdrive'] }}\\"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.a | MEDIUM | Set Modify permissions for Authenticated Users on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['systemdrive'] }}\\"
+        user: Authenticated Users
+        rights: Modify
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.a | MEDIUM | Set CreateDirectories,AppendData permissions for Authenticated Users on %SystemDrive%\
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['systemdrive'] }}\\"
+        user: Authenticated Users
+        rights: CreateDirectories,AppendData
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253274.b | MEDIUM | Set FullControl permissions for TrustedInstaller on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253274.b | MEDIUM | Set Modify permissions for SYSTEM on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: SYSTEM
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253274.b | MEDIUM | Set FullControl permissions for SYSTEM on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.b | MEDIUM | Set Modify permissions for Administrators on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: Administrators
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253274.b | MEDIUM | Set FullControl permissions for Administrators on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.b | MEDIUM | Set ReadAndExecute permissions for Users on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.b | MEDIUM | Set FullControl permissions for CREATOR OWNER on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.b | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.b | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %ProgramFiles%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['programfiles'] }}"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.c | MEDIUM | Set FullControl permissions for TrustedInstaller on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: NT SERVICE\TrustedInstaller
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253274.c | MEDIUM | Set Modify permissions for SYSTEM on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: SYSTEM
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253274.c | MEDIUM | Set FullControl permissions for SYSTEM on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.c | MEDIUM | Set Modify permissions for Administrators on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: Administrators
+        rights: Modify
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253274.c | MEDIUM | Set FullControl permissions for Administrators on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.c | MEDIUM | Set ReadAndExecute permissions for Users on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: Users
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.c | MEDIUM | Set FullControl permissions for CREATOR OWNER on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: InheritOnly
+    - name: V-253274.c | MEDIUM | Set ReadAndExecute permissions for ALL APPLICATION PACKAGES on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: ALL APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
+    - name: V-253274.c | MEDIUM | Set ReadAndExecute permissions for ALL RESTRICTED APPLICATION PACKAGES on %Windir%
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}"
+        user: ALL RESTRICTED APPLICATION PACKAGES
+        rights: ReadAndExecute
+        type: Allow
+        inherit: ContainerInherit, ObjectInherit
+        propagation: None
 
 - name: V-253277 | MEDIUM | Set SimpleTCP to absent
   ansible.windows.win_optional_feature:
@@ -220,20 +220,20 @@
   when: stig_client_11_253277_when | bool
 
 - name: 'V-253285 | MEDIUM | '
-  block:
-  - name: V-253285.a | MEDIUM | Set MicrosoftWindowsPowerShellV2 to absent
-    ansible.windows.win_optional_feature:
-      name: MicrosoftWindowsPowerShellV2
-      state: absent
-    register: stig_client_11_253285_a_feature_result
-    failed_when: stig_client_11_253285_a_feature_result is failed and 'Failed to find feature' not in (stig_client_11_253285_a_feature_result.msg | default(''))
-  - name: V-253285.b | MEDIUM | Set MicrosoftWindowsPowerShellV2Root to absent
-    ansible.windows.win_optional_feature:
-      name: MicrosoftWindowsPowerShellV2Root
-      state: absent
-    register: stig_client_11_253285_b_feature_result
-    failed_when: stig_client_11_253285_b_feature_result is failed and 'Failed to find feature' not in (stig_client_11_253285_b_feature_result.msg | default(''))
   when: stig_client_11_253285_when | bool
+  block:
+    - name: V-253285.a | MEDIUM | Set MicrosoftWindowsPowerShellV2 to absent
+      ansible.windows.win_optional_feature:
+        name: MicrosoftWindowsPowerShellV2
+        state: absent
+      register: stig_client_11_253285_a_feature_result
+      failed_when: stig_client_11_253285_a_feature_result is failed and 'Failed to find feature' not in (stig_client_11_253285_a_feature_result.msg | default(''))
+    - name: V-253285.b | MEDIUM | Set MicrosoftWindowsPowerShellV2Root to absent
+      ansible.windows.win_optional_feature:
+        name: MicrosoftWindowsPowerShellV2Root
+        state: absent
+      register: stig_client_11_253285_b_feature_result
+      failed_when: stig_client_11_253285_b_feature_result is failed and 'Failed to find feature' not in (stig_client_11_253285_b_feature_result.msg | default(''))
 
 - name: V-253286 | MEDIUM | Set SMB1Protocol to absent
   ansible.windows.win_optional_feature:
@@ -260,18 +260,18 @@
   when: stig_client_11_253288_when | bool
 
 - name: V-253289 | MEDIUM | Set seclogon service to Disabled and stopped
-  block:
-  - name: Gather info for seclogon
-    ansible.windows.win_service_info:
-      name: seclogon
-    register: stig_client_11_253289_service_info
-  - name: Set seclogon to Disabled and stopped
-    ansible.windows.win_service:
-      name: seclogon
-      start_mode: disabled
-      state: stopped
-    when: stig_client_11_253289_service_info.services | length == 1
   when: stig_client_11_253289_when | bool
+  block:
+    - name: Gather info for seclogon
+      ansible.windows.win_service_info:
+        name: seclogon
+      register: stig_client_11_253289_service_info
+    - name: Set seclogon to Disabled and stopped
+      ansible.windows.win_service:
+        name: seclogon
+        start_mode: disabled
+        state: stopped
+      when: stig_client_11_253289_service_info.services | length == 1
 
 - name: V-253291 | MEDIUM | Set AllowBluetooth in Connectivity
   ansible.windows.win_regedit:
@@ -287,8 +287,8 @@
     key: LockoutDuration
     value: '{{ stig_client_11_253297_account_lockout_duration }}'
   when:
-  - stig_client_11_253297_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253297_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253299 | MEDIUM | Reset account lockout counter after
   community.windows.win_security_policy:
@@ -296,8 +296,8 @@
     key: ResetLockoutCount
     value: '{{ stig_client_11_253299_reset_account_lockout_counter_after }}'
   when:
-  - stig_client_11_253299_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253299_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253300 | MEDIUM | Enforce password history
   community.windows.win_security_policy:
@@ -305,8 +305,8 @@
     key: PasswordHistorySize
     value: '{{ stig_client_11_253300_enforce_password_history }}'
   when:
-  - stig_client_11_253300_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253300_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253301 | MEDIUM | Maximum password age
   community.windows.win_security_policy:
@@ -314,8 +314,8 @@
     key: MaximumPasswordAge
     value: '{{ stig_client_11_253301_maximum_password_age }}'
   when:
-  - stig_client_11_253301_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253301_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253302 | MEDIUM | Minimum password age
   community.windows.win_security_policy:
@@ -323,8 +323,8 @@
     key: MinimumPasswordAge
     value: '{{ stig_client_11_253302_minimum_password_age }}'
   when:
-  - stig_client_11_253302_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253302_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253303 | MEDIUM | Minimum password length
   community.windows.win_security_policy:
@@ -332,8 +332,8 @@
     key: MinimumPasswordLength
     value: '{{ stig_client_11_253303_minimum_password_length }}'
   when:
-  - stig_client_11_253303_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253303_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253304 | MEDIUM | Password must meet complexity requirements
   community.windows.win_security_policy:
@@ -341,8 +341,8 @@
     key: PasswordComplexity
     value: 1
   when:
-  - stig_client_11_253304_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253304_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253306 | MEDIUM | Credential Validation - Failure
   ansible.windows.win_audit_policy_system:
@@ -555,88 +555,88 @@
   when: stig_client_11_253339_when | bool
 
 - name: V-253340 | MEDIUM | Set permissions on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
-  block:
-  - name: V-253340 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
-      user: NT SERVICE\EventLog
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253340 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253340 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
   when: stig_client_11_253340_when | bool
+  block:
+    - name: V-253340 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
+        user: NT SERVICE\EventLog
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253340 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253340 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\Application.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Application.evtx"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
 
 - name: V-253341 | MEDIUM | Set permissions on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
-  block:
-  - name: V-253341 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
-      user: NT SERVICE\EventLog
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253341 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253341 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
   when: stig_client_11_253341_when | bool
+  block:
+    - name: V-253341 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
+        user: NT SERVICE\EventLog
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253341 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253341 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\Security.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\Security.evtx"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
 
 - name: V-253342 | MEDIUM | Set permissions on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
-  block:
-  - name: V-253342 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
-      user: NT SERVICE\EventLog
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253342 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
-  - name: V-253342 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
-    ansible.windows.win_acl:
-      path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: None
-      propagation: None
   when: stig_client_11_253342_when | bool
+  block:
+    - name: V-253342 | MEDIUM | Set FullControl permissions for Eventlog on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
+        user: NT SERVICE\EventLog
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253342 | MEDIUM | Set FullControl permissions for SYSTEM on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
+    - name: V-253342 | MEDIUM | Set FullControl permissions for Administrators on %windir%\SYSTEM32\WINEVT\LOGS\System.evtx
+      ansible.windows.win_acl:
+        path: "{{ stig_client_11_env['windir'] }}\\SYSTEM32\\WINEVT\\LOGS\\System.evtx"
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: None
+        propagation: None
 
 - name: V-253344 | MEDIUM | Other Policy Change Events - Failure
   ansible.windows.win_audit_policy_system:
@@ -721,8 +721,8 @@
     data: 0
     type: dword
   when:
-  - stig_client_11_253357_when | bool
-  - ansible_facts['windows_domain_member']
+    - stig_client_11_253357_when | bool
+    - ansible_facts['windows_domain_member']
 
 - name: V-253358 | MEDIUM | Set UseLogonCredential in Wdigest
   ansible.windows.win_regedit:
@@ -733,32 +733,32 @@
   when: stig_client_11_253358_when | bool
 
 - name: V-253359 | MEDIUM | runasuser
-  block:
-  - name: V-253359.a | MEDIUM | Set SuppressionPolicy in runasuser
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Classes\batfile\shell\runasuser
-      name: SuppressionPolicy
-      data: 4096
-      type: dword
-  - name: V-253359.b | MEDIUM | Set SuppressionPolicy in runasuser
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Classes\cmdfile\shell\runasuser
-      name: SuppressionPolicy
-      data: 4096
-      type: dword
-  - name: V-253359.c | MEDIUM | Set SuppressionPolicy in runasuser
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Classes\exefile\shell\runasuser
-      name: SuppressionPolicy
-      data: 4096
-      type: dword
-  - name: V-253359.d | MEDIUM | Set SuppressionPolicy in runasuser
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Classes\mscfile\shell\runasuser
-      name: SuppressionPolicy
-      data: 4096
-      type: dword
   when: stig_client_11_253359_when | bool
+  block:
+    - name: V-253359.a | MEDIUM | Set SuppressionPolicy in runasuser
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Classes\batfile\shell\runasuser
+        name: SuppressionPolicy
+        data: 4096
+        type: dword
+    - name: V-253359.b | MEDIUM | Set SuppressionPolicy in runasuser
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Classes\cmdfile\shell\runasuser
+        name: SuppressionPolicy
+        data: 4096
+        type: dword
+    - name: V-253359.c | MEDIUM | Set SuppressionPolicy in runasuser
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Classes\exefile\shell\runasuser
+        name: SuppressionPolicy
+        data: 4096
+        type: dword
+    - name: V-253359.d | MEDIUM | Set SuppressionPolicy in runasuser
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Classes\mscfile\shell\runasuser
+        name: SuppressionPolicy
+        data: 4096
+        type: dword
 
 - name: V-253360 | MEDIUM | Set AllowInsecureGuestAuth in LanmanWorkstation
   ansible.windows.win_regedit:
@@ -777,20 +777,20 @@
   when: stig_client_11_253361_when | bool
 
 - name: V-253362 | MEDIUM | HardenedPaths
-  block:
-  - name: V-253362.a | MEDIUM | Set \\*\NETLOGON in HardenedPaths
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths
-      name: '\\*\NETLOGON'
-      data: RequireMutualAuthentication=1, RequireIntegrity=1
-      type: string
-  - name: V-253362.b | MEDIUM | Set \\*\SYSVOL in HardenedPaths
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths
-      name: '\\*\SYSVOL'
-      data: RequireMutualAuthentication=1, RequireIntegrity=1
-      type: string
   when: stig_client_11_253362_when | bool
+  block:
+    - name: V-253362.a | MEDIUM | Set \\*\NETLOGON in HardenedPaths
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths
+        name: '\\*\NETLOGON'
+        data: RequireMutualAuthentication=1, RequireIntegrity=1
+        type: string
+    - name: V-253362.b | MEDIUM | Set \\*\SYSVOL in HardenedPaths
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths
+        name: '\\*\SYSVOL'
+        data: RequireMutualAuthentication=1, RequireIntegrity=1
+        type: string
 
 - name: V-253363 | MEDIUM | Set EccCurves in 00010002
   ansible.windows.win_regedit:
@@ -841,20 +841,20 @@
   when: stig_client_11_253368_when | bool
 
 - name: V-253369 | MEDIUM | DeviceGuard
-  block:
-  - name: V-253369.a | MEDIUM | Set EnableVirtualizationBasedSecurity in DeviceGuard
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard
-      name: EnableVirtualizationBasedSecurity
-      data: 1
-      type: dword
-  - name: V-253369.b | MEDIUM | Set RequirePlatformSecurityFeatures in DeviceGuard
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard
-      name: RequirePlatformSecurityFeatures
-      data: '{{ stig_client_11_253369_b_requireplatformsecurityfeatures }}'
-      type: dword
   when: stig_client_11_253369_when | bool
+  block:
+    - name: V-253369.a | MEDIUM | Set EnableVirtualizationBasedSecurity in DeviceGuard
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard
+        name: EnableVirtualizationBasedSecurity
+        data: 1
+        type: dword
+    - name: V-253369.b | MEDIUM | Set RequirePlatformSecurityFeatures in DeviceGuard
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard
+        name: RequirePlatformSecurityFeatures
+        data: '{{ stig_client_11_253369_b_requireplatformsecurityfeatures }}'
+        type: dword
 
 - name: V-253371 | MEDIUM | Set HypervisorEnforcedCodeIntegrity in DeviceGuard
   ansible.windows.win_regedit:
@@ -911,8 +911,8 @@
     data: '{{ stig_client_11_253377_devicepkinitenabled }}'
     type: dword
   when:
-  - stig_client_11_253377_when | bool
-  - ansible_facts['windows_domain_member']
+    - stig_client_11_253377_when | bool
+    - ansible_facts['windows_domain_member']
 
 - name: V-253378 | MEDIUM | Set DontDisplayNetworkSelectionUI in System
   ansible.windows.win_regedit:
@@ -929,8 +929,8 @@
     data: 0
     type: dword
   when:
-  - stig_client_11_253379_when | bool
-  - ansible_facts['windows_domain_member']
+    - stig_client_11_253379_when | bool
+    - ansible_facts['windows_domain_member']
 
 - name: V-253380 | MEDIUM | Set DCSettingIndex in 0e796bdb-100d-47d6-a2d5-f7d2daa51f51
   ansible.windows.win_regedit:
@@ -989,20 +989,20 @@
   when: stig_client_11_253393_when | bool
 
 - name: V-253395 | MEDIUM | System
-  block:
-  - name: V-253395.a | MEDIUM | Set ShellSmartScreenLevel in System
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\System
-      name: ShellSmartScreenLevel
-      data: Block
-      type: string
-  - name: V-253395.b | MEDIUM | Set EnableSmartScreen in System
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\System
-      name: EnableSmartScreen
-      data: 1
-      type: dword
   when: stig_client_11_253395_when | bool
+  block:
+    - name: V-253395.a | MEDIUM | Set ShellSmartScreenLevel in System
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\System
+        name: ShellSmartScreenLevel
+        data: Block
+        type: string
+    - name: V-253395.b | MEDIUM | Set EnableSmartScreen in System
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\System
+        name: EnableSmartScreen
+        data: 1
+        type: dword
 
 - name: V-253396 | MEDIUM | Set NoDataExecutionPrevention in Explorer
   ansible.windows.win_regedit:
@@ -1181,20 +1181,20 @@
   when: stig_client_11_253421_when | bool
 
 - name: V-253422 | MEDIUM | AppPrivacy
-  block:
-  - name: V-253422.a | MEDIUM | Set LetAppsActivateWithVoiceAboveLock in AppPrivacy
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy
-      name: LetAppsActivateWithVoiceAboveLock
-      data: 2
-      type: dword
-  - name: V-253422.b | MEDIUM | Set LetAppsActivateWithVoice in AppPrivacy
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy
-      name: LetAppsActivateWithVoice
-      data: 2
-      type: dword
   when: stig_client_11_253422_when | bool
+  block:
+    - name: V-253422.a | MEDIUM | Set LetAppsActivateWithVoiceAboveLock in AppPrivacy
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy
+        name: LetAppsActivateWithVoiceAboveLock
+        data: 2
+        type: dword
+    - name: V-253422.b | MEDIUM | Set LetAppsActivateWithVoice in AppPrivacy
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy
+        name: LetAppsActivateWithVoice
+        data: 2
+        type: dword
 
 - name: V-253423 | MEDIUM | Set AllowDomainPINLogon in System
   ansible.windows.win_regedit:
@@ -1221,284 +1221,284 @@
   when: stig_client_11_253426_when | bool
 
 - name: V-253427 | MEDIUM | Assert DoD Root CA exists in the appropriate certificate store, Assert DoD Root CA 6 O exists in the appropriate certificate store
-  block:
-  - name: Gather info for DoD Root CA 3
-    block:
-    - name: Assert the organization values for V-253427.a have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253427_a_store_name | default("", true) | length > 0
-        - stig_client_11_253427_a_store_location | default("", true) | length > 0
-        fail_msg: V-253427.a needs stig_client_11_253427_a_store_name, stig_client_11_253427_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for DoD Root CA 3
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253427_a_store_name }}'
-        store_location: '{{ stig_client_11_253427_a_store_location }}'
-        thumbprint: D73CA91102A2204A36459ED32213B467D7CE97FB
-      register: stig_client_11_253427_certificate_info
-  - name: Assert DoD Root CA 3 is set to {{ stig_client_11_253427_a_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253427_certificate_info.certificates | length > 0
-      fail_msg: DoD Root CA 3 (thumbprint D73CA91102A2204A36459ED32213B467D7CE97FB) is not in the {{ stig_client_11_253427_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
-  - name: Gather info for DoD Root CA 4
-    block:
-    - name: Assert the organization values for V-253427.b have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253427_b_store_name | default("", true) | length > 0
-        - stig_client_11_253427_b_store_location | default("", true) | length > 0
-        fail_msg: V-253427.b needs stig_client_11_253427_b_store_name, stig_client_11_253427_b_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for DoD Root CA 4
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253427_b_store_name }}'
-        store_location: '{{ stig_client_11_253427_b_store_location }}'
-        thumbprint: B8269F25DBD937ECAFD4C35A9838571723F2D026
-      register: stig_client_11_253427_certificate_info
-  - name: Assert DoD Root CA 4 is set to {{ stig_client_11_253427_b_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253427_certificate_info.certificates | length > 0
-      fail_msg: DoD Root CA 4 (thumbprint B8269F25DBD937ECAFD4C35A9838571723F2D026) is not in the {{ stig_client_11_253427_b_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
-  - name: Gather info for DoD Root CA 5
-    block:
-    - name: Assert the organization values for V-253427.c have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253427_c_store_name | default("", true) | length > 0
-        - stig_client_11_253427_c_store_location | default("", true) | length > 0
-        fail_msg: V-253427.c needs stig_client_11_253427_c_store_name, stig_client_11_253427_c_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for DoD Root CA 5
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253427_c_store_name }}'
-        store_location: '{{ stig_client_11_253427_c_store_location }}'
-        thumbprint: 4ECB5CC3095670454DA1CBD410FC921F46B8564B
-      register: stig_client_11_253427_certificate_info
-  - name: Assert DoD Root CA 5 is set to {{ stig_client_11_253427_c_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253427_certificate_info.certificates | length > 0
-      fail_msg: DoD Root CA 5 (thumbprint 4ECB5CC3095670454DA1CBD410FC921F46B8564B) is not in the {{ stig_client_11_253427_c_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
-  - name: Gather info for DoD Root CA 6 O
-    block:
-    - name: Assert the organization values for V-253427.d have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253427_d_store_name | default("", true) | length > 0
-        - stig_client_11_253427_d_store_location | default("", true) | length > 0
-        fail_msg: V-253427.d needs stig_client_11_253427_d_store_name, stig_client_11_253427_d_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for DoD Root CA 6 O
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253427_d_store_name }}'
-        store_location: '{{ stig_client_11_253427_d_store_location }}'
-        thumbprint: D37ECF61C0B4ED88681EF3630C4E2FC787B37AEF
-      register: stig_client_11_253427_certificate_info
-  - name: Assert DoD Root CA 6 O is set to {{ stig_client_11_253427_d_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253427_certificate_info.certificates | length > 0
-      fail_msg: DoD Root CA 6 O (thumbprint D37ECF61C0B4ED88681EF3630C4E2FC787B37AEF) is not in the {{ stig_client_11_253427_d_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
   when: stig_client_11_253427_when | bool
+  block:
+    - name: Gather info for DoD Root CA 3
+      block:
+        - name: Assert the organization values for V-253427.a have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253427_a_store_name | default("", true) | length > 0
+              - stig_client_11_253427_a_store_location | default("", true) | length > 0
+            fail_msg: V-253427.a needs stig_client_11_253427_a_store_name, stig_client_11_253427_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 3
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253427_a_store_name }}'
+            store_location: '{{ stig_client_11_253427_a_store_location }}'
+            thumbprint: D73CA91102A2204A36459ED32213B467D7CE97FB
+          register: stig_client_11_253427_certificate_info
+    - name: Assert DoD Root CA 3 is set to {{ stig_client_11_253427_a_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253427_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 3 (thumbprint D73CA91102A2204A36459ED32213B467D7CE97FB) is not in the {{ stig_client_11_253427_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Root CA 4
+      block:
+        - name: Assert the organization values for V-253427.b have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253427_b_store_name | default("", true) | length > 0
+              - stig_client_11_253427_b_store_location | default("", true) | length > 0
+            fail_msg: V-253427.b needs stig_client_11_253427_b_store_name, stig_client_11_253427_b_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 4
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253427_b_store_name }}'
+            store_location: '{{ stig_client_11_253427_b_store_location }}'
+            thumbprint: B8269F25DBD937ECAFD4C35A9838571723F2D026
+          register: stig_client_11_253427_certificate_info
+    - name: Assert DoD Root CA 4 is set to {{ stig_client_11_253427_b_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253427_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 4 (thumbprint B8269F25DBD937ECAFD4C35A9838571723F2D026) is not in the {{ stig_client_11_253427_b_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Root CA 5
+      block:
+        - name: Assert the organization values for V-253427.c have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253427_c_store_name | default("", true) | length > 0
+              - stig_client_11_253427_c_store_location | default("", true) | length > 0
+            fail_msg: V-253427.c needs stig_client_11_253427_c_store_name, stig_client_11_253427_c_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 5
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253427_c_store_name }}'
+            store_location: '{{ stig_client_11_253427_c_store_location }}'
+            thumbprint: 4ECB5CC3095670454DA1CBD410FC921F46B8564B
+          register: stig_client_11_253427_certificate_info
+    - name: Assert DoD Root CA 5 is set to {{ stig_client_11_253427_c_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253427_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 5 (thumbprint 4ECB5CC3095670454DA1CBD410FC921F46B8564B) is not in the {{ stig_client_11_253427_c_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Root CA 6 O
+      block:
+        - name: Assert the organization values for V-253427.d have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253427_d_store_name | default("", true) | length > 0
+              - stig_client_11_253427_d_store_location | default("", true) | length > 0
+            fail_msg: V-253427.d needs stig_client_11_253427_d_store_name, stig_client_11_253427_d_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Root CA 6 O
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253427_d_store_name }}'
+            store_location: '{{ stig_client_11_253427_d_store_location }}'
+            thumbprint: D37ECF61C0B4ED88681EF3630C4E2FC787B37AEF
+          register: stig_client_11_253427_certificate_info
+    - name: Assert DoD Root CA 6 O is set to {{ stig_client_11_253427_d_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253427_certificate_info.certificates | length > 0
+        fail_msg: DoD Root CA 6 O (thumbprint D37ECF61C0B4ED88681EF3630C4E2FC787B37AEF) is not in the {{ stig_client_11_253427_d_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
 
 - name: V-253429 | MEDIUM | Assert DoD Interoperability Root CA exists in the appropriate certificate store
-  block:
-  - name: Gather info for DoD Interoperability Root CA 2
-    block:
-    - name: Assert the organization values for V-253429.a have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253429_a_store_name | default("", true) | length > 0
-        - stig_client_11_253429_a_store_location | default("", true) | length > 0
-        fail_msg: V-253429.a needs stig_client_11_253429_a_store_name, stig_client_11_253429_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for DoD Interoperability Root CA 2
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253429_a_store_name }}'
-        store_location: '{{ stig_client_11_253429_a_store_location }}'
-        thumbprint: 49CBE933151872E17C8EAE7F0ABA97FB610F6477
-      register: stig_client_11_253429_certificate_info
-  - name: Assert DoD Interoperability Root CA 2 is set to {{ stig_client_11_253429_a_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253429_certificate_info.certificates | length > 0
-      fail_msg: DoD Interoperability Root CA 2 (thumbprint 49CBE933151872E17C8EAE7F0ABA97FB610F6477) is not in the {{ stig_client_11_253429_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
-  - name: Gather info for DoD Interoperability Root CA 2
-    block:
-    - name: Assert the organization values for V-253429.b have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253429_b_store_name | default("", true) | length > 0
-        - stig_client_11_253429_b_store_location | default("", true) | length > 0
-        fail_msg: V-253429.b needs stig_client_11_253429_b_store_name, stig_client_11_253429_b_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for DoD Interoperability Root CA 2
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253429_b_store_name }}'
-        store_location: '{{ stig_client_11_253429_b_store_location }}'
-        thumbprint: AC06108CA348CC03B53795C64BF84403C1DBD341
-      register: stig_client_11_253429_certificate_info
-  - name: Assert DoD Interoperability Root CA 2 is set to {{ stig_client_11_253429_b_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253429_certificate_info.certificates | length > 0
-      fail_msg: DoD Interoperability Root CA 2 (thumbprint AC06108CA348CC03B53795C64BF84403C1DBD341) is not in the {{ stig_client_11_253429_b_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
   when: stig_client_11_253429_when | bool
+  block:
+    - name: Gather info for DoD Interoperability Root CA 2
+      block:
+        - name: Assert the organization values for V-253429.a have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253429_a_store_name | default("", true) | length > 0
+              - stig_client_11_253429_a_store_location | default("", true) | length > 0
+            fail_msg: V-253429.a needs stig_client_11_253429_a_store_name, stig_client_11_253429_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Interoperability Root CA 2
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253429_a_store_name }}'
+            store_location: '{{ stig_client_11_253429_a_store_location }}'
+            thumbprint: 49CBE933151872E17C8EAE7F0ABA97FB610F6477
+          register: stig_client_11_253429_certificate_info
+    - name: Assert DoD Interoperability Root CA 2 is set to {{ stig_client_11_253429_a_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253429_certificate_info.certificates | length > 0
+        fail_msg: DoD Interoperability Root CA 2 (thumbprint 49CBE933151872E17C8EAE7F0ABA97FB610F6477) is not in the {{ stig_client_11_253429_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for DoD Interoperability Root CA 2
+      block:
+        - name: Assert the organization values for V-253429.b have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253429_b_store_name | default("", true) | length > 0
+              - stig_client_11_253429_b_store_location | default("", true) | length > 0
+            fail_msg: V-253429.b needs stig_client_11_253429_b_store_name, stig_client_11_253429_b_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for DoD Interoperability Root CA 2
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253429_b_store_name }}'
+            store_location: '{{ stig_client_11_253429_b_store_location }}'
+            thumbprint: AC06108CA348CC03B53795C64BF84403C1DBD341
+          register: stig_client_11_253429_certificate_info
+    - name: Assert DoD Interoperability Root CA 2 is set to {{ stig_client_11_253429_b_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253429_certificate_info.certificates | length > 0
+        fail_msg: DoD Interoperability Root CA 2 (thumbprint AC06108CA348CC03B53795C64BF84403C1DBD341) is not in the {{ stig_client_11_253429_b_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
 
 - name: V-253430 | MEDIUM | Assert US DOD CCEB Interoperability Root CA exists in the appropriate certificate store
-  block:
-  - name: Gather info for US DOD CCEB Interoperability Root CA 2
-    block:
-    - name: Assert the organization values for V-253430.a have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253430_a_store_name | default("", true) | length > 0
-        - stig_client_11_253430_a_store_location | default("", true) | length > 0
-        fail_msg: V-253430.a needs stig_client_11_253430_a_store_name, stig_client_11_253430_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for US DOD CCEB Interoperability Root CA 2
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253430_a_store_name }}'
-        store_location: '{{ stig_client_11_253430_a_store_location }}'
-        thumbprint: 9B74964506C7ED9138070D08D5F8B969866560C8
-      register: stig_client_11_253430_certificate_info
-  - name: Assert US DOD CCEB Interoperability Root CA 2 is set to {{ stig_client_11_253430_a_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253430_certificate_info.certificates | length > 0
-      fail_msg: US DOD CCEB Interoperability Root CA 2 (thumbprint 9B74964506C7ED9138070D08D5F8B969866560C8) is not in the {{ stig_client_11_253430_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
-  - name: Gather info for US DOD CCEB Interoperability Root CA 2
-    block:
-    - name: Assert the organization values for V-253430.c have been filled in
-      ansible.builtin.assert:
-        that:
-        - stig_client_11_253430_c_store_name | default("", true) | length > 0
-        - stig_client_11_253430_c_store_location | default("", true) | length > 0
-        fail_msg: V-253430.c needs stig_client_11_253430_c_store_name, stig_client_11_253430_c_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-    - name: Gather info for US DOD CCEB Interoperability Root CA 2
-      ansible.windows.win_certificate_info:
-        store_name: '{{ stig_client_11_253430_c_store_name }}'
-        store_location: '{{ stig_client_11_253430_c_store_location }}'
-        thumbprint: D471CA32F7A692CE6CBB6196BD3377FE4DBCD106
-      register: stig_client_11_253430_certificate_info
-  - name: Assert US DOD CCEB Interoperability Root CA 2 is set to {{ stig_client_11_253430_c_store_name }}
-    ansible.builtin.assert:
-      that: stig_client_11_253430_certificate_info.certificates | length > 0
-      fail_msg: US DOD CCEB Interoperability Root CA 2 (thumbprint D471CA32F7A692CE6CBB6196BD3377FE4DBCD106) is not in the {{ stig_client_11_253430_c_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
   when: stig_client_11_253430_when | bool
+  block:
+    - name: Gather info for US DOD CCEB Interoperability Root CA 2
+      block:
+        - name: Assert the organization values for V-253430.a have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253430_a_store_name | default("", true) | length > 0
+              - stig_client_11_253430_a_store_location | default("", true) | length > 0
+            fail_msg: V-253430.a needs stig_client_11_253430_a_store_name, stig_client_11_253430_a_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for US DOD CCEB Interoperability Root CA 2
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253430_a_store_name }}'
+            store_location: '{{ stig_client_11_253430_a_store_location }}'
+            thumbprint: 9B74964506C7ED9138070D08D5F8B969866560C8
+          register: stig_client_11_253430_certificate_info
+    - name: Assert US DOD CCEB Interoperability Root CA 2 is set to {{ stig_client_11_253430_a_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253430_certificate_info.certificates | length > 0
+        fail_msg: US DOD CCEB Interoperability Root CA 2 (thumbprint 9B74964506C7ED9138070D08D5F8B969866560C8) is not in the {{ stig_client_11_253430_a_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
+    - name: Gather info for US DOD CCEB Interoperability Root CA 2
+      block:
+        - name: Assert the organization values for V-253430.c have been filled in
+          ansible.builtin.assert:
+            that:
+              - stig_client_11_253430_c_store_name | default("", true) | length > 0
+              - stig_client_11_253430_c_store_location | default("", true) | length > 0
+            fail_msg: V-253430.c needs stig_client_11_253430_c_store_name, stig_client_11_253430_c_store_location set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+        - name: Gather info for US DOD CCEB Interoperability Root CA 2
+          ansible.windows.win_certificate_info:
+            store_name: '{{ stig_client_11_253430_c_store_name }}'
+            store_location: '{{ stig_client_11_253430_c_store_location }}'
+            thumbprint: D471CA32F7A692CE6CBB6196BD3377FE4DBCD106
+          register: stig_client_11_253430_certificate_info
+    - name: Assert US DOD CCEB Interoperability Root CA 2 is set to {{ stig_client_11_253430_c_store_name }}
+      ansible.builtin.assert:
+        that: stig_client_11_253430_certificate_info.certificates | length > 0
+        fail_msg: US DOD CCEB Interoperability Root CA 2 (thumbprint D471CA32F7A692CE6CBB6196BD3377FE4DBCD106) is not in the {{ stig_client_11_253430_c_store_name }} store. This role checks for the certificate but does not place it; DISA's InstallRoot does.
 
 - name: V-253431 | MEDIUM | Set permissions on HKLM:\SECURITY, Set permissions on HKLM:\SOFTWARE, Set permissions on HKLM:\SYSTEM
-  block:
-  - name: V-253431.a | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SECURITY
-    ansible.windows.win_powershell:
-      script: |-
-        [CmdletBinding(SupportsShouldProcess)]
-        param ([string] $Key, [string] $Identity, [string] $Rights, [string] $Type, [string] $Inheritance, [string] $Propagation)
-        $access = [System.Security.AccessControl.RegistryRights] "ReadPermissions, ChangePermissions"
-        $handle = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($Key, [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, $access)
-        if (-not $handle) { throw "HKLM:\$Key does not exist" }
-        try {
-            $acl = $handle.GetAccessControl()
-            $before = $acl.Sddl
-            $acl.AddAccessRule([System.Security.AccessControl.RegistryAccessRule]::new($Identity,
-                [System.Security.AccessControl.RegistryRights] $Rights, [System.Security.AccessControl.InheritanceFlags] $Inheritance,
-                [System.Security.AccessControl.PropagationFlags] $Propagation, [System.Security.AccessControl.AccessControlType] $Type))
-            $Ansible.Changed = $acl.Sddl -ne $before
-            if ($Ansible.Changed -and $PSCmdlet.ShouldProcess("HKLM:\$Key")) { $handle.SetAccessControl($acl) }
-        } finally { $handle.Close() }
-      parameters:
-        Key: SECURITY
-        Identity: SYSTEM
-        Rights: FullControl
-        Type: Allow
-        Inheritance: ContainerInherit
-        Propagation: None
-  - name: V-253431.b | MEDIUM | Set ReadKey permissions for Users on HKLM:\SOFTWARE
-    ansible.windows.win_acl:
-      path: HKLM:\SOFTWARE
-      user: Users
-      rights: ReadKey
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.b | MEDIUM | Set FullControl permissions for Administrators on HKLM:\SOFTWARE
-    ansible.windows.win_acl:
-      path: HKLM:\SOFTWARE
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.b | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SOFTWARE
-    ansible.windows.win_acl:
-      path: HKLM:\SOFTWARE
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.b | MEDIUM | Set FullControl permissions for CREATOR OWNER on HKLM:\SOFTWARE
-    ansible.windows.win_acl:
-      path: HKLM:\SOFTWARE
-      user: CREATOR OWNER
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.b | MEDIUM | Set ReadKey permissions for ALL APPLICATION PACKAGES on HKLM:\SOFTWARE
-    ansible.windows.win_acl:
-      path: HKLM:\SOFTWARE
-      user: ALL APPLICATION PACKAGES
-      rights: ReadKey
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.b | MEDIUM | Set ReadKey permissions for S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681 on HKLM:\SOFTWARE
-    ansible.windows.win_acl:
-      path: HKLM:\SOFTWARE
-      user: S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681
-      rights: ReadKey
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.c | MEDIUM | Set ReadKey permissions for Users on HKLM:\SYSTEM
-    ansible.windows.win_acl:
-      path: HKLM:\SYSTEM
-      user: Users
-      rights: ReadKey
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.c | MEDIUM | Set FullControl permissions for Administrators on HKLM:\SYSTEM
-    ansible.windows.win_acl:
-      path: HKLM:\SYSTEM
-      user: Administrators
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.c | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SYSTEM
-    ansible.windows.win_acl:
-      path: HKLM:\SYSTEM
-      user: SYSTEM
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.c | MEDIUM | Set FullControl permissions for CREATOR OWNER on HKLM:\SYSTEM
-    ansible.windows.win_acl:
-      path: HKLM:\SYSTEM
-      user: CREATOR OWNER
-      rights: FullControl
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.c | MEDIUM | Set ReadKey permissions for ALL APPLICATION PACKAGES on HKLM:\SYSTEM
-    ansible.windows.win_acl:
-      path: HKLM:\SYSTEM
-      user: ALL APPLICATION PACKAGES
-      rights: ReadKey
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
-  - name: V-253431.c | MEDIUM | Set ReadKey permissions for S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681 on HKLM:\SYSTEM
-    ansible.windows.win_acl:
-      path: HKLM:\SYSTEM
-      user: S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681
-      rights: ReadKey
-      type: Allow
-      inherit: ContainerInherit
-      propagation: None
   when: stig_client_11_253431_when | bool
+  block:
+    - name: V-253431.a | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SECURITY
+      ansible.windows.win_powershell:
+        script: |-
+          [CmdletBinding(SupportsShouldProcess)]
+          param ([string] $Key, [string] $Identity, [string] $Rights, [string] $Type, [string] $Inheritance, [string] $Propagation)
+          $access = [System.Security.AccessControl.RegistryRights] "ReadPermissions, ChangePermissions"
+          $handle = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($Key, [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, $access)
+          if (-not $handle) { throw "HKLM:\$Key does not exist" }
+          try {
+              $acl = $handle.GetAccessControl()
+              $before = $acl.Sddl
+              $acl.AddAccessRule([System.Security.AccessControl.RegistryAccessRule]::new($Identity,
+                  [System.Security.AccessControl.RegistryRights] $Rights, [System.Security.AccessControl.InheritanceFlags] $Inheritance,
+                  [System.Security.AccessControl.PropagationFlags] $Propagation, [System.Security.AccessControl.AccessControlType] $Type))
+              $Ansible.Changed = $acl.Sddl -ne $before
+              if ($Ansible.Changed -and $PSCmdlet.ShouldProcess("HKLM:\$Key")) { $handle.SetAccessControl($acl) }
+          } finally { $handle.Close() }
+        parameters:
+          Key: SECURITY
+          Identity: SYSTEM
+          Rights: FullControl
+          Type: Allow
+          Inheritance: ContainerInherit
+          Propagation: None
+    - name: V-253431.b | MEDIUM | Set ReadKey permissions for Users on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: Users
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.b | MEDIUM | Set FullControl permissions for Administrators on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.b | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.b | MEDIUM | Set FullControl permissions for CREATOR OWNER on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.b | MEDIUM | Set ReadKey permissions for ALL APPLICATION PACKAGES on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: ALL APPLICATION PACKAGES
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.b | MEDIUM | Set ReadKey permissions for S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681 on HKLM:\SOFTWARE
+      ansible.windows.win_acl:
+        path: HKLM:\SOFTWARE
+        user: S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.c | MEDIUM | Set ReadKey permissions for Users on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: Users
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.c | MEDIUM | Set FullControl permissions for Administrators on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: Administrators
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.c | MEDIUM | Set FullControl permissions for SYSTEM on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: SYSTEM
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.c | MEDIUM | Set FullControl permissions for CREATOR OWNER on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: CREATOR OWNER
+        rights: FullControl
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.c | MEDIUM | Set ReadKey permissions for ALL APPLICATION PACKAGES on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: ALL APPLICATION PACKAGES
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
+    - name: V-253431.c | MEDIUM | Set ReadKey permissions for S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681 on HKLM:\SYSTEM
+      ansible.windows.win_acl:
+        path: HKLM:\SYSTEM
+        user: S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-3456934681
+        rights: ReadKey
+        type: Allow
+        inherit: ContainerInherit
+        propagation: None
 
 - name: 'V-253433 | MEDIUM | Accounts: Guest account status'
   community.windows.win_security_policy:
@@ -1516,34 +1516,34 @@
   when: stig_client_11_253434_when | bool
 
 - name: 'V-253435 | MEDIUM | Accounts: Rename administrator account'
-  block:
-  - name: Assert the organization values for V-253435 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_client_11_253435_accounts_rename_administrator_account | default("", true) | length > 0
-      fail_msg: V-253435 needs stig_client_11_253435_accounts_rename_administrator_account set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: 'V-253435 | MEDIUM | Accounts: Rename administrator account'
-    community.windows.win_security_policy:
-      section: System Access
-      key: NewAdministratorName
-      value: '{{ stig_client_11_253435_accounts_rename_administrator_account }}'
-    when: stig_client_11_253435_when | bool
   when: stig_client_11_253435_when | bool
+  block:
+    - name: Assert the organization values for V-253435 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_client_11_253435_accounts_rename_administrator_account | default("", true) | length > 0
+        fail_msg: V-253435 needs stig_client_11_253435_accounts_rename_administrator_account set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: 'V-253435 | MEDIUM | Accounts: Rename administrator account'
+      community.windows.win_security_policy:
+        section: System Access
+        key: NewAdministratorName
+        value: '{{ stig_client_11_253435_accounts_rename_administrator_account }}'
+      when: stig_client_11_253435_when | bool
 
 - name: 'V-253436 | MEDIUM | Accounts: Rename guest account'
-  block:
-  - name: Assert the organization values for V-253436 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_client_11_253436_accounts_rename_guest_account | default("", true) | length > 0
-      fail_msg: V-253436 needs stig_client_11_253436_accounts_rename_guest_account set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: 'V-253436 | MEDIUM | Accounts: Rename guest account'
-    community.windows.win_security_policy:
-      section: System Access
-      key: NewGuestName
-      value: '{{ stig_client_11_253436_accounts_rename_guest_account }}'
-    when: stig_client_11_253436_when | bool
   when: stig_client_11_253436_when | bool
+  block:
+    - name: Assert the organization values for V-253436 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_client_11_253436_accounts_rename_guest_account | default("", true) | length > 0
+        fail_msg: V-253436 needs stig_client_11_253436_accounts_rename_guest_account set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: 'V-253436 | MEDIUM | Accounts: Rename guest account'
+      community.windows.win_security_policy:
+        section: System Access
+        key: NewGuestName
+        value: '{{ stig_client_11_253436_accounts_rename_guest_account }}'
+      when: stig_client_11_253436_when | bool
 
 - name: V-253437 | MEDIUM | Set SCENoApplyLegacyAuditPolicy in Lsa
   ansible.windows.win_regedit:
@@ -1770,34 +1770,34 @@
   when: stig_client_11_253478_when | bool
 
 - name: V-253479 | MEDIUM | Ensure no one holds Access Credential Manager as a trusted caller
-  block:
-  - name: Gather the holders of Access Credential Manager as a trusted caller
-    ansible.windows.win_powershell:
-      script: |-
-        $cfg = [IO.Path]::GetTempFileName()
-        try {
-            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
-            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTrustedCredManAccessPrivilege\s*=" }
-            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
-        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
-    register: stig_client_11_253479_holders
-    check_mode: false
-    changed_when: false
-  - name: Remove every holder of Access Credential Manager as a trusted caller
-    ansible.windows.win_user_right:
-      name: SeTrustedCredManAccessPrivilege
-      action: remove
-      users: '{{ stig_client_11_253479_holders.result }}'
-    when: stig_client_11_253479_holders.result | length > 0
   when: stig_client_11_253479_when | bool
+  block:
+    - name: Gather the holders of Access Credential Manager as a trusted caller
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTrustedCredManAccessPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_client_11_253479_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Access Credential Manager as a trusted caller
+      ansible.windows.win_user_right:
+        name: SeTrustedCredManAccessPrivilege
+        action: remove
+        users: '{{ stig_client_11_253479_holders.result }}'
+      when: stig_client_11_253479_holders.result | length > 0
 
 - name: V-253480 | MEDIUM | Access this computer from the network
   ansible.windows.win_user_right:
     name: SeNetworkLogonRight
     action: set
     users:
-    - Administrators
-    - Remote Desktop Users
+      - Administrators
+      - Remote Desktop Users
   when: stig_client_11_253480_when | bool
 
 - name: V-253482 | MEDIUM | Allow log on locally
@@ -1805,8 +1805,8 @@
     name: SeInteractiveLogonRight
     action: set
     users:
-    - Administrators
-    - Users
+      - Administrators
+      - Users
   when: stig_client_11_253482_when | bool
 
 - name: V-253483 | MEDIUM | Back up files and directories
@@ -1814,7 +1814,7 @@
     name: SeBackupPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253483_when | bool
 
 - name: V-253484 | MEDIUM | Change the system time
@@ -1822,8 +1822,8 @@
     name: SeSystemtimePrivilege
     action: set
     users:
-    - Administrators
-    - LOCAL SERVICE
+      - Administrators
+      - LOCAL SERVICE
   when: stig_client_11_253484_when | bool
 
 - name: V-253485 | MEDIUM | Create a pagefile
@@ -1831,7 +1831,7 @@
     name: SeCreatePagefilePrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253485_when | bool
 
 - name: V-253487 | MEDIUM | Create global objects
@@ -1839,40 +1839,40 @@
     name: SeCreateGlobalPrivilege
     action: set
     users:
-    - Administrators
-    - LOCAL SERVICE
-    - NETWORK SERVICE
-    - SERVICE
+      - Administrators
+      - LOCAL SERVICE
+      - NETWORK SERVICE
+      - SERVICE
   when: stig_client_11_253487_when | bool
 
 - name: V-253488 | MEDIUM | Ensure no one holds Create permanent shared objects
-  block:
-  - name: Gather the holders of Create permanent shared objects
-    ansible.windows.win_powershell:
-      script: |-
-        $cfg = [IO.Path]::GetTempFileName()
-        try {
-            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
-            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreatePermanentPrivilege\s*=" }
-            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
-        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
-    register: stig_client_11_253488_holders
-    check_mode: false
-    changed_when: false
-  - name: Remove every holder of Create permanent shared objects
-    ansible.windows.win_user_right:
-      name: SeCreatePermanentPrivilege
-      action: remove
-      users: '{{ stig_client_11_253488_holders.result }}'
-    when: stig_client_11_253488_holders.result | length > 0
   when: stig_client_11_253488_when | bool
+  block:
+    - name: Gather the holders of Create permanent shared objects
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreatePermanentPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_client_11_253488_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Create permanent shared objects
+      ansible.windows.win_user_right:
+        name: SeCreatePermanentPrivilege
+        action: remove
+        users: '{{ stig_client_11_253488_holders.result }}'
+      when: stig_client_11_253488_holders.result | length > 0
 
 - name: V-253489 | MEDIUM | Create symbolic links
   ansible.windows.win_user_right:
     name: SeCreateSymbolicLinkPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253489_when | bool
 
 - name: V-253491 | MEDIUM | Deny access to this computer from the network
@@ -1887,22 +1887,22 @@
     name: SeDenyBatchLogonRight
     action: add
     users:
-    - Enterprise Admins
-    - Domain Admins
+      - Enterprise Admins
+      - Domain Admins
   when:
-  - stig_client_11_253492_when | bool
-  - ansible_facts['windows_domain_member']
+    - stig_client_11_253492_when | bool
+    - ansible_facts['windows_domain_member']
 
 - name: V-253493 | MEDIUM | Deny log on as a service
   ansible.windows.win_user_right:
     name: SeDenyServiceLogonRight
     action: add
     users:
-    - Enterprise Admins
-    - Domain Admins
+      - Enterprise Admins
+      - Domain Admins
   when:
-  - stig_client_11_253493_when | bool
-  - ansible_facts['windows_domain_member']
+    - stig_client_11_253493_when | bool
+    - ansible_facts['windows_domain_member']
 
 - name: V-253494 | MEDIUM | Deny log on locally
   ansible.windows.win_user_right:
@@ -1919,33 +1919,33 @@
   when: stig_client_11_253495_when | bool
 
 - name: V-253496 | MEDIUM | Ensure no one holds Enable computer and user accounts to be trusted for delegation
-  block:
-  - name: Gather the holders of Enable computer and user accounts to be trusted for delegation
-    ansible.windows.win_powershell:
-      script: |-
-        $cfg = [IO.Path]::GetTempFileName()
-        try {
-            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
-            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeEnableDelegationPrivilege\s*=" }
-            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
-        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
-    register: stig_client_11_253496_holders
-    check_mode: false
-    changed_when: false
-  - name: Remove every holder of Enable computer and user accounts to be trusted for delegation
-    ansible.windows.win_user_right:
-      name: SeEnableDelegationPrivilege
-      action: remove
-      users: '{{ stig_client_11_253496_holders.result }}'
-    when: stig_client_11_253496_holders.result | length > 0
   when: stig_client_11_253496_when | bool
+  block:
+    - name: Gather the holders of Enable computer and user accounts to be trusted for delegation
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeEnableDelegationPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_client_11_253496_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Enable computer and user accounts to be trusted for delegation
+      ansible.windows.win_user_right:
+        name: SeEnableDelegationPrivilege
+        action: remove
+        users: '{{ stig_client_11_253496_holders.result }}'
+      when: stig_client_11_253496_holders.result | length > 0
 
 - name: V-253497 | MEDIUM | Force shutdown from a remote system
   ansible.windows.win_user_right:
     name: SeRemoteShutdownPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253497_when | bool
 
 - name: V-253498 | MEDIUM | Impersonate a client after authentication
@@ -1953,11 +1953,11 @@
     name: SeImpersonatePrivilege
     action: set
     users:
-    - Administrators
-    - LOCAL SERVICE
-    - NETWORK SERVICE
-    - RESTRICTED SERVICES\PrintSpoolerService
-    - SERVICE
+      - Administrators
+      - LOCAL SERVICE
+      - NETWORK SERVICE
+      - RESTRICTED SERVICES\PrintSpoolerService
+      - SERVICE
   when: stig_client_11_253498_when | bool
 
 - name: V-253499 | MEDIUM | Load and unload device drivers
@@ -1965,37 +1965,37 @@
     name: SeLoadDriverPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253499_when | bool
 
 - name: V-253500 | MEDIUM | Ensure no one holds Lock pages in memory
-  block:
-  - name: Gather the holders of Lock pages in memory
-    ansible.windows.win_powershell:
-      script: |-
-        $cfg = [IO.Path]::GetTempFileName()
-        try {
-            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
-            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeLockMemoryPrivilege\s*=" }
-            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
-        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
-    register: stig_client_11_253500_holders
-    check_mode: false
-    changed_when: false
-  - name: Remove every holder of Lock pages in memory
-    ansible.windows.win_user_right:
-      name: SeLockMemoryPrivilege
-      action: remove
-      users: '{{ stig_client_11_253500_holders.result }}'
-    when: stig_client_11_253500_holders.result | length > 0
   when: stig_client_11_253500_when | bool
+  block:
+    - name: Gather the holders of Lock pages in memory
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeLockMemoryPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_client_11_253500_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Lock pages in memory
+      ansible.windows.win_user_right:
+        name: SeLockMemoryPrivilege
+        action: remove
+        users: '{{ stig_client_11_253500_holders.result }}'
+      when: stig_client_11_253500_holders.result | length > 0
 
 - name: V-253501 | MEDIUM | Manage auditing and security log
   ansible.windows.win_user_right:
     name: SeSecurityPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253501_when | bool
 
 - name: V-253502 | MEDIUM | Modify firmware environment values
@@ -2003,7 +2003,7 @@
     name: SeSystemEnvironmentPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253502_when | bool
 
 - name: V-253503 | MEDIUM | Perform volume maintenance tasks
@@ -2011,7 +2011,7 @@
     name: SeManageVolumePrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253503_when | bool
 
 - name: V-253504 | MEDIUM | Profile single process
@@ -2019,7 +2019,7 @@
     name: SeProfileSingleProcessPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253504_when | bool
 
 - name: V-253505 | MEDIUM | Restore files and directories
@@ -2027,7 +2027,7 @@
     name: SeRestorePrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253505_when | bool
 
 - name: V-253506 | MEDIUM | Take ownership of files or other objects
@@ -2035,7 +2035,7 @@
     name: SeTakeOwnershipPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253506_when | bool
 
 - name: V-279688 | MEDIUM | Set DisableUserAuth in MicrosoftAccount
@@ -2045,4 +2045,3 @@
     data: 1
     type: dword
   when: stig_client_11_279688_when | bool
-

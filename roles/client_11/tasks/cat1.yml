@@ -1,96 +1,96 @@
 - name: V-253260 | HIGH | FVE
-  block:
-  - name: V-253260.a | HIGH | Set UseAdvancedStartup in FVE
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\FVE
-      name: UseAdvancedStartup
-      data: 1
-      type: dword
-  - name: V-253260.b | HIGH | Set UseTPMPIN in FVE
-    ansible.windows.win_regedit:
-      path: HKLM:\SOFTWARE\Policies\Microsoft\FVE
-      name: UseTPMPIN
-      data: 1
-      type: dword
   when: stig_client_11_253260_when | bool
+  block:
+    - name: V-253260.a | HIGH | Set UseAdvancedStartup in FVE
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\FVE
+        name: UseAdvancedStartup
+        data: 1
+        type: dword
+    - name: V-253260.b | HIGH | Set UseTPMPIN in FVE
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\FVE
+        name: UseTPMPIN
+        data: 1
+        type: dword
 
 - name: V-253263 | HIGH | Audit 10.0.22621 -le Version
-  block:
-  - name: Gather 10.0.22621 -le Version
-    ansible.windows.win_powershell:
-      script: |-
-        [CmdletBinding(SupportsShouldProcess)]
-        param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
-        $Ansible.Changed = $false
-        $cim = @{ Query = $Query; ErrorAction = "Stop" }
-        if ($Namespace) { $cim.Namespace = $Namespace }
-        foreach ($instance in @(Get-CimInstance @cim)) {
-            $actual = [string] $instance.$Property
-            $pass = switch -Exact ($Operator) {
-                "-eq" { $DesiredValue -eq $actual }
-                "-ne" { $DesiredValue -ne $actual }
-                "-match" { $DesiredValue -match $actual }
-                "-notmatch" { $DesiredValue -notmatch $actual }
-                "-like" { $DesiredValue -like $actual }
-                "-notlike" { $DesiredValue -notlike $actual }
-                "-lt" { $DesiredValue -lt $actual }
-                "-le" { $DesiredValue -le $actual }
-                "-gt" { $DesiredValue -gt $actual }
-                "-ge" { $DesiredValue -ge $actual }
-                default { throw "Unsupported operator '$Operator'" }
-            }
-            if (-not $pass) { $actual }
-        }
-      parameters:
-        Query: SELECT * FROM Win32_OperatingSystem
-        Property: Version
-        Operator: -le
-        DesiredValue: 10.0.22621
-    register: stig_client_11_253263_noncompliant
-  - name: Assert 10.0.22621 -le Version
-    ansible.builtin.assert:
-      that: stig_client_11_253263_noncompliant.output | length == 0
-      fail_msg: "10.0.22621 -le Version is false for: {{ stig_client_11_253263_noncompliant.output | join(', ') }}"
   when: stig_client_11_253263_when | bool
+  block:
+    - name: Gather 10.0.22621 -le Version
+      ansible.windows.win_powershell:
+        script: |-
+          [CmdletBinding(SupportsShouldProcess)]
+          param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
+          $Ansible.Changed = $false
+          $cim = @{ Query = $Query; ErrorAction = "Stop" }
+          if ($Namespace) { $cim.Namespace = $Namespace }
+          foreach ($instance in @(Get-CimInstance @cim)) {
+              $actual = [string] $instance.$Property
+              $pass = switch -Exact ($Operator) {
+                  "-eq" { $DesiredValue -eq $actual }
+                  "-ne" { $DesiredValue -ne $actual }
+                  "-match" { $DesiredValue -match $actual }
+                  "-notmatch" { $DesiredValue -notmatch $actual }
+                  "-like" { $DesiredValue -like $actual }
+                  "-notlike" { $DesiredValue -notlike $actual }
+                  "-lt" { $DesiredValue -lt $actual }
+                  "-le" { $DesiredValue -le $actual }
+                  "-gt" { $DesiredValue -gt $actual }
+                  "-ge" { $DesiredValue -ge $actual }
+                  default { throw "Unsupported operator '$Operator'" }
+              }
+              if (-not $pass) { $actual }
+          }
+        parameters:
+          Query: SELECT * FROM Win32_OperatingSystem
+          Property: Version
+          Operator: -le
+          DesiredValue: 10.0.22621
+      register: stig_client_11_253263_noncompliant
+    - name: Assert 10.0.22621 -le Version
+      ansible.builtin.assert:
+        that: stig_client_11_253263_noncompliant.output | length == 0
+        fail_msg: "10.0.22621 -le Version is false for: {{ stig_client_11_253263_noncompliant.output | join(', ') }}"
 
 - name: V-253265 | HIGH | Audit NTFS|ReFS -match FileSystem
-  block:
-  - name: Gather NTFS|ReFS -match FileSystem
-    ansible.windows.win_powershell:
-      script: |-
-        [CmdletBinding(SupportsShouldProcess)]
-        param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
-        $Ansible.Changed = $false
-        $cim = @{ Query = $Query; ErrorAction = "Stop" }
-        if ($Namespace) { $cim.Namespace = $Namespace }
-        foreach ($instance in @(Get-CimInstance @cim)) {
-            $actual = [string] $instance.$Property
-            $pass = switch -Exact ($Operator) {
-                "-eq" { $DesiredValue -eq $actual }
-                "-ne" { $DesiredValue -ne $actual }
-                "-match" { $DesiredValue -match $actual }
-                "-notmatch" { $DesiredValue -notmatch $actual }
-                "-like" { $DesiredValue -like $actual }
-                "-notlike" { $DesiredValue -notlike $actual }
-                "-lt" { $DesiredValue -lt $actual }
-                "-le" { $DesiredValue -le $actual }
-                "-gt" { $DesiredValue -gt $actual }
-                "-ge" { $DesiredValue -ge $actual }
-                default { throw "Unsupported operator '$Operator'" }
-            }
-            if (-not $pass) { $actual }
-        }
-      parameters:
-        Query: SELECT * FROM Win32_Volume WHERE DriveType = '3' AND SystemVolume != 'True'
-        Property: FileSystem
-        Operator: -match
-        DesiredValue: NTFS|ReFS
-    register: stig_client_11_253265_noncompliant
-  - name: Assert NTFS|ReFS -match FileSystem
-    ansible.builtin.assert:
-      that: stig_client_11_253265_noncompliant.output | length == 0
-      fail_msg: "NTFS|ReFS -match FileSystem is false for: {{ stig_client_11_253265_noncompliant.output | join(', ') }}"
   when: stig_client_11_253265_when | bool
+  block:
+    - name: Gather NTFS|ReFS -match FileSystem
+      ansible.windows.win_powershell:
+        script: |-
+          [CmdletBinding(SupportsShouldProcess)]
+          param ([string] $Query, [string] $Property, [string] $Operator, [string] $DesiredValue, [string] $Namespace)
+          $Ansible.Changed = $false
+          $cim = @{ Query = $Query; ErrorAction = "Stop" }
+          if ($Namespace) { $cim.Namespace = $Namespace }
+          foreach ($instance in @(Get-CimInstance @cim)) {
+              $actual = [string] $instance.$Property
+              $pass = switch -Exact ($Operator) {
+                  "-eq" { $DesiredValue -eq $actual }
+                  "-ne" { $DesiredValue -ne $actual }
+                  "-match" { $DesiredValue -match $actual }
+                  "-notmatch" { $DesiredValue -notmatch $actual }
+                  "-like" { $DesiredValue -like $actual }
+                  "-notlike" { $DesiredValue -notlike $actual }
+                  "-lt" { $DesiredValue -lt $actual }
+                  "-le" { $DesiredValue -le $actual }
+                  "-gt" { $DesiredValue -gt $actual }
+                  "-ge" { $DesiredValue -ge $actual }
+                  default { throw "Unsupported operator '$Operator'" }
+              }
+              if (-not $pass) { $actual }
+          }
+        parameters:
+          Query: SELECT * FROM Win32_Volume WHERE DriveType = '3' AND SystemVolume != 'True'
+          Property: FileSystem
+          Operator: -match
+          DesiredValue: NTFS|ReFS
+      register: stig_client_11_253265_noncompliant
+    - name: Assert NTFS|ReFS -match FileSystem
+      ansible.builtin.assert:
+        that: stig_client_11_253265_noncompliant.output | length == 0
+        fail_msg: "NTFS|ReFS -match FileSystem is false for: {{ stig_client_11_253265_noncompliant.output | join(', ') }}"
 
 - name: V-253284 | HIGH | Set DisableExceptionChainValidation in kernel
   ansible.windows.win_regedit:
@@ -106,8 +106,8 @@
     key: ClearTextPassword
     value: 0
   when:
-  - stig_client_11_253305_when | bool
-  - not ansible_facts['windows_domain_member']
+    - stig_client_11_253305_when | bool
+    - not ansible_facts['windows_domain_member']
 
 - name: V-253370 | HIGH | Set LsaCfgFlags in DeviceGuard
   ansible.windows.win_regedit:
@@ -221,54 +221,53 @@
   when: stig_client_11_253462_when | bool
 
 - name: V-253481 | HIGH | Ensure no one holds Act as part of the operating system
-  block:
-  - name: Gather the holders of Act as part of the operating system
-    ansible.windows.win_powershell:
-      script: |-
-        $cfg = [IO.Path]::GetTempFileName()
-        try {
-            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
-            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTcbPrivilege\s*=" }
-            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
-        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
-    register: stig_client_11_253481_holders
-    check_mode: false
-    changed_when: false
-  - name: Remove every holder of Act as part of the operating system
-    ansible.windows.win_user_right:
-      name: SeTcbPrivilege
-      action: remove
-      users: '{{ stig_client_11_253481_holders.result }}'
-    when: stig_client_11_253481_holders.result | length > 0
   when: stig_client_11_253481_when | bool
+  block:
+    - name: Gather the holders of Act as part of the operating system
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeTcbPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_client_11_253481_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Act as part of the operating system
+      ansible.windows.win_user_right:
+        name: SeTcbPrivilege
+        action: remove
+        users: '{{ stig_client_11_253481_holders.result }}'
+      when: stig_client_11_253481_holders.result | length > 0
 
 - name: V-253486 | HIGH | Ensure no one holds Create a token object
-  block:
-  - name: Gather the holders of Create a token object
-    ansible.windows.win_powershell:
-      script: |-
-        $cfg = [IO.Path]::GetTempFileName()
-        try {
-            $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
-            $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreateTokenPrivilege\s*=" }
-            $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
-        } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
-    register: stig_client_11_253486_holders
-    check_mode: false
-    changed_when: false
-  - name: Remove every holder of Create a token object
-    ansible.windows.win_user_right:
-      name: SeCreateTokenPrivilege
-      action: remove
-      users: '{{ stig_client_11_253486_holders.result }}'
-    when: stig_client_11_253486_holders.result | length > 0
   when: stig_client_11_253486_when | bool
+  block:
+    - name: Gather the holders of Create a token object
+      ansible.windows.win_powershell:
+        script: |-
+          $cfg = [IO.Path]::GetTempFileName()
+          try {
+              $null = secedit.exe /export /cfg $cfg /areas USER_RIGHTS
+              $line = Get-Content -LiteralPath $cfg | Where-Object { $_ -match "^SeCreateTokenPrivilege\s*=" }
+              $Ansible.Result = @(if ($line) { ($line -split "=", 2)[1] -split "," | ForEach-Object { $_.Trim().TrimStart("*") } | Where-Object { $_ } })
+          } finally { Remove-Item -LiteralPath $cfg -ErrorAction SilentlyContinue }
+      register: stig_client_11_253486_holders
+      check_mode: false
+      changed_when: false
+    - name: Remove every holder of Create a token object
+      ansible.windows.win_user_right:
+        name: SeCreateTokenPrivilege
+        action: remove
+        users: '{{ stig_client_11_253486_holders.result }}'
+      when: stig_client_11_253486_holders.result | length > 0
 
 - name: V-253490 | HIGH | Debug Programs
   ansible.windows.win_user_right:
     name: SeDebugPrivilege
     action: set
     users:
-    - Administrators
+      - Administrators
   when: stig_client_11_253490_when | bool
-

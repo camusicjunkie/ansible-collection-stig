@@ -61,4 +61,3 @@
     data: 1
     type: dword
   when: stig_server_2016_225060_when | bool
-

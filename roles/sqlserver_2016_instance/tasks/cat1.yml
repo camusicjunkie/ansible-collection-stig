@@ -1,152 +1,152 @@
 - name: Assert stig_sqlserver_2016_instance_instances names something
   ansible.builtin.assert:
     that:
-    - stig_sqlserver_2016_instance_instances | length > 0
+      - stig_sqlserver_2016_instance_instances | length > 0
     fail_msg: stig_sqlserver_2016_instance_instances is empty, so this role would configure nothing. Set it in defaults/main/main.yml or group_vars.
 
 - name: V-213964 | HIGH | Ensure the SqlLogin logins enforce the password policy
-  block:
-  - name: Assert the organization values for V-213964 have been filled in
-    ansible.builtin.assert:
-      that:
-      - stig_sqlserver_2016_instance_213964_logins | default("", true) | length > 0
-      fail_msg: V-213964 needs stig_sqlserver_2016_instance_213964_logins set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
-  - name: V-213964 | HIGH | Ensure the SqlLogin logins enforce the password policy
-    ansible.windows.win_dsc:
-      resource_name: SqlLogin
-      InstanceName: '{{ item.0 }}'
-      Name: '{{ item.1 }}'
-      LoginType: SqlLogin
-      LoginPasswordPolicyEnforced: true
-      LoginPasswordExpirationEnabled: true
-      LoginMustChangePassword: false
-    loop: '{{ stig_sqlserver_2016_instance_instances | product(stig_sqlserver_2016_instance_213964_logins) | list }}'
-    when: stig_sqlserver_2016_instance_213964_when | bool
   when: stig_sqlserver_2016_instance_213964_when | bool
+  block:
+    - name: Assert the organization values for V-213964 have been filled in
+      ansible.builtin.assert:
+        that:
+          - stig_sqlserver_2016_instance_213964_logins | default("", true) | length > 0
+        fail_msg: V-213964 needs stig_sqlserver_2016_instance_213964_logins set in defaults/main/main_default_org.yml - PowerStig leaves this value for the organization to decide.
+    - name: V-213964 | HIGH | Ensure the SqlLogin logins enforce the password policy
+      ansible.windows.win_dsc:
+        resource_name: SqlLogin
+        InstanceName: '{{ item.0 }}'
+        Name: '{{ item.1 }}'
+        LoginType: SqlLogin
+        LoginPasswordPolicyEnforced: true
+        LoginPasswordExpirationEnabled: true
+        LoginMustChangePassword: false
+      loop: '{{ stig_sqlserver_2016_instance_instances | product(stig_sqlserver_2016_instance_213964_logins) | list }}'
+      when: stig_sqlserver_2016_instance_213964_when | bool
 
 - name: V-213967 | HIGH | Client, Server
-  block:
-  - name: V-213967.a | HIGH | Set DisabledByDefault in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.b | HIGH | Set DisabledByDefault in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.c | HIGH | Set DisabledByDefault in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Client
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.d | HIGH | Set DisabledByDefault in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Client
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.e | HIGH | Set DisabledByDefault in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.f | HIGH | Set DisabledByDefault in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.g | HIGH | Set DisabledByDefault in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Server
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.h | HIGH | Set DisabledByDefault in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Server
-      name: DisabledByDefault
-      data: 1
-      type: dword
-  - name: V-213967.i | HIGH | Set Enabled in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.j | HIGH | Set Enabled in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.k | HIGH | Set Enabled in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Client
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.l | HIGH | Set Enabled in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Client
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.m | HIGH | Set Enabled in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.n | HIGH | Set Enabled in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.o | HIGH | Set Enabled in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Server
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.p | HIGH | Set Enabled in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Server
-      name: Enabled
-      data: 0
-      type: dword
-  - name: V-213967.q | HIGH | Set Enabled in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client
-      name: Enabled
-      data: 1
-      type: dword
-  - name: V-213967.r | HIGH | Set Enabled in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server
-      name: Enabled
-      data: 1
-      type: dword
-  - name: V-213967.s | HIGH | Set DisabledByDefault in Client
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client
-      name: DisabledByDefault
-      data: 0
-      type: dword
-  - name: V-213967.t | HIGH | Set DisabledByDefault in Server
-    ansible.windows.win_regedit:
-      path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server
-      name: DisabledByDefault
-      data: 0
-      type: dword
   when: stig_sqlserver_2016_instance_213967_when | bool
+  block:
+    - name: V-213967.a | HIGH | Set DisabledByDefault in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.b | HIGH | Set DisabledByDefault in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.c | HIGH | Set DisabledByDefault in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Client
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.d | HIGH | Set DisabledByDefault in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Client
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.e | HIGH | Set DisabledByDefault in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.f | HIGH | Set DisabledByDefault in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.g | HIGH | Set DisabledByDefault in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Server
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.h | HIGH | Set DisabledByDefault in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Server
+        name: DisabledByDefault
+        data: 1
+        type: dword
+    - name: V-213967.i | HIGH | Set Enabled in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.j | HIGH | Set Enabled in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.k | HIGH | Set Enabled in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Client
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.l | HIGH | Set Enabled in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Client
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.m | HIGH | Set Enabled in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.n | HIGH | Set Enabled in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Server
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.o | HIGH | Set Enabled in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 2.0\Server
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.p | HIGH | Set Enabled in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\SSL 3.0\Server
+        name: Enabled
+        data: 0
+        type: dword
+    - name: V-213967.q | HIGH | Set Enabled in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client
+        name: Enabled
+        data: 1
+        type: dword
+    - name: V-213967.r | HIGH | Set Enabled in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server
+        name: Enabled
+        data: 1
+        type: dword
+    - name: V-213967.s | HIGH | Set DisabledByDefault in Client
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client
+        name: DisabledByDefault
+        data: 0
+        type: dword
+    - name: V-213967.t | HIGH | Set DisabledByDefault in Server
+      ansible.windows.win_regedit:
+        path: HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server
+        name: DisabledByDefault
+        data: 0
+        type: dword
 
 - name: V-213968 | HIGH | System_cryptography_Use_FIPS_compliant_algorithms_for_encryption_hashing_and_signing
   community.windows.win_security_policy:
@@ -165,4 +165,3 @@
     SetQuery: USE [master] DECLARE @SysAdminAccountName varchar(50), @cmd NVARCHAR(100), @saDisabled int SET @SysAdminAccountName = (SELECT name FROM sys.sql_logins WHERE principal_id = 1) SELECT @cmd = N'ALTER LOGIN ['+@SysAdminAccountName+'] DISABLE;' SET @saDisabled = (SELECT is_disabled FROM sys.sql_logins WHERE principal_id = 1) IF @saDisabled <> 1 exec sp_executeSQL @cmd;
   loop: '{{ stig_sqlserver_2016_instance_instances }}'
   when: stig_sqlserver_2016_instance_214028_when | bool
-

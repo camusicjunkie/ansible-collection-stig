@@ -11,4 +11,3 @@
 # Declared here so tasks guarded on it also evaluate on Desktop Experience installs,
 # where the set_fact never runs and the variable would otherwise be undefined.
 stig_server_2019_server_core: false
-

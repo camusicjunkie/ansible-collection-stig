@@ -1,5 +1,5 @@
-stig_oraclelinux_9_271582_containsline: 
-stig_oraclelinux_9_271582_doesnotcontainpattern: 
+stig_oraclelinux_9_271582_containsline:
+stig_oraclelinux_9_271582_doesnotcontainpattern:
 stig_oraclelinux_9_271591_containsline: action_mail_acct = root
 stig_oraclelinux_9_271591_doesnotcontainpattern: ^\s*#.*action_mail_acct|action_mail_acct\s*=\s*$
 stig_oraclelinux_9_271849_containsline: INACTIVE=35

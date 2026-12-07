@@ -1,4 +1,4 @@
-stig_ms_edge_235719_proxysettings: 
+stig_ms_edge_235719_proxysettings:
 stig_ms_edge_235726_managedsearchengines: '[{"allow_search_engine_discovery": false},{"is_default": true,"name": "Microsoft Bing","keyword": "bing","search_url": "https://www.bing.com/search?q={searchTerms}"},{"name": "Google","keyword": "google","search_url": "https://www.google.com/search?q={searchTerms}"}]'
 stig_ms_edge_235752_downloadrestrictions: 2
 stig_ms_edge_235766_trackingprevention: 3

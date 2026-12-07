@@ -325,4 +325,3 @@
     data: 0
     type: dword
   when: stig_office_excel2016_238195_when | bool
-
