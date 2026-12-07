@@ -55,7 +55,7 @@ if ($changes.Count) {
 }
 
 if ($env:GITHUB_OUTPUT) {
-    $body = @('Moves the pins and regenerates the roles from them.', '', $changes) -join "`n"
+    $body = (@('Moves the pins and regenerates the roles from them.', '') + $changes) -join "`n"
     @(
         'changed={0}' -f ($changes.Count -gt 0).ToString().ToLower()
         'body<<EOF'
